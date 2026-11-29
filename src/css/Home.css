@@ -114,6 +114,27 @@
     text-decoration-color: currentColor;
 }
 
+.home-intro__download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--portfolio-surface);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-intro__download:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
 /* 연표: 넓은 화면에서는 기간을 막대로 그리고, 막대 옆에 확인한 결과를 쓴다. */
 .career-timeline {
     margin: 40px 0 0;

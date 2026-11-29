@@ -16,14 +16,12 @@ import {
     readCliOption,
     resolvePdfBrowser,
 } from "./pdf-browser-support.mjs"
-import {
-    createPortfolioPdfFingerprint,
-    portfolioPdfManifestPath,
-} from "./portfolio-pdf-fingerprint.mjs"
+import { getPdfDocument } from "./pdf-documents.mjs"
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const canonicalOutputPath = path.join(repositoryRoot, "public", "임정규_포트폴리오.pdf")
 const argumentsWithoutRuntime = process.argv.slice(2)
+const pdfDocument = getPdfDocument(readCliOption(argumentsWithoutRuntime, "document"))
+const canonicalOutputPath = pdfDocument.outputPath
 const selectedBrowser = resolvePdfBrowser(argumentsWithoutRuntime)
 const requestedOutputPath = readCliOption(argumentsWithoutRuntime, "output")
 const outputPath = requestedOutputPath
@@ -31,7 +29,7 @@ const outputPath = requestedOutputPath
     : canonicalOutputPath
 const temporaryOutputPath = path.join(path.dirname(outputPath), `.${path.basename(outputPath)}.tmp`)
 const outputManifestPath =
-    outputPath === canonicalOutputPath ? portfolioPdfManifestPath : `${outputPath}.manifest.json`
+    outputPath === canonicalOutputPath ? pdfDocument.manifestPath : `${outputPath}.manifest.json`
 const webKitScriptPath = path.join(repositoryRoot, "scripts", "generate-portfolio-pdf-webkit.swift")
 
 assertCanonicalPdfRenderer({
@@ -262,7 +260,7 @@ const generateWithWebKit = async (printUrl) => {
     }
 }
 
-const sourceSha256 = await createPortfolioPdfFingerprint()
+const sourceSha256 = await pdfDocument.fingerprint()
 const current =
     !argumentsWithoutRuntime.includes("--force") &&
     (await isArtifactCurrent({
@@ -290,7 +288,7 @@ if (current) {
         await server.listen()
         const address = server.httpServer.address()
         const port = typeof address === "object" && address ? address.port : 5173
-        const printUrl = `http://127.0.0.1:${port}/portfolio/print`
+        const printUrl = `http://127.0.0.1:${port}${pdfDocument.printPath}`
 
         await mkdir(path.dirname(outputPath), { recursive: true })
         await rm(temporaryOutputPath, { force: true })

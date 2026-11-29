@@ -17,6 +17,7 @@ import {
 const ProjectCaseStudy = lazy(() => import("./component/project/ProjectCaseStudy"))
 const BatonServiceCaseStudy = lazy(() => import("./component/project/BatonServiceCaseStudy"))
 const PortfolioPrintPage = lazy(() => import("./component/print/PortfolioPrintPage"))
+const CareerStatementPage = lazy(() => import("./component/print/CareerStatementPage"))
 const PortfolioKnowledgePage = lazy(() => import("./component/search/PortfolioKnowledgePage"))
 
 const updateMetaContent = (attribute, key, value) => {
@@ -148,6 +149,7 @@ const App = () => {
                         />
                     ))}
                     <Route path="/portfolio/print" element={<PortfolioPrintPage />} />
+                    <Route path="/career/print" element={<CareerStatementPage />} />
                     <Route path="/search" element={<PortfolioKnowledgePage />} />
 
                     <Route

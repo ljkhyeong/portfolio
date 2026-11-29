@@ -13,6 +13,7 @@ const ROUTE_ENTRIES = [
     { test: (pathname) => pathname.startsWith("/projects/"), module: "ProjectCaseStudy" },
     { test: (pathname) => pathname === "/search", module: "PortfolioKnowledgePage" },
     { test: (pathname) => pathname === "/portfolio/print", module: "PortfolioPrintPage" },
+    { test: (pathname) => pathname === "/career/print", module: "CareerStatementPage" },
 ]
 
 export const routeEntryModule = (manifest, pathname) => {

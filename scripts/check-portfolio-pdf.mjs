@@ -1,30 +1,21 @@
 import { readFile } from "node:fs/promises"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
 import { readArtifactManifest, verifyArtifactManifest } from "./artifact-manifest.mjs"
 import { validatePdfArtifact } from "./artifact-validation.mjs"
-import {
-    createPortfolioPdfFingerprint,
-    portfolioPdfManifestPath,
-} from "./portfolio-pdf-fingerprint.mjs"
+import { pdfDocuments } from "./pdf-documents.mjs"
 
-const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const pdfPath = path.join(repositoryRoot, "public", "임정규_포트폴리오.pdf")
-
-const [manifest, currentFingerprint, pdf] = await Promise.all([
-    readArtifactManifest(portfolioPdfManifestPath),
-    createPortfolioPdfFingerprint(),
-    readFile(pdfPath),
-])
-
-const { size } = validatePdfArtifact(pdf)
-
-verifyArtifactManifest({
-    artifact: pdf,
-    artifactPath: pdfPath,
-    expectedRendererId: "chrome",
-    manifest,
-    sourceSha256: currentFingerprint,
-})
-
-console.log(`Verified current portfolio PDF (${size} bytes)`)
+for (const document of Object.values(pdfDocuments)) {
+    const [manifest, currentFingerprint, pdf] = await Promise.all([
+        readArtifactManifest(document.manifestPath),
+        document.fingerprint(),
+        readFile(document.outputPath),
+    ])
+    const { size } = validatePdfArtifact(pdf)
+    verifyArtifactManifest({
+        artifact: pdf,
+        artifactPath: document.outputPath,
+        expectedRendererId: "chrome",
+        manifest,
+        sourceSha256: currentFingerprint,
+    })
+    console.log(`PDF 최신 상태 확인: ${document.outputPath} (${size} bytes)`)
+}

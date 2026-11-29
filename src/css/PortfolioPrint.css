@@ -357,3 +357,6 @@ body.portfolio-print-mode {
         widows: 3;
     }
 }
+.portfolio-print-mode .home-intro__download {
+    display: none;
+}

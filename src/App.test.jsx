@@ -593,6 +593,32 @@ test("인쇄본은 현재 웹 포트폴리오의 구성과 링크를 그대로 �
     printSpy.mockRestore()
 })
 
+test("경력기술서는 별도 인쇄 경로에서 열리고 나가면 인쇄 상태를 정리한다", async () => {
+    window.history.pushState({}, "", "/career/print")
+    const printSpy = vi.spyOn(window, "print").mockImplementation(() => undefined)
+    const { unmount } = render(<App />)
+
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("임정규")
+    expect(document.title).toBe("경력기술서 | 임정규")
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        "noindex, nofollow",
+    )
+    expect(screen.getByRole("link", { name: "경력기술서 PDF 다운로드" })).toHaveAttribute(
+        "download",
+        "임정규_경력기술서.pdf",
+    )
+    await waitFor(() =>
+        expect(document.documentElement).toHaveAttribute("data-print-ready", "true"),
+    )
+    fireEvent.click(screen.getByRole("button", { name: "인쇄" }))
+    expect(printSpy).toHaveBeenCalledTimes(1)
+    unmount()
+    expect(document.documentElement).not.toHaveClass("career-print-mode")
+    expect(document.documentElement).not.toHaveAttribute("data-print-ready")
+    printSpy.mockRestore()
+})
+
 test("알 수 없는 경로는 주소를 숨기지 않고 404 안내를 제공한다", async () => {
     window.history.pushState({}, "", "/not-a-project")
 

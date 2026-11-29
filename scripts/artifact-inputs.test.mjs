@@ -6,6 +6,7 @@ import path from "node:path"
 import { afterEach, describe, expect, test } from "vitest"
 import {
     createSourceFingerprint,
+    careerStatementPdfSourceTargets,
     ogCoverSourceTargets,
     portfolioPdfSourceTargets,
     projectOgSourceTargets,
@@ -101,6 +102,11 @@ describe("산출물 소스 지문", () => {
     test.each([
         ["홈 공유 이미지", "src/component/Main.jsx", ogCoverSourceTargets],
         ["PDF", "src/component/print/PortfolioPrintPage.jsx", portfolioPdfSourceTargets],
+        [
+            "경력기술서 PDF",
+            "src/component/print/CareerStatementPage.jsx",
+            careerStatementPdfSourceTargets,
+        ],
     ])("%s 지문은 화면이 불러오는 파일을 모두 포함한다", async (_, entry, targets) => {
         const missing = [...(await collectRenderFiles(entry))].filter(
             (file) => !targets.includes(file),

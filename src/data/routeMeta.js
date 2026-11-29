@@ -106,6 +106,12 @@ const routeMetaContent = {
         image: "/og-cover.png",
         noindex: true,
     },
+    "/career/print": {
+        title: "경력기술서 | 임정규",
+        description: "Java와 Spring 기반 공공 SI 경력과 개인 프로젝트의 구현 및 검증 경험입니다.",
+        image: "/og-cover.png",
+        noindex: true,
+    },
 }
 
 export const routeMeta = Object.fromEntries(

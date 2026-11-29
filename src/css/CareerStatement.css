@@ -1,0 +1,256 @@
+.career-print {
+    --line-strong: var(--portfolio-line);
+    min-height: 100vh;
+    padding: 24px 16px;
+    background: var(--portfolio-bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.career-print__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    max-width: 210mm;
+    margin: 0 auto 20px;
+    font-size: 14px;
+}
+
+.career-print__toolbar a {
+    color: var(--ink);
+    text-underline-offset: 4px;
+}
+
+.career-print__toolbar button {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--portfolio-surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.career-print :is(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.career-document {
+    max-width: 210mm;
+    margin: auto;
+    font-size: 9.5pt;
+    line-height: 1.55;
+}
+
+.career-document__page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 297mm;
+    padding: 14mm 16mm 11mm;
+    background: var(--portfolio-surface);
+}
+
+.career-document__page + .career-document__page {
+    margin-top: 24px;
+}
+
+.career-document__eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 10pt;
+    font-weight: 700;
+}
+
+.career-document__header h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin: 0;
+    font-size: 27pt;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.career-document__header h1 span {
+    font-size: 12pt;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.career-document__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 10px;
+    font-size: 9pt;
+}
+
+.career-document a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.career-document__intro {
+    margin: 14px 0 18px;
+    line-height: 1.65;
+}
+
+.career-document__section-heading,
+.career-document__project-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+}
+
+.career-document__section-heading {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.career-document__section-heading h2 {
+    margin: 0;
+    font-size: 13pt;
+}
+
+.career-document__section-heading h2 span {
+    margin-left: 12px;
+    font-size: 10pt;
+    font-weight: 500;
+}
+
+.career-document__section-heading > span,
+.career-document__project-heading > span {
+    color: var(--muted);
+    font-size: 8.5pt;
+}
+
+.career-document__title {
+    margin: 0;
+    font-size: 24pt;
+    line-height: 1.3;
+}
+
+.career-document__project {
+    margin-top: 16px;
+}
+
+.career-document__project-heading h3 {
+    margin: 0;
+    font-size: 12pt;
+    line-height: 1.4;
+}
+
+.career-document__context {
+    margin: 4px 0 0;
+    font-size: 9pt;
+}
+
+.career-document__stack {
+    margin: 3px 0 9px;
+    color: var(--muted);
+    font-size: 8pt;
+}
+
+.career-document__items {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-document__items li {
+    break-inside: avoid;
+}
+
+.career-document__items strong {
+    font-weight: 700;
+}
+
+.career-document__items p {
+    margin: 2px 0 0;
+}
+
+.career-document__verification {
+    margin: 9px 0 0;
+    padding-left: 10px;
+    border-left: 2px solid var(--accent);
+    color: var(--muted);
+    font-size: 8.5pt;
+}
+
+.career-document__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    color: var(--muted);
+    font-size: 7.5pt;
+}
+
+@media screen and (max-width: 700px) {
+    .career-document {
+        font-size: 14px;
+    }
+
+    .career-document__page {
+        min-height: 0;
+        padding: 24px 20px;
+    }
+
+    .career-document__items {
+        gap: 16px;
+    }
+
+    .career-document__project {
+        margin-top: 24px;
+    }
+
+    .career-document__footer {
+        margin-top: 24px;
+    }
+}
+
+@media print {
+    @page career-statement {
+        size: A4;
+        margin: 0;
+    }
+
+    .career-document {
+        page: career-statement;
+    }
+
+    html.career-print-mode,
+    body.career-print-mode {
+        margin: 0;
+        padding: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .career-print {
+        padding: 0;
+    }
+
+    .career-print__toolbar,
+    .career-print-mode .scroll-to-top {
+        display: none;
+    }
+
+    .career-document__page + .career-document__page {
+        margin-top: 0;
+        break-before: page;
+    }
+}
