@@ -48,4 +48,15 @@ export const personalActivities = [
             },
         ],
     },
+    {
+        id: "object-study",
+        title: "오브젝트 스터디",
+        summary: "발표 자료를 작성하고 객체지향 설계에 대해 발표와 문답을 진행했습니다.",
+        links: [
+            {
+                label: "오브젝트 발표 및 학습 기록",
+                href: "https://lavender-pruner-776.notion.site/39982d6639408077bff7c8aba599e28b",
+            },
+        ],
+    },
 ]

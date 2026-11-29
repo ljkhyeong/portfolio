@@ -22,6 +22,7 @@ test("학습은 교육 과정과 그룹 스터디를 한 줄씩 보여주고 경
         "카카오 클라우드 스쿨 개발자 과정 3기",
         "LnS (Learn & Share) — HTTP 완벽 가이드",
         "Effective Java 스터디",
+        "오브젝트 스터디",
     ])
     expect(section).not.toHaveTextContent(careers[0].organization)
 })
