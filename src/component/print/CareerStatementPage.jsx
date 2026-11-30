@@ -20,6 +20,9 @@ const ProjectExperience = ({ project }) => (
                 <li key={item.title}>
                     <strong>{item.title}</strong>
                     <p>{item.text}</p>
+                    {item.verification && (
+                        <p className="career-document__verification">{item.verification}</p>
+                    )}
                 </li>
             ))}
         </ul>
