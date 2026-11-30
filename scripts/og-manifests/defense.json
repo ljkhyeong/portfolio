@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/defense.png",
-    "sourceSha256": "4e4d197a589d20a5a87153c1ff1dc8a016b7a64f29333f61f6a37d8a5bece9f4",
-    "artifactSha256": "7b35a178f589c69cf6a51bb8b6f6a18b0baf1ee93653aefe9751431aae992d50",
+    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
+    "artifactSha256": "72a785a611179133cebe341041a9e7429ddf390eb3e5f256e932c7c63f911a28",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome 157.0.8103.79",
+        "version": "Google Chrome 158.0.8127.88",
         "platform": "darwin",
         "architecture": "arm64"
     }

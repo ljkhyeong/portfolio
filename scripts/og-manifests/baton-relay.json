@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/baton-relay.png",
-    "sourceSha256": "4e4d197a589d20a5a87153c1ff1dc8a016b7a64f29333f61f6a37d8a5bece9f4",
-    "artifactSha256": "13d4256dca8238397b5fead45224fdb09fefb233dad64f15ed16562c13b5275b",
+    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
+    "artifactSha256": "6866d24a89546be96b0d24b12f420eac637a9d7148092181a30d1f56df20f7fa",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome 157.0.8103.79",
+        "version": "Google Chrome 158.0.8127.88",
         "platform": "darwin",
         "architecture": "arm64"
     }

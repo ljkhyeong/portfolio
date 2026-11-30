@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/baton-cal.png",
-    "sourceSha256": "4e4d197a589d20a5a87153c1ff1dc8a016b7a64f29333f61f6a37d8a5bece9f4",
-    "artifactSha256": "71733a626d3a985baea88803117d1f3aae868bb622978aaac1280152fd66208a",
+    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
+    "artifactSha256": "6559a79d35faf41dd453dc433612229f81644eb88c4124e360169fe46e06bc8a",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome 157.0.8103.79",
+        "version": "Google Chrome 158.0.8127.88",
         "platform": "darwin",
         "architecture": "arm64"
     }
