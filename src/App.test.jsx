@@ -599,7 +599,7 @@ test("경력기술서는 별도 인쇄 경로에서 열리고 나가면 인쇄 �
     const { unmount } = render(<App />)
 
     expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("임정규")
-    expect(document.title).toBe("경력기술서 | 임정규")
+    await waitFor(() => expect(document.title).toBe("경력기술서 | 임정규"))
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
         "content",
         "noindex, nofollow",
