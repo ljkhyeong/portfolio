@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/baton-watch.png",
-    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
-    "artifactSha256": "77e209e2bc1e9ac8e70fd9fb697a4b74ee41e1e1b86d204f47e386043f2fa6a4",
+    "sourceSha256": "7240dc96e232fa704eda972e6a9059949c4164cc7291cede63fa4787a158d99b",
+    "artifactSha256": "01725f71a1707f24acdb917ff85a1632ba231771db70919b3ead275ef4f6f9ae",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",

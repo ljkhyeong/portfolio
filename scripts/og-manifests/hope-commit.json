@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/hope-commit.png",
-    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
-    "artifactSha256": "e58a39b4ab94d62cf5d73d2531017f5d0b356e2240746c7ce78872128bcb0317",
+    "sourceSha256": "7240dc96e232fa704eda972e6a9059949c4164cc7291cede63fa4787a158d99b",
+    "artifactSha256": "0dd4de8fe7a2c1259432493f7fda00f520f5313c5f1333dd4e28cb59178330c2",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",

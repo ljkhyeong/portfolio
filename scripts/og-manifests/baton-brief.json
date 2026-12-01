@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/baton-brief.png",
-    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
-    "artifactSha256": "f80906051255fc6a755275a099f8a151b2aec0958730d1db673391a65e695670",
+    "sourceSha256": "7240dc96e232fa704eda972e6a9059949c4164cc7291cede63fa4787a158d99b",
+    "artifactSha256": "57454055fc9638d72adffead60a90808f729f0e8a988e5f612634b7686f90223",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",

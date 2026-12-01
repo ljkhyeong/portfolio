@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/intent-trace.png",
-    "sourceSha256": "9a66f4236a49d84b50ef6647cb1bf343724e79414747f9fd77bcf9b7efa00ac6",
-    "artifactSha256": "387e222592416ee0062d73ba280ddc6878f344c7c06937fc4c3e58fc8f194f0f",
+    "sourceSha256": "7240dc96e232fa704eda972e6a9059949c4164cc7291cede63fa4787a158d99b",
+    "artifactSha256": "3157a78797b9686857e332c1d18e93b8e6aada9a9a158dfdb6939226c1d029b9",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
