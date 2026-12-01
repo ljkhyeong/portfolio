@@ -156,6 +156,28 @@
     .site-nav__links {
         gap: 22px;
     }
+
+    .site-nav--home {
+        column-gap: 16px;
+    }
+
+    .site-nav--home .site-nav__links,
+    .site-nav--home .site-nav__actions {
+        gap: 16px;
+    }
+
+    .site-nav--home .site-nav__links a {
+        font-size: 14px;
+    }
+
+    .site-nav--home .site-nav__contact {
+        justify-content: center;
+        width: 5em;
+        padding-inline: 0;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.4;
+    }
 }
 
 @media (max-width: 800px) {
@@ -232,6 +254,10 @@
     }
 
     .site-nav__actions {
+        gap: 12px;
+    }
+
+    .site-nav--home .site-nav__actions {
         gap: 12px;
     }
 

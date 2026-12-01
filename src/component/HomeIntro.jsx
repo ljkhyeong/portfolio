@@ -2,7 +2,6 @@ import { Fragment } from "react"
 import { assetPath } from "../utils/assetPath"
 import { homeHeroContent } from "../data/homeHero"
 import { portfolioProfile } from "../data/profile"
-import { careerStatementDownload } from "../data/downloads"
 import CareerTimeline from "./CareerTimeline"
 
 // 어떤 개발자인지 한 문장으로 쓰고, 바로 아래 연표로 경력과 프로젝트의 기간과 결과를 보여 준다.
@@ -42,14 +41,6 @@ const HomeIntro = () => (
                     </li>
                     <li>{portfolioProfile.location}</li>
                 </ul>
-                <a
-                    className="home-intro__download"
-                    href={assetPath(careerStatementDownload.fileName)}
-                    download={careerStatementDownload.fileName}
-                >
-                    <span aria-hidden="true">↓</span>
-                    {careerStatementDownload.label}
-                </a>
             </div>
         </div>
         <CareerTimeline />

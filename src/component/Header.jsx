@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { assetPath } from "../utils/assetPath"
+import { careerStatementDownload } from "../data/downloads"
 import PortfolioNavigation from "./PortfolioNavigation"
 
 const HOME_SECTIONS = [
@@ -68,16 +69,26 @@ const Header = () => {
                     </>
                 }
                 actions={
-                    <a
-                        className="site-nav__contact"
-                        href={assetPath("임정규_포트폴리오.pdf")}
-                        aria-label="포트폴리오 PDF 내려받기"
-                        target="_blank"
-                        rel="noreferrer"
-                        download
-                    >
-                        포트폴리오 PDF
-                    </a>
+                    <>
+                        <a
+                            className="site-nav__contact"
+                            href={assetPath("임정규_포트폴리오.pdf")}
+                            aria-label="포트폴리오 PDF 내려받기"
+                            target="_blank"
+                            rel="noreferrer"
+                            download
+                        >
+                            포트폴리오 PDF
+                        </a>
+                        <a
+                            className="site-nav__contact"
+                            href={assetPath(careerStatementDownload.fileName)}
+                            aria-label={careerStatementDownload.label}
+                            download={careerStatementDownload.fileName}
+                        >
+                            경력기술서 PDF
+                        </a>
+                    </>
                 }
             />
         </header>

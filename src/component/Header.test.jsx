@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react"
 import { MemoryRouter } from "react-router-dom"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import Header from "./Header"
+import { careerStatementDownload } from "../data/downloads"
 
 let intersectionCallback
 let disconnect
@@ -60,6 +61,11 @@ test("스크롤 위치에 맞는 홈 섹션을 현재 메뉴로 표시한다", (
     expect(screen.getByRole("link", { name: "포트폴리오 PDF 내려받기" })).toHaveAttribute(
         "download",
     )
+    const careerDownload = screen.getByRole("link", { name: careerStatementDownload.label })
+    expect(decodeURI(careerDownload.getAttribute("href"))).toBe(
+        `/${careerStatementDownload.fileName}`,
+    )
+    expect(careerDownload).toHaveAttribute("download", careerStatementDownload.fileName)
 })
 
 test("헤더를 제거하면 섹션 감지를 종료한다", () => {
