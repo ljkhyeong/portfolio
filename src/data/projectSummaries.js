@@ -1,83 +1,5 @@
-import { warrantTelecomStatus } from "./warrantEvidence.js"
-import { hlsImpact, hlsResult } from "./hlsEvidence.js"
-// 청년정책메이트 범위(공개 main a7f4a69 기준). 로컬 수집은 온통청년 서울 정책의 일부이며,
-// 질문을 제공하는 검토 정책 중 일부는 수집 범위 밖에 있으므로 두 수를 "그중"으로 잇지 않는다.
-export const youthPolicyCoverage = {
-    sourcePolicies: 730,
-    collectedPolicies: 90,
-    questionPolicies: 15,
-}
-
+import { warrantTelecom } from "./warrantEvidence.js"
 export const projectSummaries = [
-    {
-        id: "baton",
-        homeHighlight: "전송 작업을 새로 만들지 않습니다",
-        homeCategory: "personal",
-        index: "01",
-        projectType: "personal",
-        presentation: "featured",
-        title: "BATON",
-        navigationLabel: "BATON",
-        eyebrow: "역할, 반복 업무, 인수인계 서비스",
-        homeSummary:
-            "팀 업무와 인수인계를 관리하는 서비스입니다. 핵심 업무는 Core에 두고, 링크 발급과 URL 점검 등 6개 기능은 마이크로서비스로 분리했습니다.",
-        homeRepository: {
-            label: "GitHub",
-            href: "https://github.com/ljkhyeong/baton",
-        },
-        summary:
-            "역할, 반복 업무, 인수인계 문서를 기록하고 여러 팀의 할 일을 모아 보여 줍니다. 링크, URL 점검, 이벤트 전달, 주간 보고서, 캘린더, WebRTC는 6개 마이크로서비스로 분리했습니다.",
-        homeStory:
-            "링크는 멱등 키로 중복 생성을 막습니다. 같은 이벤트 ID를 다시 받으면 전송 작업을 새로 만들지 않습니다. URL 점검 서버의 장애를 대상 URL 장애와 구분하고, 주간 보고서의 변경 이력을 보존합니다.",
-        homeCheck:
-            "보고서, 캘린더, 통화는 로컬 연동을 확인했습니다. 배포 환경의 전체 연동은 미검증입니다.",
-        coverScreenshot: {
-            id: "today",
-            src: "baton-core-today.webp",
-            label: "내 할 일",
-            caption: "도착한 인수인계와 내가 맡은 업무",
-            alt: "BATON 할 일 화면에서 도착한 인수인계 알림과 내 업무를 확인하는 모습",
-            note: "테스트 데이터로 찍은 화면",
-            width: 1440,
-            height: 960,
-        },
-        period: "2026.07.20 — 현재",
-        route: "/projects/baton",
-        tags: ["Java / Kotlin", "Spring Boot", "MySQL / PostgreSQL", "RabbitMQ / AWS SQS FIFO"],
-        visual: "baton",
-        stage: "개발 중",
-        visibility: "공개 저장소 6개",
-        // 메인 서비스 지도와 상세 아키텍처 도식이 같은 역할 문구를 사용한다.
-        coreRole: "조직, 역할 및 인수인계",
-        serviceLinks: [
-            { id: "go", name: "GO", route: "/projects/baton/go", role: "짧은 링크 발급" },
-            {
-                id: "watch",
-                name: "WATCH",
-                route: "/projects/baton/watch",
-                role: "외부 URL 상태 점검",
-            },
-            {
-                id: "relay",
-                name: "RELAY",
-                route: "/projects/baton/relay",
-                role: "Core 이벤트 외부 전달",
-            },
-            {
-                id: "brief",
-                name: "BRIEF",
-                route: "/projects/baton/brief",
-                role: "운영 점검 및 주간 보고서",
-            },
-            {
-                id: "cal",
-                name: "CAL",
-                route: "/projects/baton/cal",
-                role: "읽기 전용 캘린더 구독",
-            },
-            { id: "round", name: "ROUND", route: "/projects/baton/round", role: "WebRTC 스터디룸" },
-        ],
-    },
     {
         id: "warrant",
         homeHighlight: "SKIP LOCKED로 중복 실행을 막았습니다",
@@ -90,14 +12,11 @@ export const projectSummaries = [
         title: "전송형 전자영장 시스템",
         navigationLabel: "전자영장",
         eyebrow: "BEINTECH / LG CNS 컨소시엄 / 해양경찰 KICS 전자영장 연계",
-        timelineLabel: "전송형 전자영장",
         homeSummary:
-            "해양경찰 KICS 통신사실확인자료 개선과 전자영장 연계를 전담하고, 별정통신사 연계를 설계부터 테스트까지 단독 수행했습니다.",
-        summary:
-            "5개 기관과 금융기관, 통신사를 연결하는 전송형 전자영장 시스템입니다. 해양경찰 KICS 연계 API와 배치, EAI/SFTP 기반 3통신사 연계를 구현했습니다. 별정통신사 연계의 규약 분석, 설계, 개발과 테스트를 단독 수행하고 회신 배치 담당 개발자의 구현을 이끌었습니다.",
+            "해양경찰 KICS의 통신사실확인자료 요청 화면과 연계 API, 배치를 개선했습니다. 별정통신사 연계에서는 요청 발송과 실패 건 재처리를 구현하고, 회신 배치 담당자와 파일 수신 및 DB 갱신 규칙을 공유했습니다.",
+        summary: `해양경찰 KICS의 업무 화면과 연계 API, 배치를 개발하고 통신 3사와 EAI/SFTP 방식으로 자료를 주고받도록 구현했습니다. ${warrantTelecom.design}`,
         homeStory:
             "이중화 연계 서버에서 SKIP LOCKED로 중복 실행을 막았습니다. 외부 API는 트랜잭션 밖에서 호출하고, 중단된 작업은 설정한 시간이 지나면 재처리합니다.",
-        homeCheck: warrantTelecomStatus,
         period: "2026.03.24 — 현재",
         route: "/projects/e-warrant",
         tags: ["Java 11", "Spring Boot 2.6", "Spring Batch", "Oracle Database", "WebSquare"],
@@ -107,16 +26,16 @@ export const projectSummaries = [
     },
     {
         id: "happygallery",
-        homeHighlight: "결제는 주문 ID로, 환불은 환불 요청의 멱등 키로 결과를 조회합니다",
+        homeHighlight: "주문 ID로 승인 여부를 확인하고 결제 키로 취소 내역을 조회합니다",
         homeCategory: "personal",
         index: "02",
         projectType: "personal",
         presentation: "featured",
-        title: "happyGallery",
-        navigationLabel: "happyGallery",
+        title: "HappyGallery",
+        navigationLabel: "HappyGallery",
         eyebrow: "공방 상품 판매와 예약 서비스",
         homeSummary:
-            "공방의 상품 주문과 클래스 예약을 받고, 스마트스토어 주문과 재고를 동기화하는 서비스입니다. 카드와 간편결제는 Toss로 연동했습니다.",
+            "공방의 상품 주문과 클래스 예약을 받고, 스마트스토어 주문과 재고를 동기화하는 서비스입니다. React로 사용자와 관리자 화면을, Spring Boot로 주문 및 예약 API를 개발했습니다.",
         liveSite: {
             label: "서비스 보기",
             href: "https://happy-gallery.com",
@@ -127,18 +46,17 @@ export const projectSummaries = [
             href: "https://github.com/ljkhyeong/happyGallery",
         },
         summary:
-            "공방 상품 주문과 클래스 예약을 처리합니다. 카드와 간편결제, 스마트스토어 주문과 재고 동기화, 공휴일과 주소 조회를 구현했습니다.",
+            "공방 상품 주문과 클래스 예약을 처리합니다. React 화면과 Spring Boot API를 개발하고, 스마트스토어 주문과 재고를 동기화했습니다.",
         homeStory:
-            "결제사 응답이 유실되면 결제는 주문 ID로, 환불은 환불 요청의 멱등 키로 결과를 조회합니다. 미전송 알림은 Outbox로 재처리하고, 스마트스토어 주문은 수량 변경분만 재고에 반영합니다.",
-        homeCheck:
-            "모의 결제사로 통합 테스트했습니다. 네이버, Toss, NHN 실제 계정 연동은 미검증입니다.",
+            "결제사 응답이 유실되면 주문 ID로 승인 여부를 확인하고 결제 키로 취소 내역을 조회합니다. 환불 요청별 UUID와 금액을 대조해 중복 환불을 막습니다. 미전송 알림은 별도 Worker가 Outbox에서 읽어 처리합니다.",
+        homeCheck: "결제와 환불은 모의 결제사로 검증했습니다.",
         coverScreenshot: {
             id: "product-options",
             src: "happygallery-product-options.webp",
             label: "상품 옵션",
             caption: "색상과 각인 선택, 옵션별 가격과 주문 가능 수량",
             alt: "happyGallery 상품 상세에서 색상과 각인 문구를 고르고 옵션 조합별 가격과 추가 가능 수량을 확인하는 주문표",
-            note: "개발 브랜치 디자인과 모의 응답으로 찍은 화면",
+            note: "테스트 데이터로 촬영한 화면",
             width: 1440,
             height: 960,
         },
@@ -150,129 +68,8 @@ export const projectSummaries = [
         visibility: "서비스와 저장소 공개",
     },
     {
-        id: "youth-policy-mate",
-        homeHighlight: "신청 가능, 불가, 추가 확인 필요로 안내합니다",
-        homeCategory: "more",
-        index: "01",
-        projectType: "webapp",
-        presentation: "webapp-case",
-        title: "청년정책메이트",
-        navigationLabel: "청년정책메이트",
-        eyebrow: "서울 청년 정책 탐색과 마감 알림 웹앱",
-        homeRepository: {
-            label: "GitHub",
-            href: "https://github.com/ljkhyeong/youth-policy-mate",
-        },
-        homeSummary: `서울 청년 정책을 검색하고 변경과 마감을 알려 주는 웹앱입니다. 검토한 정책 ${youthPolicyCoverage.questionPolicies}건의 일부 조건을 비교해 신청 가능, 불가, 추가 확인 필요로 안내합니다.`,
-        homeCheck:
-            "정책 조회와 조건 판정은 통합 테스트했습니다. OAuth, OpenAI, Resend 운영 연동은 미검증입니다.",
-        coverScreenshot: {
-            id: "home",
-            src: "youth-policy-mate-home.webp",
-            label: "정책 탐색 홈",
-            caption: "상황을 선택해 분야별 정책을 찾는 웹앱 홈",
-            alt: "상황을 선택해 분야별 정책을 찾는 청년정책메이트 홈",
-            note: "로컬에서 공개 정책 데이터로 찍은 화면",
-            width: 780,
-            height: 1688,
-            // 세로 화면은 카드(16:10)에서 위쪽만 보이므로 그 부분만 잘라 둔다.
-            homeImage: {
-                src: "youth-policy-mate-home-cover.webp",
-                width: 780,
-                height: 488,
-                crop: { x: 0, y: 0 },
-            },
-        },
-        summary: `자치구와 검색어로 정책을 찾고 접수 중인 정책을 먼저 보여 줍니다. 검토한 정책 ${youthPolicyCoverage.questionPolicies}건은 신청 요건 일부를 확인합니다. 저장한 정책의 변경 비교, 마감 일정, 알림과 관리자용 조건 규칙 검토를 제공합니다.`,
-        period: "2026.08.30 — 현재",
-        route: "/projects/youth-policy-mate",
-        tags: ["Java 25 / Spring Boot 4.1", "Next.js 16 / React 19", "TypeScript", "PostgreSQL 18"],
-        visual: "youth-policy-mate",
-        stage: "개발 중",
-        visibility: "공개 저장소",
-    },
-    {
-        id: "hope-commit",
-        homeHighlight: "리뷰 항목과 변경된 코드 줄을 함께 보여 주는 HTML",
-        homeCategory: "more",
-        index: "01",
-        projectType: "tooling",
-        presentation: "tooling-case",
-        title: "Hope Commit",
-        homeRepository: {
-            label: "GitHub",
-            href: "https://github.com/ljkhyeong/hope-commit",
-        },
-        navigationLabel: "Hope Commit",
-        eyebrow: "Hope 6.0.0 비공식 포크 / 커밋 AI 리뷰 HTML",
-        homeSummary:
-            "SeungIl 님의 Hope 6.0.0을 포크해 AI 커밋 리뷰를 추가했습니다. 리뷰 항목과 변경된 코드 줄을 함께 보여 주는 HTML을 생성합니다.",
-        homeCheck:
-            "v5.0.2를 공개했습니다. 리뷰의 코드 참조 검증과 자격 증명 제외를 자동화 테스트했습니다.",
-        coverScreenshot: {
-            id: "review-summary",
-            src: "hope-commit-review-summary.webp",
-            label: "커밋 리뷰 요약",
-            caption: "대상 커밋, 변경 범위와 검증 결과",
-            alt: "Hope Commit HTML에서 대상 커밋과 변경 범위 및 검증 결과를 확인하는 모습",
-            note: "실제로 생성한 리뷰 화면",
-            width: 1440,
-            height: 900,
-        },
-        summary:
-            "SeungIl 님의 Hope 6.0.0을 포크한 비공식 도구입니다. 지정한 커밋만 검토하고 각 설명을 실제 변경 줄에 연결한 오프라인 HTML 리뷰를 생성합니다.",
-        period: "2026.08.22 — 현재",
-        route: "/projects/hope-commit",
-        tags: ["JavaScript", "Node.js 22", "Git CLI", "Playwright"],
-        visual: "hope-commit",
-        stage: "개발 중",
-        visibility: "공개 저장소",
-    },
-    {
-        id: "intent-trace",
-        homeHighlight: "변경 이유와 검증 결과를 커밋, 파일, 줄 단위로 기록",
-        homeCategory: "more",
-        index: "02",
-        projectType: "tooling",
-        presentation: "tooling-case",
-        title: "IntentTrace",
-        homeRepository: {
-            label: "GitHub",
-            href: "https://github.com/ljkhyeong/intent-trace",
-        },
-        navigationLabel: "IntentTrace",
-        eyebrow: "AI 코드 변경의 요청, 근거, 검증 기록",
-        homeSummary:
-            "AI가 바꾼 코드의 변경 이유와 검증 결과를 커밋, 파일, 줄 단위로 기록하는 도구입니다. 웹, IntelliJ, Zed에서 기록을 조회합니다.",
-        homeCheck:
-            "v0.7.0 실행 JAR과 IntelliJ 플러그인을 공개했습니다. PR Check Run 게시와 서버 운영 배포는 미검증입니다.",
-        coverScreenshot: {
-            id: "history",
-            src: "intent-trace-history.webp",
-            label: "파일과 줄로 기록 찾기",
-            caption: "파일과 줄 번호로 변경 기록 검색, 당시 코드 조회",
-            alt: "파일 경로와 줄 번호로 찾은 변경 기록 목록과 GitHub 코드 링크가 보이는 화면",
-            note: "테스트 데이터로 찍은 화면",
-            width: 1440,
-            height: 960,
-        },
-        summary:
-            "AI 코드의 변경 이유와 검증 결과를 커밋, 파일, 줄에 연결해 남깁니다. 웹과 IDE에서 기록을 검색하고 원본 코드, 이슈, PR, CI 결과를 함께 확인합니다.",
-        period: "2026.08.27 — 현재",
-        route: "/projects/intent-trace",
-        tags: [
-            "Kotlin / JDK 21",
-            "Spring Boot / Spring AI",
-            "PostgreSQL / H2",
-            "IntelliJ Platform",
-        ],
-        visual: "intent-trace",
-        stage: "개발 중",
-        visibility: "공개 저장소",
-    },
-    {
         id: "defense",
-        homeHighlight: "장애 원인을 좁히는 방법을 익혔습니다",
+        homeHighlight: "중단된 배치를 복구했습니다",
         homeCategory: "career",
         agencyScope: "국방부 산하 4개 기관 연계 시스템",
         index: "02",
@@ -284,7 +81,7 @@ export const projectSummaries = [
         homeSummary:
             "군사법원, 군검찰, 군사경찰의 수용자 자료를 군교정 DB에 반영하는 배치를 개발했습니다. CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드도 구현했습니다.",
         homeStory:
-            "통합 모니터링이 없는 폐쇄망에서 실행 이력, 서버 로그와 DB 상태를 대조하며 장애 원인을 좁히는 방법을 익혔습니다.",
+            "통합 모니터링이 없는 폐쇄망에서 실행 이력, 서버 로그와 DB 상태를 대조해 중단된 배치를 복구했습니다.",
         summary:
             "국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.",
         period: "2024.06.23 — 2026.01.30",
@@ -293,30 +90,6 @@ export const projectSummaries = [
         visual: "defense",
         stage: "종료",
         visibility: "담당 범위만 공개",
-    },
-    {
-        id: "webrtc",
-        homeHighlight: hlsImpact,
-        homeCategory: "more",
-        index: "2023 교육 프로젝트",
-        projectType: "education",
-        presentation: "prior-experience",
-        title: "WebRTC/HLS 현장강의 보조 서비스",
-        homeRepository: {
-            label: "HLS GitHub",
-            href: "https://github.com/TeamyRoom/TMeRoom-HLSServer",
-        },
-        eyebrow: "카카오 클라우드 스쿨 3기",
-        timelineLabel: "WebRTC/HLS 팀 프로젝트",
-        homeSummary: `실시간 강의와 다시보기를 제공하는 교육 프로젝트입니다. RTP-HLS 변환 서버와 재생 화면을 맡았습니다. ${hlsResult}.`,
-        coverText: { text: "RTP → HLS → React", label: "맡은 부분", note: "변환 서버와 재생 화면" },
-        summary: `WebRTC 실시간 강의와 HLS 다시보기를 제공하는 서비스입니다. RTP-HLS 변환 서버와 재생 화면을 맡았습니다. ${hlsResult}.`,
-        period: "2023.09.01 — 2023.11.10",
-        route: "/projects/webrtc",
-        tags: ["WebRTC", "HLS", "React", "FFmpeg", "GStreamer"],
-        visual: "webrtc",
-        stage: "종료",
-        visibility: "공개 저장소",
     },
 ]
 

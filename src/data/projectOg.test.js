@@ -13,10 +13,7 @@ describe("프로젝트 공유 이미지", () => {
         }
     })
 
-    test("BATON의 여섯 서비스도 개별 이미지로 구분한다", () => {
-        expect(
-            projectOgCards.filter((card) => card.serviceId).map((card) => card.serviceId),
-        ).toEqual(["go", "watch", "relay", "brief", "cal", "round"])
+    test("홈에는 기본 공유 이미지를 사용한다", () => {
         expect(routeMeta["/"].image).toBe("/og-cover.png")
     })
 })

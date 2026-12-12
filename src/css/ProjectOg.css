@@ -64,18 +64,6 @@
     display: block;
 }
 
-.project-og__title--service > span:first-child {
-    font-size: 28px;
-    letter-spacing: 0.04em;
-    line-height: 1.5;
-}
-
-.project-og__title--service > span:last-child {
-    font-size: 72px;
-    letter-spacing: -0.035em;
-    line-height: 1.14;
-}
-
 .project-og__description {
     margin: 28px 0 0;
     color: var(--og-muted);

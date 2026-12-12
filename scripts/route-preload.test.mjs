@@ -24,20 +24,12 @@ const manifest = {
         imports: ["_vendor-b.js", "index.html", "_CaseShowcase-c.js"],
         isDynamicEntry: true,
     },
-    "src/component/project/BatonServiceCaseStudy.jsx": {
-        file: "assets/BatonServiceCaseStudy-e.js",
-        imports: ["index.html", "_CaseShowcase-c.js"],
-        isDynamicEntry: true,
-    },
 }
 
 describe("경로별 미리 불러오기", () => {
     test("경로에 맞는 화면 청크를 찾고 홈은 대상이 아니다", () => {
         expect(routeEntryModule(manifest, "/projects/happygallery")).toBe(
             "src/component/project/ProjectCaseStudy.jsx",
-        )
-        expect(routeEntryModule(manifest, "/projects/baton/relay")).toBe(
-            "src/component/project/BatonServiceCaseStudy.jsx",
         )
         expect(routeEntryModule(manifest, "/")).toBeNull()
         expect(() => routeEntryModule(manifest, "/search")).toThrow("PortfolioKnowledgePage")
@@ -61,7 +53,6 @@ describe("경로별 미리 불러오기", () => {
         ]
         expect(firstScreenshotPath(projects, "/projects/happygallery")).toBe("a b.webp")
         expect(firstScreenshotPath(projects, "/projects/e-warrant")).toBeNull()
-        expect(firstScreenshotPath(projects, "/projects/baton/relay")).toBeNull()
 
         const tags = renderPreloadTags({
             scripts: ["assets/x.js"],

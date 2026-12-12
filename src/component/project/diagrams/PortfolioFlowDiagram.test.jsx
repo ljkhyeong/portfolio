@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import PortfolioFlowDiagram from "./PortfolioFlowDiagram"
 
-test.each(["defense", "webrtc", "intent-trace", "youth-policy-mate"])(
+test.each(["defense", "knowledge"])(
     "%s 구조도는 제목, 설명과 키보드 스크롤 영역을 제공한다",
     (variant) => {
         const { container } = render(<PortfolioFlowDiagram variant={variant} />)

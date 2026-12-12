@@ -51,4 +51,4 @@ for (const card of projectOgCards) {
         sourceSha256: projectFingerprint,
     })
 }
-console.log(`프로젝트 및 BATON 서비스 공유 이미지 ${projectOgCards.length}개 확인`)
+console.log(`프로젝트 공유 이미지 ${projectOgCards.length}개 확인`)

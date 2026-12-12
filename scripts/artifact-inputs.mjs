@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url"
 export const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 const runtimeSourceTargets = [
-    "src/data/hlsEvidence.js",
     "src/component/HighlightedText.jsx",
     "package.json",
     "package-lock.json",
@@ -31,8 +30,6 @@ const commonRenderSourceTargets = [
     "src/component/PortfolioNavigation.jsx",
     "src/component/Projects.jsx",
     "src/component/About.jsx",
-    "src/component/CareerTimeline.jsx",
-    "src/component/GithubActivity.jsx",
     "src/component/NotFound.jsx",
     "src/component/ScrollToTopButton.jsx",
     "src/css/PortfolioNavigation.css",
@@ -41,9 +38,7 @@ const commonRenderSourceTargets = [
     "src/data/profile.js",
     "src/data/downloads.js",
     "src/data/homeHero.js",
-    "src/data/githubActivity.json",
     "src/data/homeSkills.js",
-    "src/data/timeline.js",
     "src/data/projectSummaries.js",
     "src/data/warrantEvidence.js",
     "src/data/routeMeta.js",
@@ -51,8 +46,6 @@ const commonRenderSourceTargets = [
     "src/utils/assetPath.js",
     "src/utils/assetVersion.js",
     "src/utils/coverImage.js",
-    "src/utils/githubActivity.js",
-    "public/ljkhyeong-avatar.png",
 ]
 
 const artifactPipelineSourceTargets = [
@@ -79,10 +72,6 @@ export const projectOgSourceTargets = [
     "src/data/projectOg.js",
     "src/data/projectSummaries.js",
     "src/css/ProjectOg.css",
-    "src/component/project/diagrams/BatonServiceFlowDiagram.jsx",
-    "src/component/project/diagrams/useCenteredDiagramViewport.js",
-    "src/css/BatonServiceFlowDiagram.css",
-    "src/data/batonServicePresentation.js",
 ]
 
 export const portfolioPdfSourceTargets = [

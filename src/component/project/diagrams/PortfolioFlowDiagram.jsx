@@ -1,5 +1,4 @@
 import { useId } from "react"
-import { youthPolicyCoverage } from "../../../data/projectSummaries"
 import useCenteredDiagramViewport from "./useCenteredDiagramViewport"
 
 // 라벨 배경은 글자 길이에 맞춘다. 상세 화면의 10px 본문 글꼴로 측정하면 한글은 약 9,
@@ -15,6 +14,148 @@ const estimateLabelWidth = (label) =>
     )
 
 const diagrams = {
+    architecture: {
+        description:
+            "웹 어댑터가 애플리케이션의 입력 포트를 호출합니다. DB와 외부 연동 어댑터는 출력 포트를 구현합니다. 애플리케이션은 도메인에 의존합니다.",
+        height: 300,
+        zones: [],
+        nodes: [
+            {
+                id: "web",
+                x: 12,
+                y: 96,
+                width: 200,
+                height: 108,
+                tag: "입력 어댑터",
+                title: ["웹 API"],
+                detail: ["HTTP 요청과 응답"],
+            },
+            {
+                id: "application",
+                x: 290,
+                y: 96,
+                width: 220,
+                height: 108,
+                tag: "애플리케이션",
+                title: ["주문과 예약 처리"],
+                detail: ["입력 포트와 출력 포트"],
+                kind: "focal",
+            },
+            {
+                id: "domain",
+                x: 586,
+                y: 96,
+                width: 150,
+                height: 108,
+                tag: "도메인",
+                title: ["업무 규칙"],
+                detail: ["주문 상태와 재고"],
+            },
+            {
+                id: "db",
+                x: 758,
+                y: 8,
+                width: 190,
+                height: 104,
+                tag: "출력 어댑터",
+                title: ["DB 접근"],
+                detail: ["JPA와 MySQL"],
+            },
+            {
+                id: "external",
+                x: 758,
+                y: 188,
+                width: 190,
+                height: 104,
+                tag: "출력 어댑터",
+                title: ["외부 서비스"],
+                detail: ["결제와 알림"],
+            },
+        ],
+        edges: [
+            { d: "M212 150 H290" },
+            { d: "M510 150 H586", kind: "accent" },
+            { d: "M758 60 H400 V96" },
+            { d: "M758 240 H400 V204" },
+        ],
+    },
+    delivery: {
+        description:
+            "GitHub Actions에서 테스트와 컨테이너 검사를 병렬로 진행합니다. 모두 성공하면 검사한 이미지를 게시하고 GitOps 브랜치에 해시를 기록합니다. Argo CD가 해당 이미지를 k3s에 배포합니다.",
+        height: 312,
+        zones: [],
+        nodes: [
+            {
+                id: "source",
+                x: 8,
+                y: 106,
+                width: 138,
+                height: 96,
+                tag: "소스 변경",
+                title: ["main 병합"],
+                detail: ["호환성 검사"],
+            },
+            {
+                id: "tests",
+                x: 182,
+                y: 18,
+                width: 185,
+                height: 116,
+                tag: "GitHub Actions",
+                title: ["코드와 설정 검사"],
+                detail: ["모듈 테스트, E2E", "npm audit, 배포 설정"],
+            },
+            {
+                id: "scan",
+                x: 182,
+                y: 174,
+                width: 185,
+                height: 116,
+                tag: "GitHub Actions",
+                title: ["이미지 빌드와 검사"],
+                detail: ["백엔드, 프론트엔드", "Trivy 취약점 검사"],
+            },
+            {
+                id: "publish",
+                x: 405,
+                y: 98,
+                width: 155,
+                height: 112,
+                tag: "모두 통과",
+                title: ["GHCR 게시"],
+                detail: ["검사한 이미지", "재빌드 없이 게시"],
+                kind: "focal",
+            },
+            {
+                id: "gitops",
+                x: 590,
+                y: 98,
+                width: 168,
+                height: 112,
+                tag: "GitOps",
+                title: ["배포 버전 기록"],
+                detail: ["gitops-production", "이미지 해시 갱신"],
+            },
+            {
+                id: "argo",
+                x: 788,
+                y: 98,
+                width: 164,
+                height: 112,
+                tag: "Argo CD",
+                title: ["k3s 롤링 배포"],
+                detail: ["백업과 호환성 확인", "배포 후 서비스 점검"],
+            },
+        ],
+        edges: [
+            { d: "M146 154 H164 V76 H182" },
+            { d: "M164 154 V232 H182" },
+            { d: "M367 76 H386 V154 H405" },
+            { d: "M367 232 H386 V154", join: true },
+            { d: "M560 154 H590", kind: "accent" },
+            { d: "M758 154 H788", kind: "accent" },
+        ],
+    },
     defense: {
         title: "기관별 수용자 정보를 검증해 군교정 DB에 반영",
         summary:
@@ -103,314 +244,6 @@ const diagrams = {
         ],
         note: "실선은 정상 처리, 점선은 중단된 배치의 재실행 경로입니다.",
     },
-    webrtc: {
-        title: "강의 영상을 WebRTC 실시간 시청과 HLS 다시보기로 분리",
-        summary:
-            "실시간 강의는 mediasoup에서 WebRTC로 전송하고, RTP 출력은 FFmpeg와 GStreamer에서 HLS로 변환해 다시보기에 사용합니다.",
-        description:
-            "강의 영상 입력을 mediasoup에서 WebRTC 실시간 전송과 RTP 출력으로 나누고, RTP는 FFmpeg와 GStreamer에서 HLS로 변환해 React 다시보기 화면에 제공하는 흐름입니다.",
-        height: 480,
-        zones: [
-            { x: 24, y: 40, width: 208, height: 352, label: "미디어 라우터" },
-            { x: 280, y: 40, width: 400, height: 352, label: "미디어 처리" },
-            { x: 728, y: 40, width: 208, height: 352, label: "React 클라이언트" },
-        ],
-        nodes: [
-            {
-                id: "mediasoup",
-                x: 56,
-                y: 160,
-                width: 144,
-                height: 112,
-                tag: "미디어 서버",
-                title: ["mediasoup"],
-                detail: ["강의 영상 입력"],
-                kind: "focal",
-            },
-            {
-                id: "webrtc",
-                x: 312,
-                y: 72,
-                width: 160,
-                height: 96,
-                tag: "실시간 전송",
-                title: ["WebRTC 전송"],
-                detail: ["낮은 지연 재생"],
-            },
-            {
-                id: "live-client",
-                x: 760,
-                y: 72,
-                width: 144,
-                height: 96,
-                tag: "결과",
-                title: ["실시간 시청"],
-                detail: ["React 화면"],
-            },
-            {
-                id: "rtp",
-                x: 312,
-                y: 272,
-                width: 160,
-                height: 96,
-                tag: "영상 출력",
-                title: ["RTP 출력"],
-                detail: ["다시보기 원본"],
-            },
-            {
-                id: "transcode",
-                x: 504,
-                y: 272,
-                width: 160,
-                height: 96,
-                tag: "맡은 변환 서버",
-                title: ["FFmpeg /", "GStreamer"],
-                detail: ["HLS 세그먼트 생성"],
-            },
-            {
-                id: "replay-client",
-                x: 760,
-                y: 272,
-                width: 144,
-                height: 96,
-                tag: "결과",
-                title: ["지난 구간 재생"],
-                detail: ["React HLS 화면"],
-            },
-        ],
-        edges: [
-            {
-                d: "M200 188 H248 Q256 188 256 180 V128 Q256 120 264 120 H312",
-                kind: "accent",
-            },
-            { d: "M472 120 H760", label: "WebRTC", labelX: 616, labelY: 108 },
-            { d: "M200 244 H248 Q256 244 256 252 V312 Q256 320 264 320 H312" },
-            { d: "M472 320 H504" },
-            { d: "M664 320 H760", label: "HLS", labelX: 712, labelY: 308 },
-        ],
-        note: "실시간 영상은 WebRTC로, 지난 구간은 HLS 재생 목록과 세그먼트로 제공합니다.",
-    },
-    "intent-trace": {
-        title: "변경 기록 공개와 기존 기록 대체",
-        summary:
-            "공개 요청 시 작성자 확인과 코드 상태 일치를 검사합니다. 새 기록으로 대체한 뒤에도 기존 기록을 조회할 수 있습니다.",
-        description:
-            "사용자 요청과 코드 근거를 기록하고, 작성자 확인 뒤 공개 요청 때 제출된 코드 상태를 비교해 일치하면 공개하고 다르면 거절합니다. 새 기록으로 대체한 기존 기록에는 대체 상태와 새 기록의 링크를 남깁니다.",
-        height: 552,
-        zones: [
-            { x: 24, y: 40, width: 912, height: 288, label: "기록 공개" },
-            { x: 24, y: 360, width: 912, height: 152, label: "기록 대체" },
-        ],
-        nodes: [
-            {
-                id: "record",
-                x: 48,
-                y: 88,
-                width: 168,
-                height: 104,
-                tag: "기록",
-                title: ["변경 기록"],
-                detail: ["사용자 요청과 코드 위치", "검증 결과"],
-            },
-            {
-                id: "author-confirmation",
-                x: 288,
-                y: 88,
-                width: 152,
-                height: 104,
-                tag: "작성자",
-                title: ["작성자 확인"],
-                detail: ["확인한 코드 상태"],
-            },
-            {
-                id: "publish-gate",
-                x: 496,
-                y: 88,
-                width: 192,
-                height: 104,
-                tag: "공개 검사",
-                title: ["공개 요청 검증"],
-                detail: ["제출된 코드 상태 비교"],
-                kind: "focal",
-            },
-            {
-                id: "published",
-                x: 760,
-                y: 88,
-                width: 144,
-                height: 104,
-                tag: "공개됨",
-                title: ["기록 조회"],
-                detail: ["웹 / IntelliJ / Zed"],
-            },
-            {
-                id: "rejected",
-                x: 496,
-                y: 232,
-                width: 192,
-                height: 72,
-                tag: "거절됨",
-                title: ["공개 거절"],
-                kind: "external",
-            },
-            {
-                id: "replacement",
-                x: 48,
-                y: 392,
-                width: 208,
-                height: 96,
-                tag: "새 기록",
-                title: ["새 기록 공개"],
-                detail: ["대체할 기록을 먼저 공개"],
-            },
-            {
-                id: "supersede-request",
-                x: 360,
-                y: 392,
-                width: 208,
-                height: 96,
-                tag: "대체 요청",
-                title: ["기존 기록 대체 요청"],
-                detail: ["작성자의 별도 요청"],
-            },
-            {
-                id: "superseded",
-                x: 712,
-                y: 392,
-                width: 192,
-                height: 96,
-                tag: "대체됨",
-                title: ["새 기록으로 대체"],
-                detail: ["기존 기록 조회 가능"],
-            },
-        ],
-        edges: [
-            { d: "M216 140 H288" },
-            { d: "M440 140 H496" },
-            {
-                d: "M688 140 H760",
-                kind: "accent",
-                label: "일치",
-                labelX: 724,
-                labelY: 128,
-            },
-            {
-                d: "M592 192 V232",
-                label: "불일치",
-                labelX: 636,
-                labelY: 216,
-            },
-            { d: "M256 440 H360" },
-            { d: "M568 440 H712" },
-        ],
-        note: "기존 기록을 대체하려면 새 기록을 먼저 공개해야 합니다. 대체된 기록에는 대체됨(SUPERSEDED) 상태와 새 기록의 링크를 남깁니다.",
-    },
-    "youth-policy-mate": {
-        title: "공개 정책 조회와 조건 확인, 일정, 알림",
-        summary:
-            "수집한 정책과 검토한 질문으로 신청 조건을 확인하고, 저장한 관심 정책의 마감 일정과 알림을 제공합니다.",
-        description:
-            "Next.js에서 정책과 조건을 확인하고 Spring API가 판정 근거, 관심 정책 저장, 일정과 알림을 처리합니다. 정책, 회원, 알림 상태는 JDBC로 PostgreSQL에 저장합니다.",
-        height: 608,
-        zones: [
-            { x: 24, y: 40, width: 912, height: 160, label: "조건 입력 화면" },
-            {
-                x: 24,
-                y: 236,
-                width: 912,
-                height: 328,
-                label: "정책 API와 회원 기능",
-            },
-        ],
-        nodes: [
-            {
-                id: "conditions",
-                x: 48,
-                y: 80,
-                width: 224,
-                height: 104,
-                tag: "입력",
-                title: ["조건 입력(선택)"],
-                detail: ["생년월일, 자치구, 취업 상태"],
-            },
-            {
-                id: "condition-confirmation",
-                x: 384,
-                y: 80,
-                width: 256,
-                height: 104,
-                tag: "웹 화면",
-                title: ["입력 내용 확인"],
-                detail: ["조건 확인 요청, 회원 저장 선택"],
-            },
-            {
-                id: "development-data",
-                x: 48,
-                y: 364,
-                width: 224,
-                height: 104,
-                tag: "공개 데이터",
-                title: ["정책과 검토한 질문"],
-                detail: [
-                    `정책 ${youthPolicyCoverage.collectedPolicies}건`,
-                    `조건 질문 ${youthPolicyCoverage.questionPolicies}건`,
-                ],
-                kind: "external",
-            },
-            {
-                id: "eligibility",
-                x: 360,
-                y: 288,
-                width: 232,
-                height: 104,
-                tag: "Spring API",
-                title: ["조건별 판정"],
-                detail: ["요건 확인, 추가 확인 구분"],
-                kind: "focal",
-            },
-            {
-                id: "reminder-candidates",
-                x: 360,
-                y: 432,
-                width: 232,
-                height: 104,
-                tag: "Spring API",
-                title: ["일정과 알림 처리"],
-                detail: ["마감과 수신 동의 확인", "예약, 취소, Outbox"],
-            },
-            {
-                id: "result",
-                x: 712,
-                y: 288,
-                width: 192,
-                height: 104,
-                tag: "웹 화면",
-                title: ["판정과 근거"],
-                detail: ["실제 웹 화면"],
-            },
-            {
-                id: "reminder-view",
-                x: 712,
-                y: 432,
-                width: 192,
-                height: 104,
-                tag: "회원 화면",
-                title: ["관심 정책 일정과 알림"],
-                detail: ["실제 웹 화면"],
-            },
-        ],
-        edges: [
-            { d: "M272 132 H384" },
-            { d: "M512 184 V252 H476 V288", kind: "accent" },
-            { d: "M272 392 H304 Q312 392 312 384 V348 Q312 340 320 340 H360", kind: "accent" },
-            { d: "M272 440 H304 Q312 440 312 448 V476 Q312 484 320 484 H360" },
-            { d: "M592 340 H712" },
-            { d: "M592 484 H712" },
-        ],
-        note: "수집 안내와 공식 공고의 차이는 정책 상세에서 따로 안내합니다. 최종 신청 자격은 공식 안내에서 확인해야 합니다.",
-    },
-    // 문서 검색 화면의 RAG 흐름. 검색 결과를 먼저 보여 주고, 답변은 사용자가 요청할 때만 만든다.
-    // 수치와 처리 기준은 knowledge-api/README.md의 구현 설명과 같다.
     knowledge: {
         title: "검색 증강 생성(RAG) 흐름",
         summary:
@@ -551,7 +384,7 @@ const diagrams = {
             { d: "M596 672 H672", kind: "accent" },
         ],
         noteLabel: "확인한 범위",
-        note: "공개 사이트는 API 연결 없이 브라우저 키워드 검색만 제공합니다. API 장애에는 연결 실패, 404, 5xx, 시간 초과와 잘못된 응답이 포함됩니다. 400(잘못된 요청)과 429(요청 제한)는 폴백하지 않고 안내합니다. 대표 질문 24개 모두 근거 문서가 상위 5건에 들었습니다. MRR@5는 서버 0.903(2026년 10월 30일 CI), 브라우저 0.835(2026년 11월 18일 문구 수정 후)입니다. 임베딩은 테스트용 값, AI 답변은 고정 응답으로 검증했으며 실제 모델의 답변 품질은 측정하지 않았습니다.",
+        note: "API를 연결하지 않으면 브라우저에서 공개 문서를 검색하고 AI 답변은 생성하지 않습니다. API 장애에는 연결 실패, 404, 5xx, 시간 초과와 잘못된 응답이 포함됩니다. 400(잘못된 요청)과 429(요청 제한)는 폴백하지 않고 안내합니다.",
     },
 }
 
@@ -587,10 +420,10 @@ const DiagramNode = ({ node }) => {
     )
 }
 
-const PortfolioFlowDiagram = ({ variant }) => {
+const PortfolioFlowDiagram = ({ variant, copy }) => {
     const viewportRef = useCenteredDiagramViewport()
     const instanceId = useId().replaceAll(":", "")
-    const diagram = diagrams[variant]
+    const diagram = copy ? { ...diagrams[variant], ...copy } : diagrams[variant]
 
     if (!diagram) {
         return null
@@ -681,7 +514,11 @@ const PortfolioFlowDiagram = ({ variant }) => {
                                 <path
                                     className={`editorial-diagram__connector editorial-diagram__connector--${edge.kind === "accent" ? "accent" : "muted"}${edge.dashed ? " editorial-diagram__connector--dashed" : ""}`}
                                     d={edge.d}
-                                    markerEnd={`url(#${markerPrefix}-${edge.kind === "accent" ? "accent" : "default"})`}
+                                    markerEnd={
+                                        edge.join
+                                            ? undefined
+                                            : `url(#${markerPrefix}-${edge.kind === "accent" ? "accent" : "default"})`
+                                    }
                                 />
                                 {edge.label ? (
                                     <g className="portfolio-flow__edge-label">

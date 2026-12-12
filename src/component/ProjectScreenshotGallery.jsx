@@ -194,7 +194,6 @@ const ProjectScreenshotGallery = ({
             {isOpen &&
                 createPortal(
                     <div
-                        // 프로젝트 상세와 BATON 서비스 상세 모두 같은 밝은 확대 창을 쓴다.
                         className="screenshot-lightbox screenshot-lightbox--case"
                         id={dialogId}
                         role="dialog"

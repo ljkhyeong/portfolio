@@ -3,7 +3,6 @@ import HomeIntro from "./HomeIntro"
 import Projects from "./Projects"
 import About from "./About"
 import CareerSummary from "./CareerSummary"
-import { assetPath } from "../utils/assetPath"
 import { portfolioProfile } from "../data/profile"
 import "../css/Home.css"
 
@@ -46,16 +45,6 @@ const Main = () => {
                             aria-label={`GitHub 프로필 ${portfolioProfile.github.replace("https://", "")} 새 창에서 보기`}
                         >
                             {portfolioProfile.github.replace("https://", "")}
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            href={assetPath("임정규_포트폴리오.pdf")}
-                            target="_blank"
-                            rel="noreferrer"
-                            download
-                        >
-                            포트폴리오 PDF
                         </a>
                     </li>
                 </ul>

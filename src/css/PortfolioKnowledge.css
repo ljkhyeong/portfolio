@@ -918,3 +918,12 @@
 .knowledge-flow .portfolio-flow .editorial-diagram__node-title {
     font-size: 18px;
 }
+.knowledge-page {
+    --display: var(--sans);
+}
+.knowledge-flow summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+    padding-block: 16px;
+}

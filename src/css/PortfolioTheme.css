@@ -1,7 +1,7 @@
 /* 메인과 프로젝트 상세가 함께 사용하는 디자인 기준이다.
    밝은 회색 바탕에 녹색 강조색 하나를 쓰고, 제목은 세리프(--display), 본문은 산세리프(--sans)로 쓴다. */
 :root {
-    --portfolio-bg: #f6f7f9;
+    --portfolio-bg: #ffffff;
     --portfolio-surface: #ffffff;
     --portfolio-text: #1b1f27;
     --portfolio-muted: #59606b;

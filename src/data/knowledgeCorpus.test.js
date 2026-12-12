@@ -30,7 +30,7 @@ const createCorpus = () =>
     )
 
 describe("공개 지식 문서 목록", () => {
-    it("연락처 포함 문서를 제외한 외부 문서를 커밋에 고정해 색인한다", () => {
+    it("민감 정보 포함 문서를 제외한 외부 문서를 커밋에 고정해 색인한다", () => {
         const externalDocumentSnapshots = JSON.parse(
             readFileSync(
                 path.join(repositoryRoot, "docs/knowledge-document-snapshots.json"),
@@ -63,6 +63,23 @@ describe("공개 지식 문서 목록", () => {
             PUBLIC_EXTERNAL_DOCUMENTS_METADATA_ONLY,
         )
     })
+    it("요약만 허용한 문서는 이전 사본이 남아 있어도 본문을 색인하지 않는다", () => {
+        const externalDocumentSnapshots = Object.fromEntries(
+            PUBLIC_EXTERNAL_DOCUMENTS_METADATA_ONLY.map((href) => [
+                href,
+                { content: "비공개 원문" },
+            ]),
+        )
+        const sources = createKnowledgeSources(projectList, {
+            localDocumentContentByHref,
+            externalDocumentSnapshots,
+        })
+        for (const href of PUBLIC_EXTERNAL_DOCUMENTS_METADATA_ONLY) {
+            const doc = sources.find((source) => source.sourceUrl === href)
+            expect(doc.evidenceLevel).toBe("public_document_metadata")
+            expect(doc.content).not.toContain("비공개 원문")
+        }
+    })
     it("공개한 프로젝트 설명과 접근 가능한 대표 문서만 포함한다", () => {
         const corpus = createCorpus()
         const serializedCorpus = JSON.stringify(corpus)
@@ -73,16 +90,7 @@ describe("공개 지식 문서 목록", () => {
             document.sourceUrl.startsWith("https://github.com/"),
         )
 
-        expect(corpus.projectIds).toEqual([
-            "baton",
-            "warrant",
-            "happygallery",
-            "youth-policy-mate",
-            "hope-commit",
-            "intent-trace",
-            "defense",
-            "webrtc",
-        ])
+        expect(corpus.projectIds).toEqual(["warrant", "happygallery", "defense"])
         expect(corpus.documentTypes).toEqual(KNOWLEDGE_DOCUMENT_TYPES)
         expect(externalDocuments.map((document) => document.sourceUrl)).toEqual(
             PUBLIC_EXTERNAL_DOCUMENTS,
@@ -93,51 +101,21 @@ describe("공개 지식 문서 목록", () => {
         expect(serializedCorpus).toContain("ADR/0033_결제_confirm_트랜잭션과_보상_경계")
         expect(serializedCorpus).toContain("ADR/0036_%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4")
 
-        const batonOverview = corpus.documents.find(
-            (document) =>
-                document.projectId === "baton" && document.documentType === "project_overview",
-        )
-        const roundOverview = corpus.documents.find(
-            (document) =>
-                document.projectId === "baton" &&
-                document.serviceId === "round" &&
-                document.documentType === "service_overview",
-        )
-
-        expect(batonOverview.content).toContain("공개 범위: 공개 저장소 6개")
-        expect(roundOverview.content).toContain("저장소 공개 범위: 공개 저장소")
-        expect(roundOverview.content).toContain(
-            "검증 요약: Chromium 카메라와 마이크 제어, 화면 공유",
-        )
-        expect(roundOverview.content).toContain("입력 확인: 입장 토큰의 서명")
-
-        const intentTraceOverview = corpus.documents.find(
-            (document) =>
-                document.projectId === "intent-trace" &&
-                document.documentType === "project_overview",
-        )
-
-        expect(intentTraceOverview.content).toContain("변경 근거와 검증 결과를 코드 위치에")
-        expect(intentTraceOverview.content).toContain("공개 main 4be09d2에는 Zed 줄 요약")
-
-        const youthPolicyOverview = corpus.documents.find(
-            (document) =>
-                document.projectId === "youth-policy-mate" &&
-                document.documentType === "project_overview",
-        )
-
-        expect(youthPolicyOverview.content).toContain("구분: 개인 웹앱 프로젝트")
-        expect(youthPolicyOverview.content).toContain("검토한 정책 15건")
-        expect(youthPolicyOverview.content).toContain(
-            "확인한 범위: 조건 질문, 관심 정책 일정과 알림을 구현하고",
-        )
-
         const firstProblem = corpus.documents.find(
             (document) => document.documentType === "problem_solution",
         )
 
         expect(firstProblem.content).toContain("해결 방법:")
         expect(firstProblem.content).not.toContain("\n\n적용:")
+    })
+
+    it("HappyGallery 운영 경보 원문은 해당 상세 섹션으로 연결한다", () => {
+        const evidence = createCorpus().documents.find((item) =>
+            item.sourceUrl.endsWith("/projects/happygallery#project-operations"),
+        )
+        expect(evidence.documentType).toBe("implementation_evidence")
+        expect(evidence.content).toContain("배포 잠금")
+        expect(evidence.content).toContain("추가 확인")
     })
 
     it("같은 입력에는 같은 문서 ID와 해시를 생성한다", () => {

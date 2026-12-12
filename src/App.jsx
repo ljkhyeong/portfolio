@@ -4,7 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import Main from "./component/Main"
 import NotFound from "./component/NotFound"
 import ScrollToTopButton from "./component/ScrollToTopButton"
-import { projectSummaries, projectSummariesById } from "./data/projectSummaries"
+import { projectSummaries } from "./data/projectSummaries"
 import {
     defaultRouteMeta,
     normalizeRoutePath,
@@ -15,7 +15,6 @@ import {
 } from "./data/routeMeta"
 
 const ProjectCaseStudy = lazy(() => import("./component/project/ProjectCaseStudy"))
-const BatonServiceCaseStudy = lazy(() => import("./component/project/BatonServiceCaseStudy"))
 const PortfolioPrintPage = lazy(() => import("./component/print/PortfolioPrintPage"))
 const CareerStatementPage = lazy(() => import("./component/print/CareerStatementPage"))
 const PortfolioKnowledgePage = lazy(() => import("./component/search/PortfolioKnowledgePage"))
@@ -141,22 +140,10 @@ const App = () => {
                             element={<ProjectCaseStudy projectId={project.id} />}
                         />
                     ))}
-                    {projectSummariesById.baton.serviceLinks.map((service) => (
-                        <Route
-                            key={service.route}
-                            path={service.route}
-                            element={<BatonServiceCaseStudy serviceId={service.id} />}
-                        />
-                    ))}
                     <Route path="/portfolio/print" element={<PortfolioPrintPage />} />
                     <Route path="/career/print" element={<CareerStatementPage />} />
                     <Route path="/search" element={<PortfolioKnowledgePage />} />
 
-                    <Route
-                        path="/project-baton"
-                        element={<Navigate to="/projects/baton" replace />}
-                    />
-                    <Route path="/project2" element={<Navigate to="/projects/webrtc" replace />} />
                     <Route
                         path="/project3"
                         element={<Navigate to="/projects/happygallery" replace />}

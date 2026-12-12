@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/임정규_포트폴리오.pdf",
-    "sourceSha256": "11137f95aeaab0c78420db661a585b2c17ab2485ac3fc0299a9b23e00ebf25fa",
-    "artifactSha256": "c970a5103f7b8bc260083d257a065b49226f2bab2aee3e9ac944e3721ebe9908",
+    "sourceSha256": "ee623dda9893a48396f2cb52f909e97f6e67f73ead9b61d51678931114aaf6c1",
+    "artifactSha256": "0c3255632111e02c51d2bd903d6135bdda99b537a590b7d0280d05e4f781cce8",
     "renderer": {
         "id": "chrome",
-        "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome 158.0.8127.88",
+        "name": "Chromium Headless Shell",
+        "version": "153.0.8010.12",
         "platform": "darwin",
         "architecture": "arm64"
     }

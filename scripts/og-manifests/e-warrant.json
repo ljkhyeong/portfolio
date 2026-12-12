@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/e-warrant.png",
-    "sourceSha256": "7240dc96e232fa704eda972e6a9059949c4164cc7291cede63fa4787a158d99b",
-    "artifactSha256": "78b430ff956e762e1a8a9d90c7b83ec00334c5880886c2b75a158c0c2e3d6070",
+    "sourceSha256": "9959ca88adfdb243131616e1f884fc1702cf63b7e5c7ebf2fb4e16027759712c",
+    "artifactSha256": "9e8fb4ef265e38f504e00f39c71762feaca3d5dc95c0fa4bb55644ecc5ee7ea4",
     "renderer": {
         "id": "chrome",
-        "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome 158.0.8127.88",
+        "name": "Chromium Headless Shell",
+        "version": "153.0.8010.12",
         "platform": "darwin",
         "architecture": "arm64"
     }

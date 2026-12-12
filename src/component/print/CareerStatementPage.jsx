@@ -10,7 +10,9 @@ import "../../css/CareerStatement.css"
 const ProjectExperience = ({ project }) => (
     <section className="career-document__project" aria-labelledby={`career-${project.id}`}>
         <div className="career-document__project-heading">
-            <h3 id={`career-${project.id}`}>{project.title}</h3>
+            <h3 id={`career-${project.id}`}>
+                <a href={project.route}>{project.title}</a>
+            </h3>
             <span>{project.period}</span>
         </div>
         <p className="career-document__context">{project.context}</p>
@@ -94,9 +96,6 @@ const CareerStatementPage = () => {
                             {careerStatement.profile.name} / 경력기술서
                         </p>
                         <h2 className="career-document__title">개인 프로젝트</h2>
-                        <p className="career-document__intro">
-                            {careerStatement.personalIntroduction}
-                        </p>
                     </header>
                     {careerStatement.personalProjects.map((project) => (
                         <ProjectExperience key={project.id} project={project} />

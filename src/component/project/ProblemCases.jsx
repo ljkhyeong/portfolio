@@ -54,7 +54,6 @@ const ProblemCase = ({ project, problem, featured, flip }) => {
         >
             {visual}
             <div className="problem-case__copy">
-                <p className="problem-case__number">문제 {problem.number}</p>
                 <h3 id={titleId}>{problem.title}</h3>
                 {steps && featured.problem ? (
                     <p className="problem-case__lead">{featured.problem}</p>

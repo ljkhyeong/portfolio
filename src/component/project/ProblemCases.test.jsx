@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
+
 import ProblemCases from "./ProblemCases"
-import ProblemSolutionList from "./ProblemSolutionList"
+
 import featuredProblems from "../../data/featuredProblems"
 import { projectsById } from "../../data/projects"
 
@@ -24,28 +24,6 @@ const problems = [
         boundary: "계속 실패한 건은 운영 확인이 필요합니다.",
     },
 ]
-
-test("다른 문제 해결은 번호와 제목만 펼쳐 두고 누르면 네 칸을 연다", async () => {
-    render(<ProblemSolutionList problems={problems} label="다른 문제와 해결 방법 목록" />)
-
-    const list = screen.getByRole("list", { name: "다른 문제와 해결 방법 목록" })
-    const items = within(list).getAllByRole("listitem")
-    const firstDetails = items[0].querySelector("details")
-
-    expect(items).toHaveLength(2)
-    expect(firstDetails).not.toHaveAttribute("open")
-    expect(within(items[0]).getByText("01")).toBeVisible()
-    expect(within(items[0]).getByText(problems[0].validation)).not.toBeVisible()
-
-    await userEvent.click(within(items[0]).getByText("중복 요청을 한 번만 처리한다"))
-
-    expect(firstDetails).toHaveAttribute("open")
-    ;["문제", "방법", "확인", "한계"].forEach((term) =>
-        expect(within(firstDetails).getByText(term)).toBeVisible(),
-    )
-    expect(firstDetails.querySelector("strong.project-impact")).toHaveTextContent("멱등 키")
-    expect(firstDetails).toHaveTextContent("멱등 키로 처리 결과를 재사용합니다.")
-})
 
 test("대표 사례는 네 칸을 펼쳐 보여주고, 처리 순서가 있는 사례에 순서와 한 문장을 둔다", () => {
     const featured = {
@@ -78,15 +56,13 @@ test("대표 사례는 네 칸을 펼쳐 보여주고, 처리 순서가 있는 �
 })
 
 test("모든 대표 사례가 실제 프로젝트의 문제를 가리킨다", () => {
-    expect(featuredProblems).toHaveProperty("youth-policy-mate")
+    expect(Object.keys(featuredProblems).sort()).toEqual(Object.keys(projectsById).sort())
 
     for (const [key, featured] of Object.entries(featuredProblems)) {
-        const project = projectsById[key.startsWith("baton-") ? "baton" : key]
+        const project = projectsById[key]
         const problem = project.problems.find((entry) => entry.number === featured.problemNumber)
         expect(problem, key).toBeDefined()
-        if (key.startsWith("baton-")) {
-            expect(problem.serviceIds).toContain(key.slice("baton-".length))
-        }
+
         expect(featured.problem).toBeTruthy()
         expect(featured.steps.length).toBeGreaterThanOrEqual(3)
         expect(featured.steps.length).toBeLessThanOrEqual(4)
@@ -102,7 +78,9 @@ test("문제와 짝지은 화면은 그 프로젝트의 실제 화면을 가리�
                     project.screenshots.map((screenshot) => screenshot.id),
                     `${project.id} ${problem.number}`,
                 ).toContain(problem.screenshotId)
-                expect(project.featuredProblemNumbers).toContain(problem.number)
+                expect(
+                    project.problems.filter((item) => item.screenshotId === problem.screenshotId),
+                ).toHaveLength(1)
             })
     })
 })

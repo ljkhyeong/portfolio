@@ -1,21 +1,15 @@
 import HighlightedText from "../HighlightedText"
-import { Link } from "react-router-dom"
-import { educationCaseStudies, navigableCaseStudies, projectsById } from "../../data/projects"
+import { Link, useSearchParams } from "react-router-dom"
+import { projectsById } from "../../data/projects"
 import { caseResults, caseIntroductions } from "../../data/caseHighlights"
 import featuredCasePresentations from "../../data/featuredProblems"
-import { formatPeriod } from "../../data/timeline"
+import { formatPeriod } from "../../data/profile"
 import ProjectScreenshotGallery from "../ProjectScreenshotGallery"
 import PortfolioNavigation from "../PortfolioNavigation"
-import BatonServiceSwitcher from "./BatonServiceSwitcher"
 import CaseMetaSection from "./CaseMetaSection"
 import CaseSectionNavigation from "./CaseSectionNavigation"
-import { DocumentCounts, DocumentItems } from "./DocumentList"
+import { DocumentItems } from "./DocumentList"
 import ProblemCases from "./ProblemCases"
-import ProblemSolutionList from "./ProblemSolutionList"
-import ProjectSwitcher from "./ProjectSwitcher"
-import ProjectTimelineStrip from "./ProjectTimelineStrip"
-import BatonArchitectureDiagram from "./diagrams/BatonArchitectureDiagram"
-import HopeCommitFlowDiagram from "./diagrams/HopeCommitFlowDiagram"
 import PortfolioFlowDiagram from "./diagrams/PortfolioFlowDiagram"
 import WarrantIntegrationDiagram from "./diagrams/WarrantIntegrationDiagram"
 import "../../css/Project.css"
@@ -23,68 +17,9 @@ import "../../css/EditorialDiagram.css"
 import "../../css/CaseShowcase.css"
 import VerificationRail from "./VerificationRail"
 
-const projectTypeShortLabels = {
-    career: "경력",
-    personal: "개인",
-    tooling: "도구",
-    webapp: "웹앱",
-    education: "교육",
-}
-
-const projectNavigationOrder = [...navigableCaseStudies, ...educationCaseStudies]
-
-const getProjectPositionLabel = (project) => {
-    const typeLabel = projectTypeShortLabels[project.projectType]
-
-    return project.projectType === "education" ? typeLabel : `${typeLabel} ${project.index}`
-}
-
-const ProjectPagerLink = ({ direction, project }) => {
-    const isPrevious = direction === "previous"
-
-    return (
-        <Link className={`case-next__link case-next__link--${direction}`} to={project.route}>
-            <span className="case-next__label">
-                {isPrevious ? "이전 프로젝트" : "다음 프로젝트"} /{" "}
-                {getProjectPositionLabel(project)}
-            </span>
-            <strong>{project.title}</strong>
-            <span className="case-next__arrow" aria-hidden="true">
-                {isPrevious ? "←" : "→"}
-            </span>
-        </Link>
-    )
-}
-
-const ProjectPager = ({ currentProjectId }) => {
-    const currentIndex = projectNavigationOrder.findIndex(
-        (project) => project.id === currentProjectId,
-    )
-    const previousProject = currentIndex > 0 ? projectNavigationOrder[currentIndex - 1] : null
-    const nextProject =
-        currentIndex >= 0 && currentIndex < projectNavigationOrder.length - 1
-            ? projectNavigationOrder[currentIndex + 1]
-            : null
-
-    if (!previousProject && !nextProject) {
-        return null
-    }
-
-    return (
-        <nav className="case-next" aria-label="프로젝트 이전 및 다음">
-            {previousProject ? (
-                <ProjectPagerLink direction="previous" project={previousProject} />
-            ) : null}
-            {nextProject ? <ProjectPagerLink direction="next" project={nextProject} /> : null}
-        </nav>
-    )
-}
-
 // 문제 해결 사례와 짝지은 화면은 그 사례 옆에만 두고 대표 화면 묶음에서는 뺀다.
-const ProductVisual = ({ project }) => {
-    const pairedIds = new Set(
-        project.problems.map((problem) => problem.screenshotId).filter(Boolean),
-    )
+const ProductVisual = ({ project, problems }) => {
+    const pairedIds = new Set(problems.map((problem) => problem.screenshotId).filter(Boolean))
     const visibleIds = project.screenshots
         .filter((screenshot) => !pairedIds.has(screenshot.id))
         .map((screenshot) => screenshot.id)
@@ -147,8 +82,8 @@ const ProjectEvidenceLinks = ({ project }) => {
     )
 }
 
-// 긴 목록은 앞의 6건만 펼치고 나머지는 접어 둔다. 남는 항목이 2건 이하면 접지 않는다.
-const VISIBLE_LIST_COUNT = 6
+// 긴 목록은 앞의 4건만 펼치고 나머지는 접어 둔다. 남는 항목이 2건 이하면 접지 않는다.
+const VISIBLE_LIST_COUNT = 4
 const splitLongList = (items) =>
     items.length > VISIBLE_LIST_COUNT + 2
         ? [items.slice(0, VISIBLE_LIST_COUNT), items.slice(VISIBLE_LIST_COUNT)]
@@ -194,49 +129,16 @@ const HeroAside = ({ project }) => (
     </div>
 )
 
-const ProblemIndex = ({ problems }) => (
-    <section className="case-problem-index" aria-labelledby="problem-index-title">
-        <div className="case-problem-index__heading">
-            <h3 id="problem-index-title">다른 문제 해결</h3>
-            <span>{problems.length}건</span>
-        </div>
-        <ProblemSolutionList problems={problems} label="다른 문제와 해결 방법 목록" />
-    </section>
-)
-
-// 서비스별 담당 기능은 구성도 노드에서 보여 주고, 노드를 누르면 해당 서비스 상세로 이동한다.
-const BatonServices = ({ services }) => (
-    <div className="baton-service-overview">
-        <BatonArchitectureDiagram services={services} />
-    </div>
-)
-
-const ProjectVisual = ({ project }) => {
+const ProjectVisual = ({ project, problems }) => {
     if (project.screenshots?.length) {
-        return <ProductVisual project={project} />
-    }
-
-    if (project.visual === "hope-commit") {
-        return <HopeCommitFlowDiagram />
+        return <ProductVisual project={project} problems={problems} />
     }
 
     if (project.visual === "warrant") {
         return <WarrantIntegrationDiagram />
     }
 
-    if (["intent-trace", "webrtc", "defense"].includes(project.id)) {
-        return <PortfolioFlowDiagram variant={project.id} />
-    }
-
-    return null
-}
-
-const ArchitectureVisual = ({ project }) => {
-    if (project.id === "hope-commit" && project.screenshots?.length) {
-        return <HopeCommitFlowDiagram />
-    }
-
-    if (["youth-policy-mate", "intent-trace"].includes(project.id)) {
+    if (project.id === "defense") {
         return <PortfolioFlowDiagram variant={project.id} />
     }
 
@@ -250,33 +152,60 @@ const ArchitectureSection = ({ project }) => (
         aria-labelledby="architecture-title"
     >
         <div className="case-section-heading">
-            <h2 id="architecture-title">구현 방법과 선택 이유</h2>
+            <h2 id="architecture-title">{project.architecture.label}</h2>
         </div>
-        <div className="case-architecture__intro">
-            <span>{project.architecture.label}</span>
-            <h3>{project.architecture.title}</h3>
-            <div>
-                <p>{project.architecture.description}</p>
-                <blockquote>
-                    <strong>적용 범위와 제약</strong>
-                    {project.architecture.tradeoff}
-                </blockquote>
-            </div>
-        </div>
-        {project.services ? (
-            <>
-                <BatonServices services={project.services} />
-                {project.visualCaption ? (
-                    <p className="case-system__caption">{project.visualCaption}</p>
-                ) : null}
-            </>
-        ) : (
-            <ArchitectureVisual project={project} />
-        )}
+        <PortfolioFlowDiagram
+            variant="architecture"
+            copy={{
+                title: project.architecture.title,
+                summary: project.architecture.description,
+                note: project.architecture.tradeoff,
+            }}
+        />
     </section>
 )
 
-const CaseDocuments = ({ documentGroups, documents }) => {
+const DeliverySection = ({ delivery }) => (
+    <section id="project-delivery" className="case-delivery" aria-labelledby="delivery-title">
+        <div className="case-section-heading">
+            <h2 id="delivery-title">CI/CD 파이프라인</h2>
+        </div>
+        <PortfolioFlowDiagram variant="delivery" copy={delivery} />
+        <div className="case-notes">
+            <div>
+                <h3>보안 검사와 게시 조건</h3>
+                <p>{delivery.detail}</p>
+            </div>
+            <div>
+                <h3>롤링 배포와 DB 호환성</h3>
+                <p>{delivery.compatibility}</p>
+            </div>
+        </div>
+        <p>{delivery.evidence}</p>
+    </section>
+)
+
+const OperationsSection = ({ operations }) => (
+    <section id="project-operations" className="case-operations" aria-labelledby="operations-title">
+        <div className="case-section-heading">
+            <h2 id="operations-title">운영 경험</h2>
+        </div>
+        <p>{operations.monitoring}</p>
+        <div className="case-notes">
+            <div>
+                <h3>{operations.title}</h3>
+                <p>{operations.cause}</p>
+            </div>
+            <div>
+                <h3>업무 배치와 지표 수집 분리</h3>
+                <p>{operations.change}</p>
+                <p>{operations.verification}</p>
+            </div>
+        </div>
+    </section>
+)
+
+const CaseDocuments = ({ documents }) => {
     const [visible, rest] = splitLongList(documents)
 
     return (
@@ -288,7 +217,6 @@ const CaseDocuments = ({ documentGroups, documents }) => {
             <div className="case-section-heading">
                 <h2 id="documents-title">대표 문서</h2>
             </div>
-            <DocumentCounts groups={documentGroups} label="문서 분류와 작성 수" />
             <DocumentItems documents={visible} />
             {rest.length > 0 ? (
                 <MoreItems count={rest.length}>
@@ -301,6 +229,8 @@ const CaseDocuments = ({ documentGroups, documents }) => {
 
 const projectSections = ({
     hasArchitecture,
+    hasDelivery,
+    hasOperations,
     hasDocuments,
     hasImplementations,
     implementationSectionTitle = "담당 구현",
@@ -321,129 +251,38 @@ const projectSections = ({
               },
           ]
         : []),
-    { id: "project-problems", label: "문제 해결", mobileLabel: "문제" },
     ...(hasArchitecture
-        ? [{ id: "project-architecture", label: "구현 방법", mobileLabel: "방법" }]
+        ? [{ id: "project-architecture", label: "아키텍처", mobileLabel: "구조" }]
+        : []),
+    { id: "project-problems", label: "문제 해결", mobileLabel: "문제" },
+    ...(hasDelivery ? [{ id: "project-delivery", label: "CI/CD", mobileLabel: "CI/CD" }] : []),
+    ...(hasOperations
+        ? [{ id: "project-operations", label: "운영 경험", mobileLabel: "운영" }]
         : []),
     ...(hasDocuments ? [{ id: "project-documents", label: "문서", mobileLabel: "문서" }] : []),
     { id: "project-stack", label: "사용 기술", mobileLabel: "기술" },
 ]
 
-const PriorExperienceCase = ({ project }) => {
-    const [technology, ...subject] = project.title.split(" ")
-
-    return (
-        <main className="case-study-page case-study-page--prior case-showcase" id="main-content">
-            <a className="skip-link" href="#prior-project-title">
-                본문으로 건너뛰기
-            </a>
-            <PortfolioNavigation
-                label="프로젝트 상세 탐색"
-                links={
-                    <Link to="/#work">
-                        <span aria-hidden="true">←</span> 프로젝트 목록
-                    </Link>
-                }
-                actions={
-                    <ProjectSwitcher currentProjectId={project.id} contextLabel="교육 프로젝트" />
-                }
-            />
-            <article className="prior-case">
-                <header className="case-hero" id="project-overview">
-                    <div className="case-hero__heading">
-                        <div className="case-kicker prior-case__kicker">
-                            <span>교육 프로젝트</span>
-                            <span>{project.eyebrow}</span>
-                        </div>
-                        <h1
-                            id="prior-project-title"
-                            aria-label={project.title}
-                            data-route-heading={project.route}
-                            tabIndex={-1}
-                        >
-                            <span>{technology}</span>
-                            <span>{subject.join(" ")}</span>
-                        </h1>
-                        <p className="prior-case__summary">{caseIntroductions[project.id]}</p>
-                    </div>
-                    <HeroAside project={project} />
-                    <ProjectTimelineStrip projectId={project.id} />
-                </header>
-
-                <VerificationRail
-                    projectId={project.id}
-                    summary={caseResults[project.id]}
-                    note={project.status}
-                />
-
-                <section
-                    className="case-system case-cover"
-                    id="project-system"
-                    aria-labelledby="system-title"
-                >
-                    <div className="case-section-heading case-cover__heading">
-                        <h2 id="system-title">WebRTC 실시간 강의와 HLS 다시보기 구조</h2>
-                    </div>
-                    <ProjectVisual project={project} />
-                    {project.visualCaption ? (
-                        <p className="case-system__caption">{project.visualCaption}</p>
-                    ) : null}
-                </section>
-
-                <CaseSectionNavigation
-                    sections={projectSections({ systemNavLabel: "미디어 처리 흐름" })}
-                />
-
-                <section
-                    className="case-problems"
-                    id="project-problems"
-                    aria-labelledby="problems-title"
-                >
-                    <div className="case-section-heading">
-                        <h2 id="problems-title">문제와 해결 방법</h2>
-                    </div>
-                    <ProblemCases
-                        project={project}
-                        problems={project.problems}
-                        featured={featuredCasePresentations[project.id]}
-                    />
-                </section>
-
-                <CaseMetaSection
-                    id="project-stack"
-                    headingId="stack-title"
-                    technologies={project.stack}
-                    technologyLabel={`${project.title} 기술 스택`}
-                    links={project.links}
-                />
-            </article>
-            <ProjectPager currentProjectId={project.id} />
-        </main>
-    )
-}
-
 const ProjectCaseStudy = ({ projectId }) => {
     const project = projectsById[projectId]
+    const [params] = useSearchParams()
 
     if (!project) {
         return null
-    }
-
-    if (project.presentation === "prior-experience") {
-        return <PriorExperienceCase project={project} />
     }
 
     const hasArchitecture = Boolean(project.architecture)
     const hasDocuments = Boolean(project.documents?.length)
     const featuredProblemNumbers =
         project.featuredProblemNumbers ?? project.problems.map((problem) => problem.number)
+    // 검색에서 연 사례는 대표 목록에 없어도 해당 원문을 직접 보여 준다.
+    const selectedProblem = project.problems.find(
+        (problem) => problem.number === params.get("case"),
+    )
     const featuredProblems = featuredProblemNumbers
         .map((number) => project.problems.find((problem) => problem.number === number))
         .filter(Boolean)
-    const featuredProblemSet = new Set(featuredProblems.map((problem) => problem.number))
-    const additionalProblems = project.problems.filter(
-        (problem) => !featuredProblemSet.has(problem.number),
-    )
+    const visibleProblems = selectedProblem ? [selectedProblem] : featuredProblems
 
     return (
         <main
@@ -456,11 +295,10 @@ const ProjectCaseStudy = ({ projectId }) => {
             <PortfolioNavigation
                 label="프로젝트 상세 탐색"
                 links={
-                    <Link to="/#work">
-                        <span aria-hidden="true">←</span> 프로젝트 목록
+                    <Link to={project.projectType === "career" ? "/#career" : "/#work"}>
+                        ← 포트폴리오
                     </Link>
                 }
-                actions={<ProjectSwitcher currentProjectId={projectId} />}
             />
 
             <article className="case-study">
@@ -484,7 +322,6 @@ const ProjectCaseStudy = ({ projectId }) => {
                         </div>
                     </div>
                     <HeroAside project={project} />
-                    <ProjectTimelineStrip projectId={project.id} />
                 </header>
 
                 <VerificationRail
@@ -501,17 +338,17 @@ const ProjectCaseStudy = ({ projectId }) => {
                     <div className="case-section-heading case-cover__heading">
                         <h2 id="system-title">{project.systemTitle ?? "대표 화면"}</h2>
                     </div>
-                    <ProjectVisual project={project} />
+                    <ProjectVisual project={project} problems={visibleProblems} />
                     {!project.screenshots && project.visualCaption ? (
                         <p className="case-system__caption">{project.visualCaption}</p>
                     ) : null}
                 </section>
 
-                {project.services ? <BatonServiceSwitcher services={project.services} /> : null}
-
                 <CaseSectionNavigation
                     sections={projectSections({
                         hasArchitecture,
+                        hasDelivery: Boolean(project.delivery),
+                        hasOperations: Boolean(project.operations),
                         hasDocuments,
                         hasImplementations: Boolean(project.implementations?.length),
                         implementationSectionTitle: project.implementationSectionTitle,
@@ -519,6 +356,7 @@ const ProjectCaseStudy = ({ projectId }) => {
                     })}
                 />
 
+                {hasArchitecture && <ArchitectureSection project={project} />}
                 {project.implementations?.length > 0 ? (
                     <section
                         className="case-implementations"
@@ -565,22 +403,29 @@ const ProjectCaseStudy = ({ projectId }) => {
                     </div>
                     <ProblemCases
                         project={project}
-                        problems={featuredProblems}
+                        problems={visibleProblems}
                         featured={featuredCasePresentations[project.id]}
                     />
-                    {additionalProblems.length > 0 ? (
-                        <ProblemIndex problems={additionalProblems} />
-                    ) : null}
+                    {selectedProblem ? (
+                        <Link className="case-search" to={project.route + "#project-problems"}>
+                            대표 사례 보기 →
+                        </Link>
+                    ) : (
+                        project.problems.length > featuredProblems.length && (
+                            <Link
+                                className="case-search"
+                                to={`/search?project=${project.id}&type=problem_solution`}
+                            >
+                                다른 문제 해결 사례 검색 →
+                            </Link>
+                        )
+                    )}
                 </section>
 
-                {hasArchitecture ? <ArchitectureSection project={project} /> : null}
+                {project.delivery && <DeliverySection delivery={project.delivery} />}
+                {project.operations && <OperationsSection operations={project.operations} />}
 
-                {hasDocuments ? (
-                    <CaseDocuments
-                        documentGroups={project.documentGroups}
-                        documents={project.documents}
-                    />
-                ) : null}
+                {hasDocuments ? <CaseDocuments documents={project.documents} /> : null}
 
                 <CaseMetaSection
                     id="project-stack"
@@ -591,8 +436,6 @@ const ProjectCaseStudy = ({ projectId }) => {
                     linkNote={project.linkNote}
                 />
             </article>
-
-            <ProjectPager currentProjectId={projectId} />
         </main>
     )
 }

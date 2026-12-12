@@ -6,10 +6,6 @@ const ENTRY_KEY = "index.html"
 const DESKTOP_IMAGE_MEDIA = "(min-width: 1024px)"
 
 const ROUTE_ENTRIES = [
-    {
-        test: (pathname) => pathname.startsWith("/projects/baton/"),
-        module: "BatonServiceCaseStudy",
-    },
     { test: (pathname) => pathname.startsWith("/projects/"), module: "ProjectCaseStudy" },
     { test: (pathname) => pathname === "/search", module: "PortfolioKnowledgePage" },
     { test: (pathname) => pathname === "/portfolio/print", module: "PortfolioPrintPage" },

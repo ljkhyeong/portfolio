@@ -149,6 +149,12 @@
     line-height: 1.4;
 }
 
+.career-document__project-heading a {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.2em;
+}
+
 .career-document__context {
     margin: 4px 0 0;
     font-size: 9pt;
@@ -230,6 +236,10 @@
 
     .career-document {
         page: career-statement;
+        font-family: AppleGothic, "Malgun Gothic", sans-serif;
+        letter-spacing: normal;
+        font-kerning: normal;
+        text-rendering: geometricPrecision;
     }
 
     html.career-print-mode,

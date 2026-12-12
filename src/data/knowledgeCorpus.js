@@ -10,63 +10,27 @@ export const KNOWLEDGE_DOCUMENT_TYPES = [
 ]
 
 export const PUBLIC_LOCAL_DOCUMENTS = [
+    "/docs/happygallery-rolling.md",
+    "/docs/happygallery-delivery.md",
     "/docs/happygallery-resilience.md",
     "/docs/agent-feedback.md",
-    "/docs/baton/core-hexagonal.md",
-    "/docs/baton/go-idempotent-link.md",
-    "/docs/baton/relay-attempt-recovery.md",
-    "/docs/baton/brief-event-projection.md",
-    "/docs/baton/cal-calendar-contract.md",
-    "/docs/baton/round-realtime-boundary.md",
 ]
 
 export const PUBLIC_EXTERNAL_DOCUMENTS = [
-    "https://github.com/ljkhyeong/baton-watch/blob/main/docs/ADR/0003_health-change-event-delivery/adr.md",
-    "https://github.com/ljkhyeong/baton-watch/blob/main/docs/runbooks/public-staging-event-delivery.md",
-    "https://github.com/ljkhyeong/baton-brief/blob/main/docs/ADR/0006_baton-brief-application-boundary/adr.md",
-    "https://github.com/ljkhyeong/baton-brief/blob/main/docs/PRD/0009_weekly-latest-edition/spec.md",
-    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/PRD/0001_%EA%B8%B0%EC%A4%80_%EC%8A%A4%ED%8E%99/spec.md",
-    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0021_Hexagonal_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98_%EC%A0%84%ED%99%98/adr.md",
     "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0033_결제_confirm_트랜잭션과_보상_경계/adr.md",
-    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0011_이용권_사용_소모_환불_결정/adr.md",
     "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0032_%EC%95%8C%EB%A6%BC_Outbox_%EC%A0%84%EB%8B%AC_%EB%B3%B4%EC%9E%A5/adr.md",
+    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0021_Hexagonal_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98_%EC%A0%84%ED%99%98/adr.md",
     "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0036_%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4_%ED%8F%89%EB%AC%B8_%EC%A0%9C%EA%B1%B0%EC%99%80_%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C_%EC%9D%B8%EB%8D%B1%EC%8A%A4_%EA%B8%B0%EC%A4%80/adr.md",
-    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/Retrospective/0010_AWS_%EB%B9%84%EC%9A%A9_%EA%B3%BC%EA%B8%88_%EC%9B%90%EC%9D%B8_%EC%A0%90%EA%B2%80/retrospective.md",
     "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0047_%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4_%EC%9E%AC%EA%B3%A0_%EB%8F%99%EA%B8%B0%ED%99%94/adr.md",
     "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0048_%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4_%EC%A3%BC%EB%AC%B8_%EC%9A%B4%EC%98%81_%EC%97%B0%EB%8F%99/adr.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/README.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/PRD/0001_product-baseline/spec.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/ADR/0001_%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D%EA%B3%BC_%EC%B1%85%EC%9E%84_%EB%B6%84%EB%A6%AC.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/eligibility-decision.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/member-policy-flow.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/ai-rule-automation.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/admin-collection-exceptions.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/policy-rule-data.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/ai-rule-drafts.md",
-    "https://github.com/ljkhyeong/hope-commit/blob/main/README.ko.md",
-    "https://github.com/ljkhyeong/hope-commit/blob/main/plugins/hope/skills/commit/SKILL.md",
-    "https://github.com/ljkhyeong/hope-commit/blob/main/SECURITY.md",
-    "https://github.com/ljkhyeong/hope-commit/blob/main/NOTICE",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/README.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/PRD-0001-intent-trace-mvp.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/ADR-0001-evidence-bound-change-record.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/ADR-0002-github-check-run-publication.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/ADR-0005-github-web-oauth-memory-session.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/ADR-0012-github-context-read.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/PRD-0004-intellij-line-intent.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/PRD-0005-record-browser.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/operations/team-deployment.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/docs/operations/release.md",
-    "https://github.com/ljkhyeong/intent-trace/blob/main/SECURITY.md",
+    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/ADR/0011_이용권_사용_소모_환불_결정/adr.md",
+    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/PRD/0001_%EA%B8%B0%EC%A4%80_%EC%8A%A4%ED%8E%99/spec.md",
+    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/Retrospective/0010_AWS_%EB%B9%84%EC%9A%A9_%EA%B3%BC%EA%B8%88_%EC%9B%90%EC%9D%B8_%EC%A0%90%EA%B2%80/retrospective.md",
 ]
 
 export const PUBLIC_EXTERNAL_DOCUMENTS_METADATA_ONLY = [
     "https://github.com/ljkhyeong/happyGallery/blob/main/docs/PRD/0001_%EA%B8%B0%EC%A4%80_%EC%8A%A4%ED%8E%99/spec.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/member-policy-flow.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/ai-rule-automation.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/admin-collection-exceptions.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/policy-rule-data.md",
-    "https://github.com/ljkhyeong/youth-policy-mate/blob/main/docs/development/ai-rule-drafts.md",
+    "https://github.com/ljkhyeong/happyGallery/blob/main/docs/Retrospective/0010_AWS_%EB%B9%84%EC%9A%A9_%EA%B3%BC%EA%B8%88_%EC%9B%90%EC%9D%B8_%EC%A0%90%EA%B2%80/retrospective.md",
 ]
 
 const PORTFOLIO_ORIGIN = "https://ljkportfolio.netlify.app"
@@ -205,7 +169,7 @@ const createProblemSolutions = (project) =>
                     labeledContent("확인", problem.validation),
                     labeledContent("제약과 남은 작업", problem.boundary),
                 ]),
-                sourceUrl: toPublicUrl(`${route}#${anchor}`),
+                sourceUrl: toPublicUrl(`${route}?case=${problem.number}#${anchor}`),
                 evidenceLevel: "portfolio_detail",
             }),
             serviceId: singleServiceId,
@@ -227,7 +191,11 @@ const createRepresentativeDocuments = (
         }
 
         const localContent = localDocumentContentByHref[document.href]
-        const snapshot = externalDocumentAllowed ? externalDocumentSnapshots[document.href] : null
+        const snapshot =
+            externalDocumentAllowed &&
+            !PUBLIC_EXTERNAL_DOCUMENTS_METADATA_ONLY.includes(document.href)
+                ? externalDocumentSnapshots[document.href]
+                : null
 
         if (localDocumentAllowed && !localContent) {
             throw new Error(`공개 문서 내용을 찾을 수 없습니다: ${document.href}`)
@@ -270,6 +238,24 @@ export const createKnowledgeSources = (
         ...createServiceOverviews(project),
         ...createArchitectureDecision(project),
         ...createProblemSolutions(project),
+        ...(project.operations
+            ? [
+                  projectSource(project, {
+                      sourceKey: `project:${project.id}:operations`,
+                      documentType: "implementation_evidence",
+                      title: project.operations.title,
+                      heading: "운영 경험",
+                      content: joinContent([
+                          project.operations.monitoring,
+                          project.operations.cause,
+                          project.operations.change,
+                          project.operations.verification,
+                      ]),
+                      sourceUrl: toPublicUrl(`${project.route}#project-operations`),
+                      evidenceLevel: "portfolio_detail",
+                  }),
+              ]
+            : []),
         ...createRepresentativeDocuments(
             project,
             localDocumentContentByHref,

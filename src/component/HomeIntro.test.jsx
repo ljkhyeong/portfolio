@@ -1,17 +1,17 @@
-import { render, screen, within } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { MemoryRouter } from "react-router-dom"
-import { expect, test } from "vitest"
-import { homeHeroContent } from "../data/homeHero"
 import HomeIntro from "./HomeIntro"
 
-test("첫 화면은 어떤 개발자인지 한 문장으로 쓰고 회사 이름은 쓰지 않는다", () => {
+test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () => {
     render(
         <MemoryRouter>
             <HomeIntro />
         </MemoryRouter>,
     )
-
-    const intro = screen.getByRole("region", { name: homeHeroContent.headline })
-    expect(intro).not.toHaveTextContent("BEINTECH")
-    expect(within(intro).getByRole("figure", { name: /지금까지 한 일의 연표/ })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("임정규")
+    expect(screen.getByText(/DevSecOps/)).toBeVisible()
+    expect(screen.getByText(/인프라/)).toHaveTextContent(
+        /CI\/CD 파이프라인에 Trivy를 연동해 취약점 검사를 통과한 컨테이너 이미지만 자동 배포/,
+    )
+    expect(screen.queryByRole("figure")).toBeNull()
 })

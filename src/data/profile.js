@@ -10,9 +10,7 @@ export const portfolioProfile = {
 export const education = {
     period: "2023.05 — 2023.11",
     organization: "카카오 클라우드 스쿨 개발자 과정 3기",
-    timelineLabel: "카카오 클라우드 스쿨 3기",
     summary: "팀 프로젝트로 WebRTC/HLS 현장강의 보조 서비스를 만들었습니다.",
-    route: "/projects/webrtc",
 }
 
 export const careers = [
@@ -28,7 +26,7 @@ export const careers = [
 export const personalActivities = [
     {
         id: "lns-http-study",
-        title: "LnS (Learn & Share) — HTTP 완벽 가이드",
+        title: "HTTP 완벽 가이드",
         summary: "장마다 발표하고 Q&A를 정리했습니다.",
         links: [
             {
@@ -39,7 +37,7 @@ export const personalActivities = [
     },
     {
         id: "effective-java-study",
-        title: "Effective Java 스터디",
+        title: "Effective Java",
         summary: "아이템별로 공부한 내용을 기록했습니다.",
         links: [
             {
@@ -50,7 +48,7 @@ export const personalActivities = [
     },
     {
         id: "object-study",
-        title: "오브젝트 스터디",
+        title: "오브젝트",
         summary: "발표 자료를 작성하고 객체지향 설계에 대해 발표와 문답을 진행했습니다.",
         links: [
             {
@@ -60,3 +58,5 @@ export const personalActivities = [
         ],
     },
 ]
+
+export const formatPeriod = (period) => period.replace(/(\d{4}\.\d{2})\.\d{2}/g, "$1")

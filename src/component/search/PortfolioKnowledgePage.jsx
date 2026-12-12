@@ -12,36 +12,25 @@ import "../../css/PortfolioKnowledge.css"
 
 const defaultSuggestionQuestions = [
     "결제와 환불 중복 처리를 어떻게 막았나요?",
-    "BATON Core와 6개 서비스는 각각 무엇을 담당하나요?",
+    "동시 예약이 들어오면 정원 초과를 어떻게 막았나요?",
     "폐쇄망에서 배치 중단 원인을 어떻게 찾았나요?",
     "서버 중단 뒤 미전송 알림을 어떻게 재처리했나요?",
 ]
 
 const documentTypes = [
     ["project_overview", "프로젝트 개요"],
-    ["service_overview", "서비스 개요"],
     ["architecture_decision", "구현 방법과 선택 이유"],
     ["problem_solution", "문제와 해결 방법"],
     ["representative_document", "대표 문서"],
 ]
 
 const documentTypeLabels = new Map(documentTypes)
-const batonServices = [
-    { id: "core", name: "Core" },
-    ...projectSummariesById.baton.serviceLinks.map(({ id, name }) => ({ id, name })),
-]
-
-const getSuggestionSet = (projectId, serviceId) => {
+const getSuggestionSet = (projectId) => {
     if (!projectId) {
         return { label: "추천 질문", questions: defaultSuggestionQuestions }
     }
 
-    const project = projectSummariesById[projectId]
-    const service =
-        projectId === "baton" && serviceId
-            ? batonServices.find((candidate) => candidate.id === serviceId)
-            : null
-    const scopeLabel = service ? `BATON ${service.name}` : project.title
+    const scopeLabel = projectSummariesById[projectId].title
 
     return {
         label: `${scopeLabel} 추천 질문`,
@@ -147,15 +136,7 @@ const KnowledgeHeader = () => (
     </header>
 )
 
-const KnowledgeFilters = ({
-    projectId,
-    serviceId,
-    documentType,
-    onProjectChange,
-    onServiceChange,
-    onTypeChange,
-    onReset,
-}) => (
+const KnowledgeFilters = ({ projectId, documentType, onProjectChange, onTypeChange, onReset }) => (
     <fieldset className="knowledge-filters">
         <legend className="sr-only">검색 범위</legend>
         <label>
@@ -169,19 +150,6 @@ const KnowledgeFilters = ({
                 ))}
             </select>
         </label>
-        {projectId === "baton" ? (
-            <label>
-                <span>BATON 서비스</span>
-                <select value={serviceId} onChange={(event) => onServiceChange(event.target.value)}>
-                    <option value="">전체 서비스</option>
-                    {batonServices.map((service) => (
-                        <option key={service.id} value={service.id}>
-                            {service.name}
-                        </option>
-                    ))}
-                </select>
-            </label>
-        ) : null}
         <label>
             <span>문서 종류</span>
             <select value={documentType} onChange={(event) => onTypeChange(event.target.value)}>
@@ -193,7 +161,7 @@ const KnowledgeFilters = ({
                 ))}
             </select>
         </label>
-        {projectId || serviceId || documentType ? (
+        {projectId || documentType ? (
             <button className="knowledge-filters__reset" type="button" onClick={onReset}>
                 범위 초기화
             </button>
@@ -428,44 +396,22 @@ const AnswerPanel = ({
     </aside>
 )
 
-// 검색 결과는 공개 문서 원문이라 사이트 전용 글꼴 서브셋에 없는 글자가 나올 수 있다.
-// 이 화면에서만 원본 글꼴의 동적 서브셋을 대체 글꼴로 불러온다.
-const FALLBACK_FONT_STYLESHEET =
-    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-
-const useFallbackFont = () =>
-    useEffect(() => {
-        if (document.querySelector(`link[href="${FALLBACK_FONT_STYLESHEET}"]`)) {
-            return
-        }
-        const link = document.createElement("link")
-        link.rel = "stylesheet"
-        link.href = FALLBACK_FONT_STYLESHEET
-        document.head.append(link)
-    }, [])
-
 const PortfolioKnowledgePage = () => {
-    useFallbackFont()
     const [searchParams, setSearchParams] = useSearchParams()
     const searchedQuery = (searchParams.get("q") ?? "").trim()
     const projectId =
         projectSummaries.find((project) => project.id === searchParams.get("project"))?.id ?? ""
-    const serviceId =
-        projectId === "baton" &&
-        batonServices.some((service) => service.id === searchParams.get("service"))
-            ? searchParams.get("service")
-            : ""
     const documentType =
         documentTypes.find(([type]) => type === searchParams.get("type"))?.[0] ?? ""
     const [query, setQuery] = useState(searchedQuery)
     const verificationEnabled = Boolean(turnstileSiteKey)
     const [verificationToken, setVerificationToken] = useState("")
     const [verificationResetKey, setVerificationResetKey] = useState(0)
-    const suggestions = getSuggestionSet(projectId, serviceId)
+    const suggestions = getSuggestionSet(projectId)
     const { search, answer, generateAnswer, retrySearch } = usePortfolioKnowledge({
         query: searchedQuery,
         projectId,
-        serviceId,
+        serviceId: "",
         documentType,
     })
     const localSearch = search.state === "success" && search.source === "local"
@@ -476,19 +422,17 @@ const PortfolioKnowledgePage = () => {
         if (!hasAnswerContext) setVerificationToken("")
     }, [hasAnswerContext])
 
-    const runSearch = (searchQuery, filters = { projectId, serviceId, documentType }) => {
+    const runSearch = (searchQuery, filters = { projectId, documentType }) => {
         const normalizedQuery = searchQuery.trim()
         const nextParams = new URLSearchParams()
         if (normalizedQuery) nextParams.set("q", normalizedQuery)
         if (filters.projectId) nextParams.set("project", filters.projectId)
-        if (filters.serviceId) nextParams.set("service", filters.serviceId)
         if (filters.documentType) nextParams.set("type", filters.documentType)
         setQuery(normalizedQuery)
 
         if (
             normalizedQuery === searchedQuery &&
             filters.projectId === projectId &&
-            filters.serviceId === serviceId &&
             filters.documentType === documentType
         ) {
             if (normalizedQuery) retrySearch()
@@ -579,25 +523,19 @@ const PortfolioKnowledgePage = () => {
                         </div>
                         <KnowledgeFilters
                             projectId={projectId}
-                            serviceId={serviceId}
                             documentType={documentType}
                             onProjectChange={(value) =>
                                 runSearch(query, {
                                     projectId: value,
-                                    serviceId: value === "baton" ? serviceId : "",
                                     documentType,
                                 })
                             }
-                            onServiceChange={(value) =>
-                                runSearch(query, { projectId, serviceId: value, documentType })
-                            }
                             onTypeChange={(value) =>
-                                runSearch(query, { projectId, serviceId, documentType: value })
+                                runSearch(query, { projectId, documentType: value })
                             }
                             onReset={() =>
                                 runSearch(query, {
                                     projectId: "",
-                                    serviceId: "",
                                     documentType: "",
                                 })
                             }
@@ -625,7 +563,10 @@ const PortfolioKnowledgePage = () => {
                     <h2 id="knowledge-flow-title" className="sr-only">
                         검색과 답변 처리 흐름
                     </h2>
-                    <PortfolioFlowDiagram variant="knowledge" />
+                    <details>
+                        <summary>문서 검색과 AI 답변은 어떻게 동작하나요?</summary>
+                        <PortfolioFlowDiagram variant="knowledge" />
+                    </details>
                 </section>
             </main>
             <footer className="knowledge-footer">

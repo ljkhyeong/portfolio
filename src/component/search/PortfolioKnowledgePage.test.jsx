@@ -165,48 +165,18 @@ test("프로젝트만 지정한 주소는 검색어 입력을 기다린다", () 
         screen.queryByRole("button", { name: "결제와 환불 중복 처리를 어떻게 막았나요?" }),
     ).not.toBeInTheDocument()
     expect(searchPortfolioKnowledge).not.toHaveBeenCalled()
-    // 검색 전에도 RAG 처리 흐름과 확인한 범위를 보여 준다.
+    // 검색 흐름은 요청한 경우에만 펼친다.
     const flow = screen.getByRole("region", { name: "검색과 답변 처리 흐름" })
+    const summary = flow.querySelector("summary")
+    expect(summary.parentElement).not.toHaveAttribute("open")
+    summary.click()
     expect(flow).toContainElement(
         screen.getByRole("img", {
             name: /검색 증강 생성\(RAG\) 흐름.*BM25 일치 문단이 없으면 AI를 호출하지 않으며/,
         }),
     )
-    expect(flow).toHaveTextContent("공개 사이트는 API 연결 없이 브라우저 키워드 검색만 제공합니다.")
-})
-
-test("BATON 서비스 범위를 주소에서 복원하고 변경한 서비스도 주소와 API에 반영한다", async () => {
-    searchPortfolioKnowledge.mockResolvedValue({
-        results: [{ ...searchResult, projectId: "baton", projectName: "BATON", serviceId: "go" }],
-        total: 1,
-    })
-    const router = renderPage(["/search?q=링크 중복&project=baton&service=go"])
-
-    await screen.findByRole("heading", { name: searchResult.title })
-    expect(screen.getByLabelText("BATON 서비스")).toHaveValue("go")
-    expect(
-        screen.getByRole("button", {
-            name: "BATON GO 주요 기능과 담당 범위는 무엇인가요?",
-        }),
-    ).toBeVisible()
-    expect(screen.getByRole("searchbox")).toHaveAttribute(
-        "placeholder",
-        "예: BATON GO 주요 기능과 담당 범위는 무엇인가요?",
-    )
-    expect(searchPortfolioKnowledge).toHaveBeenLastCalledWith(
-        expect.objectContaining({ projectId: "baton", serviceId: "go" }),
-    )
-
-    await act(async () => userEvent.selectOptions(screen.getByLabelText("BATON 서비스"), "watch"))
-    await screen.findByRole("heading", { name: searchResult.title })
-    expect(new URLSearchParams(router.state.location.search).get("service")).toBe("watch")
-    expect(
-        screen.getByRole("button", {
-            name: "BATON WATCH 주요 기능과 담당 범위는 무엇인가요?",
-        }),
-    ).toBeVisible()
-    expect(searchPortfolioKnowledge).toHaveBeenLastCalledWith(
-        expect.objectContaining({ projectId: "baton", serviceId: "watch" }),
+    expect(flow).toHaveTextContent(
+        "API를 연결하지 않으면 브라우저에서 공개 문서를 검색하고 AI 답변은 생성하지 않습니다.",
     )
 })
 
@@ -497,7 +467,7 @@ test("검색 결과를 먼저 보여주고 사용자가 요청한 뒤에만 AI �
     await act(async () => {
         userEvent.click(
             screen.getByRole("button", {
-                name: "happyGallery 문제 해결 방법을 알려주세요.",
+                name: "HappyGallery 문제 해결 방법을 알려주세요.",
             }),
         )
     })
@@ -509,7 +479,7 @@ test("검색 결과를 먼저 보여주고 사용자가 요청한 뒤에만 AI �
     ).toBeInTheDocument()
     expect(searchPortfolioKnowledge).toHaveBeenCalledWith(
         expect.objectContaining({
-            query: "happyGallery 문제 해결 방법을 알려주세요.",
+            query: "HappyGallery 문제 해결 방법을 알려주세요.",
             projectId: "happygallery",
             documentType: "problem_solution",
         }),
@@ -527,7 +497,7 @@ test("검색 결과를 먼저 보여주고 사용자가 요청한 뒤에만 AI �
     ).toBeInTheDocument()
     expect(generatePortfolioAnswer).toHaveBeenCalledWith(
         expect.objectContaining({
-            question: "happyGallery 문제 해결 방법을 알려주세요.",
+            question: "HappyGallery 문제 해결 방법을 알려주세요.",
             projectId: "happygallery",
             documentType: "problem_solution",
         }),

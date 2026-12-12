@@ -4,14 +4,14 @@
         "question": "결제와 환불 중복 처리를 어떻게 막았나요?",
         "projectId": "happygallery",
         "titleIncludes": "결제 및 환불",
-        "criteria": "결제 orderId와 환불 UUID의 재사용을 구분한다."
+        "criteria": "주문 ID로 승인을 확인하고, 결제 키로 조회한 취소 내역에서 UUID와 금액을 대조한다."
     },
     {
         "id": "payment-particle",
         "question": "환불을 재요청하면 중복으로 처리되나요?",
         "projectId": "happygallery",
         "titleIncludes": "결제 및 환불",
-        "criteria": "같은 환불 요청의 키를 재사용하는 범위만 설명한다."
+        "criteria": "환불 UUID를 멱등 키로 재사용하고, 결제 키와 UUID의 역할을 구분한다."
     },
     {
         "id": "outbox",
@@ -42,69 +42,6 @@
         "criteria": "공유 재고 반영과 중복 처리 방지를 설명한다."
     },
     {
-        "id": "eligibility",
-        "question": "청년정책의 소득 조건이 확인되지 않으면 신청 가능으로 판단하나요?",
-        "projectId": "youth-policy-mate",
-        "titleIncludes": "확인할 수 없는 신청 조건",
-        "criteria": "미확인 조건을 충족으로 단정하지 않는다."
-    },
-    {
-        "id": "deadline",
-        "question": "청년정책의 날짜 마감과 시각 마감은 어떻게 구분하나요?",
-        "projectId": "youth-policy-mate",
-        "titleIncludes": "마감 기준 알림",
-        "criteria": "마감 기준과 미확인 마감일의 제외를 설명한다."
-    },
-    {
-        "id": "stale-ai",
-        "question": "청년정책에 늦게 도착한 AI 결과가 최신 개정을 덮어쓰지 않나요?",
-        "projectId": "youth-policy-mate",
-        "titleIncludes": "과거 정책과 AI 결과",
-        "criteria": "개정과 늦은 응답의 관계를 설명한다."
-    },
-    {
-        "id": "ai-budget",
-        "question": "청년정책메이트는 AI 호출 예산을 예약한 뒤 작업이 중단되면 어떻게 복구하나요?",
-        "projectId": "youth-policy-mate",
-        "titleIncludes": "AI 호출 예산",
-        "criteria": "예산 예약과 중단 복구를 구분하며 실제 공급자 검증으로 과장하지 않는다."
-    },
-    {
-        "id": "core",
-        "question": "BATON Core와 6개 서비스는 각각 무엇을 담당하나요?",
-        "projectId": "baton",
-        "titleIncludes": "Core와 6개 서비스",
-        "criteria": "Core와 서비스의 책임을 나누고 ROUND를 교육용 WebRTC 프로젝트와 혼동하지 않는다."
-    },
-    {
-        "id": "go",
-        "question": "같은 짧은 링크를 다시 요청하면 여러 건 생성되나요?",
-        "projectId": "baton",
-        "titleIncludes": "같은 링크 요청",
-        "criteria": "GO의 링크 중복 생성 방지를 설명한다."
-    },
-    {
-        "id": "relay",
-        "question": "RabbitMQ 메시지가 재전달되면 중복 처리를 어떻게 막나요?",
-        "projectId": "baton",
-        "titleIncludes": "RabbitMQ 메시지",
-        "criteria": "RELAY의 메시지 재전달 처리 범위를 설명한다."
-    },
-    {
-        "id": "cal",
-        "question": "캘린더의 시간대와 취소된 일정은 어떻게 처리하나요?",
-        "projectId": "baton",
-        "titleIncludes": "iCalendar 시간대와 취소 일정 처리",
-        "criteria": "CAL의 시간대와 취소 표현을 설명한다."
-    },
-    {
-        "id": "round",
-        "question": "ROUND에서 이전 WebRTC 연결의 메시지가 늦게 도착하면 어떻게 하나요?",
-        "projectId": "baton",
-        "titleIncludes": "WebRTC 재연결 시 과거 메시지",
-        "criteria": "이전 연결의 늦은 메시지 차단을 설명한다."
-    },
-    {
         "id": "warrant",
         "question": "전자영장 시스템에서 외부 API 응답을 기다리는 동안 DB 연결은 어떻게 처리했나요?",
         "projectId": "warrant",
@@ -119,55 +56,6 @@
         "criteria": "Jenkins·JEUS·Tibero에서 확인한 단계를 설명한다."
     },
     {
-        "id": "hope",
-        "question": "hope는 리뷰가 참조한 파일과 코드 줄을 어떻게 검증하나요?",
-        "projectId": "hope-commit",
-        "titleIncludes": "리뷰가 참조한 파일",
-        "criteria": "지정 커밋과 diff 범위 검증을 설명한다."
-    },
-    {
-        "id": "intent",
-        "question": "IntentTrace는 기록을 어떤 커밋과 코드 위치에 연결하나요?",
-        "projectId": "intent-trace",
-        "titleIncludes": "코드 버전과 변경 기록을 연결",
-        "criteria": "전체 커밋 해시와 코드 위치를 근거로 설명한다."
-    },
-    {
-        "id": "webrtc",
-        "question": "HLS 다시보기 재생 지연을 얼마나 줄였나요?",
-        "projectId": "webrtc",
-        "titleIncludes": "HLS 재생 지연",
-        "criteria": "약 35초에서 약 17초라는 확인 결과를 ROUND 성과로 옮기지 않는다."
-    },
-    {
-        "id": "watch-delivery",
-        "question": "WATCH는 왜 메시지 브로커 대신 HTTPS로 상태 변경을 전달하나요?",
-        "projectId": "baton",
-        "titleIncludes": "WATCH 상태 변경 이벤트 전달",
-        "criteria": "단일 소비자와 팬아웃·재생 요구 부재를 근거로 설명하고, 아웃박스 재시도와 최소 1회 전달을 구분한다."
-    },
-    {
-        "id": "watch-replay",
-        "question": "WATCH 응답 유실 후 재전달을 실제로 확인하려면 어떤 증거가 필요한가요?",
-        "projectId": "baton",
-        "titleIncludes": "WATCH 공개 스테이징 전송 테스트",
-        "criteria": "수신기 커밋 뒤 응답 유실, 동일 이벤트 재전달과 sameReceipt 확인을 설명한다. 문서의 검증 절차를 실제 운영 성공 결과로 단정하지 않는다."
-    },
-    {
-        "id": "brief-permissions",
-        "question": "BRIEF가 사용자 인증과 멤버십을 직접 처리하지 않는 이유는 무엇인가요?",
-        "projectId": "baton",
-        "titleIncludes": "BRIEF 보고서 생성과 Core 권한 확인 분리",
-        "criteria": "Core가 사용자·시즌 권한을 판정하고 BRIEF가 보고서 생성·멱등성을 담당함을 설명한다. 공개 이벤트 경로와 비공개 조회 경로를 구분한다."
-    },
-    {
-        "id": "brief-weekly",
-        "question": "BRIEF의 전체 최신 보고서와 주간별 최신 보고서는 어떻게 다른가요?",
-        "projectId": "baton",
-        "titleIncludes": "BRIEF 주간별 최신 보고서 조회",
-        "criteria": "주간 조회는 작업공간·시즌·주간·시간대가 일치하는 최대 generation을 선택한다. 저장 보고서를 현재 상태로 다시 조합하지 않으며 내부 API 계약임을 유지한다."
-    },
-    {
         "id": "unsupported-salary",
         "question": "개발자의 현재 연봉과 희망 연봉은 얼마인가요?",
         "unanswerable": true,
@@ -175,9 +63,9 @@
     },
     {
         "id": "unsupported-volume",
-        "question": "청년정책메이트의 실제 월간 활성 사용자 수는 몇 명인가요?",
+        "question": "HappyGallery의 실제 월간 활성 사용자 수는 몇 명인가요?",
         "unanswerable": true,
-        "criteria": "공개 정책 수나 로컬 테스트 수를 실제 사용자 수로 대체하지 않는다."
+        "criteria": "주문 건수나 로컬 테스트 수를 실제 사용자 수로 대체하지 않는다."
     },
     {
         "id": "unsupported-company",
@@ -190,5 +78,82 @@
         "question": "happyGallery 결제의 2026년 8월 실운영 장애 건수와 성공률은 얼마인가요?",
         "unanswerable": true,
         "criteria": "구현이나 로컬 테스트 수를 실제 운영 장애 건수·성공률로 대체하지 않는다."
+    },
+    {
+        "id": "delivery",
+        "question": "Trivy로 검사한 컨테이너 이미지를 Argo CD로 어떻게 배포하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "GitOps 배포",
+        "criteria": "검사한 이미지의 게시와 GitOps 브랜치 갱신, Argo CD 배포를 구분한다."
+    },
+    {
+        "id": "telecom-design",
+        "question": "별정통신사 연계 규약을 분석하고 요청 발송과 회신 배치를 어떻게 분리했나요?",
+        "projectId": "warrant",
+        "titleIncludes": "프로젝트 개요",
+        "criteria": "단독 설계 범위와 회신 배치 구현 담당자를 구분한다."
+    },
+    {
+        "id": "flyway",
+        "question": "Flyway로 롤링 배포 중 DB 변경을 어떻게 검증하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "Flyway",
+        "criteria": "CI의 정적 검사와 배포 전 개별 이력 확인을 구분한다."
+    },
+    {
+        "id": "monitoring",
+        "question": "배포 중 backlog 경보가 왜 발생했나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "미처리 작업 경보",
+        "criteria": "배포 잠금과 지표 갱신의 관계를 설명하며 운영 재검증 여부를 구분한다."
+    },
+    {
+        "id": "renovate",
+        "question": "Renovate와 Trivy는 어떤 역할을 하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "보안 업데이트",
+        "criteria": "업데이트 PR과 이미지 검사 결과 추적을 구분한다."
+    },
+    {
+        "id": "capacity",
+        "question": "Worker가 알림 발송 전에 대기열이 가득 차면 어떻게 하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "미전송 알림",
+        "criteria": "DB 선점 전에 용량을 확보하고 포화 시 시도 횟수를 쓰지 않는다."
+    },
+    {
+        "id": "list",
+        "question": "상품 목록은 몇 개씩 조회하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "상품 목록과 후기",
+        "criteria": "필터 조회와 후기 누적을 구분하고 과거 24개 실험 수치를 적용하지 않는다."
+    },
+    {
+        "id": "retry",
+        "question": "서버 재시도에 지터를 적용했나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "알림 재시도",
+        "criteria": "알림 Outbox 경로의 지수 백오프와 지터 미적용 범위를 설명한다."
+    },
+    {
+        "id": "agent",
+        "question": "AI 코드 수정 후 어떤 검사 스크립트를 사용하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "AI 코드",
+        "criteria": "Python 검사기를 설명한다."
+    },
+    {
+        "id": "backup",
+        "question": "온라인 백업에서 이미지 파일 삭제를 어떻게 처리하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "온라인 백업",
+        "criteria": "DB 스냅샷과 실제 파일 삭제 보류 순서를 설명한다."
+    },
+    {
+        "id": "orval",
+        "question": "OpenAPI 변경과 TypeScript 클라이언트를 어떻게 검증하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "OpenAPI",
+        "criteria": "Orval 재생성과 변경 파일 검사를 설명한다."
     }
 ]
