@@ -53,9 +53,7 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
     const evidenceLinks = screen.getByRole("list", { name: "프로젝트 자료 바로가기" })
 
     expect(
-        screen.getByText(
-            "공방의 상품 주문과 클래스 예약을 받고, 스마트스토어 주문과 재고를 동기화하는 서비스입니다.",
-        ),
+        screen.getByText(/운영자는 자사몰과 스마트스토어의 주문과 재고를 한곳에서 관리합니다/),
     ).toBeInTheDocument()
     expect(screen.queryByText("주요 구현 및 해결")).not.toBeInTheDocument()
     expect(screen.getByText(project.role)).toBeInTheDocument()
@@ -166,7 +164,9 @@ test("전자영장 상세는 BEINTECH 소속 LG CNS 컨소시엄의 연계 흐�
         within(implementations).getByRole("heading", { name: "통신 3사 자료 송수신" }),
     ).toBeVisible()
     expect(
-        within(implementations).getByRole("heading", { name: "별정통신사 연계 설계와 개발" }),
+        within(implementations).getByRole("heading", {
+            name: "별정통신사 요청 발송과 회신 처리 분리",
+        }),
     ).toBeVisible()
     expect(implementations).toHaveTextContent("별정통신사 연계 규약을 단독으로 분석")
     expect(implementations).toHaveTextContent("요청과 회신을 저장할 DB 테이블")
@@ -180,7 +180,7 @@ test("전자영장 상세는 BEINTECH 소속 LG CNS 컨소시엄의 연계 흐�
         "통신 3사 자료 송수신",
     )
     expect(document.getElementById("project-problems")).not.toHaveTextContent(
-        "별정통신사 연계 설계와 개발",
+        "별정통신사 요청 발송과 회신 처리 분리",
     )
 
     expect(screen.getByText(/법무부, 공수처, 검찰, 경찰, 해양경찰/)).toBeInTheDocument()
@@ -308,7 +308,7 @@ test("상세 상단에 확인한 범위를 상태 점 없이 문장으로 한 �
         hero.compareDocumentPosition(verification) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     expect(verification).toHaveTextContent(caseResults.happygallery)
-    expect(verification).toHaveTextContent("실제 외부 계정 연동은 미검증입니다")
+    expect(verification).toHaveTextContent("실제 외부 계정 연동은 확인하지 않았습니다")
     expect(within(verification).queryByRole("listitem")).not.toBeInTheDocument()
     // 확인한 범위 문장은 상단 정보에서 반복하지 않는다.
     expect(hero).not.toHaveTextContent(caseResults.happygallery)

@@ -3,9 +3,9 @@
 const featuredProblems = {
     happygallery: {
         problemNumber: "02",
-        problem: "결제사 응답이 유실되어도 승인과 환불을 다시 실행해서는 안 됩니다.",
+        problem: "응답이 없다는 이유만으로 결제나 환불을 다시 요청하지 않습니다.",
         steps: [
-            { title: "호출 전 상태 저장", description: "결제 orderId와 환불 UUID 유지" },
+            { title: "호출 전 상태 저장", description: "주문 ID와 환불 요청별 UUID 기록" },
             { title: "결제사 호출", description: "DB 트랜잭션 밖에서 실행" },
             {
                 title: "결과 반영 또는 재조회",
@@ -15,24 +15,22 @@ const featuredProblems = {
     },
     warrant: {
         problemNumber: "04",
-        problem:
-            "서버 이중화로 프로세스 내부 잠금만으로는 같은 연계 작업의 중복 실행을 막을 수 없었습니다.",
+        problem: "두 서버가 같은 요청을 가져가지 않도록 DB에서 처리할 작업을 먼저 선점했습니다.",
         steps: [
             {
                 title: "처리 대상 선점",
-                description: "잠긴 행은 건너뛰고 처리대상(N)을 처리 중(P)으로 변경",
+                description: "다른 서버가 잠근 행은 건너뛰고 처리 중으로 변경",
             },
             { title: "외부 API 호출", description: "DB 트랜잭션 밖에서 실행" },
             {
                 title: "완료 또는 재처리",
-                description: "완료 시 상태 초기화, 처리 기한이 지난 P는 N으로 복구",
+                description: "완료된 작업은 상태 초기화, 기한이 지난 작업은 다시 대기",
             },
         ],
     },
     defense: {
         problemNumber: "01",
-        problem:
-            "기관별 자료 형식과 전달 시점이 달랐고, 연계가 중단되면 후속 군교정 업무를 처리할 수 없었습니다.",
+        problem: "기관별로 다른 자료 형식을 군교정 DB에 맞게 변환하는 배치를 개발했습니다.",
         steps: [
             { title: "기관 자료 수신", description: "수용자 인적정보와 영장정보 확인" },
             { title: "검증 및 DB 반영", description: "기관별 자료를 군교정 DB에 저장" },

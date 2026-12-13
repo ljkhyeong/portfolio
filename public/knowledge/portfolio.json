@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:dfa1402a14a3",
+  "sourceRevision": "sha256:50cc384f0821",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -17,7 +17,7 @@
   "documents": [
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:f452b2f46e38",
+      "sourceRevision": "sha256:bb39e5c2ebf2",
       "documentId": "knowledge_a7c844f9619aa89663f2d166",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -25,33 +25,33 @@
       "documentType": "project_overview",
       "title": "전송형 전자영장 시스템 프로젝트 개요",
       "heading": "프로젝트 개요",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\nBEINTECH / LG CNS 컨소시엄 / 해양경찰 KICS 전자영장 연계\n\n해양경찰 KICS의 업무 화면과 연계 API, 배치를 개발하고 통신 3사와 EAI/SFTP 방식으로 자료를 주고받도록 구현했습니다. 별정통신사 연계 규약을 단독으로 분석하고, 요청과 회신을 저장할 DB 테이블을 설계했습니다. 연계 시스템은 요청 발송을, 배치 시스템은 회신 수신과 DB 반영을 맡도록 분리했습니다.\n\n기간: 2026.03.24 — 현재\n\n구분: BEINTECH / LG CNS 컨소시엄 공공 SI\n\n공개 범위: 담당 구현과 테스트 요약 공개\n\n담당: 해양경찰 KICS 업무 화면과 연계 API 개발, 별정통신사 연계 단독 분석 및 설계\n\n주요 구현 및 해결: 해양경찰 KICS 연계 API와 배치, 통신사 요청 발송과 실패 건 재처리를 구현했습니다.\n\n담당 구현: 해양경찰 통신사실확인자료 개선 전담: 기존 시스템 분석과 설계 산출물 작성부터 통신사실확인자료 화면, 연계 API와 배치 개선까지 전담했습니다.\n\n팩스와 이메일 중심 업무를 전자영장 시스템 연계로 확장하고, 제공요청 송신, 제출자료 수신, 수사 진행상태와 영장사본 송수신을 구현했습니다.\n\n담당 구현: 통신 3사 자료 송수신: EAI 연계 서버를 통한 SFTP 방식으로 요청과 회신 자료를 처리했습니다.\n\n업무 DB의 요청정보로 XML을 생성하고, 회신 XML을 파싱해 업무 테이블에 반영했습니다. 회신 파일의 압축 해제와 업로드도 구현했습니다.\n\n담당 구현: 별정통신사 연계 설계와 개발: 별정통신사 연계 규약을 단독으로 분석하고, 요청과 회신을 저장할 DB 테이블을 설계했습니다. 연계 시스템은 요청 발송을, 배치 시스템은 회신 수신과 DB 반영을 맡도록 분리했습니다.\n\n통신사별 파일 및 API 발송과 실패 건 재처리를 직접 구현하고 테스트했습니다. 회신 배치 담당 개발자에게는 SFTP 파일 수신과 DB 갱신 규칙을 전달했습니다.\n\n담당 구현: 팀 개발환경 정리와 Git 교육: 팀의 KICS 로컬 개발환경 구성을 주도하고 Git 사용법과 코드 컨벤션을 교육했습니다.\n\nEclipse와 IntelliJ의 로컬 실행 및 빌드 환경, Nexus 의존성 설정과 암복호화 라이브러리의 개발용 래퍼를 준비했습니다. DevTools를 도입하고 WebSquare XML 수정은 서버 재시작 대상에서 제외했습니다.\n\n확인한 범위: 시스템은 2026년 9월 28일 개통해 운영 중입니다. 해양경찰 KICS 이용 규모를 기준으로 설정한 100 RPS·300 TPS 부하로 1시간 테스트해 커넥션 풀 고갈, 오류, DB 잠금 문제 없이 전량 처리했습니다.\n\n사용 기술: Java 11, Spring Boot 2.6, Spring Batch, Oracle Database, WebSquare, Maven",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\nBEINTECH / LG CNS 컨소시엄 / 해양경찰 KICS 전자영장 연계\n\n해양경찰 KICS의 업무 화면과 연계 API, 배치를 개발하고 통신 3사와 EAI/SFTP 방식으로 자료를 주고받도록 구현했습니다. 별정통신사 연계 규약을 단독으로 분석하고, 요청과 회신을 저장할 DB 테이블을 설계했습니다. 연계 시스템은 요청 발송을, 배치 시스템은 회신 수신과 DB 반영을 맡도록 분리했습니다.\n\n기간: 2026.03.24 — 현재\n\n구분: BEINTECH / LG CNS 컨소시엄 공공 SI\n\n공개 범위: 담당 구현과 테스트 요약 공개\n\n담당: 해양경찰 KICS의 통신사실확인자료 요청 화면과 연계 API, 배치를 개선했습니다. 별정통신사 연계는 단독으로 분석·설계했습니다.\n\n주요 구현 및 해결: 해양경찰 KICS 연계 API와 배치, 통신사 요청 발송과 실패 건 재처리를 구현했습니다.\n\n담당 구현: 팩스·이메일로 주고받던 통신사실확인자료 전자화: 기존 업무 분석과 설계서 작성부터 자료 요청 화면, 연계 API와 배치 개선까지 전담했습니다.\n\nKICS에서 자료를 요청하고 통신사가 제출한 자료를 받도록 구현했습니다. 수사 진행 상태와 영장 사본도 연계했습니다.\n\n담당 구현: 통신 3사 자료 송수신: EAI 연계 서버를 통한 SFTP 방식으로 요청과 회신 자료를 처리했습니다.\n\n업무 DB의 요청정보로 XML을 생성하고, 회신 XML을 파싱해 업무 테이블에 반영했습니다. 회신 파일의 압축 해제와 업로드도 구현했습니다.\n\n담당 구현: 별정통신사 요청 발송과 회신 처리 분리: 별정통신사 연계 규약을 단독으로 분석하고, 요청과 회신을 저장할 DB 테이블을 설계했습니다. 연계 시스템은 요청 발송을, 배치 시스템은 회신 수신과 DB 반영을 맡도록 분리했습니다.\n\n통신사별 파일 및 API 발송과 실패 건 재처리를 직접 구현하고 테스트했습니다. 회신 배치 담당 개발자에게는 SFTP 파일 수신과 DB 갱신 규칙을 전달했습니다.\n\n담당 구현: 팀 개발환경 정리와 Git 교육: 팀의 KICS 로컬 개발환경 구성을 주도하고 Git 사용법과 코드 컨벤션을 교육했습니다.\n\nEclipse와 IntelliJ에서 같은 프로젝트를 실행할 수 있도록 Nexus 의존성과 암복호화 라이브러리를 설정했습니다. WebSquare XML만 수정할 때는 DevTools가 서버를 재시작하지 않도록 했습니다.\n\n확인한 범위: 시스템은 2026년 9월 28일 개통해 운영 중입니다. 해양경찰 KICS 이용 규모를 기준으로 설정한 100 RPS·300 TPS 부하로 1시간 테스트해 커넥션 풀 고갈, 오류, DB 잠금 문제 없이 전량 처리했습니다.\n\n사용 기술: Java 11, Spring Boot 2.6, Spring Batch, Oracle Database, WebSquare, Maven",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant#project-overview",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_summary",
-      "sourceHash": "f452b2f46e3850ce980b30e366463743254cd67cb53492924302b957e07766ef"
+      "sourceHash": "bb39e5c2ebf2854c1c686bf870f5d58f987dd9b63d97d5cd5a9517dc4b01538c"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:0c91c121c03d",
+      "sourceRevision": "sha256:9b986154d467",
       "documentId": "knowledge_956fd9403b543cb3b13e0da0",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
       "serviceId": null,
       "documentType": "problem_solution",
-      "title": "누적 전송 이력의 OFFSET 조회 비용 개선",
+      "title": "전송 이력 화면별로 페이지 조회 방식 분리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 전송 상태와 수신 자료가 계속 쌓이면 OFFSET이 커질수록 뒤쪽 페이지 조회 비용이 증가합니다. 기존 업무 화면은 번호 이동도 유지해야 했습니다.\n\n해결 방법: 신규 화면은 마지막 전송 ID 다음부터 조회(No Offset)했습니다. 기존 번호 이동 화면은 키만 먼저 페이지 단위로 조회한 뒤 그 키로 본문을 조회했습니다.\n\n확인: 신규 화면은 다음 페이지가 마지막 전송 ID 이후부터 이어지는지, 기존 화면은 쿼리를 바꾼 뒤에도 페이지 이동과 목록 결과가 같은지 확인했습니다.\n\n제약과 남은 작업: 마지막 전송 ID 다음부터 조회하는 방식은 임의 페이지 이동이 어렵고, 키와 본문 조회를 나누면 SQL이 복잡해집니다. 조회량이 적은 화면은 기존 OFFSET 쿼리를 유지했습니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 전송 이력이 쌓일수록 뒤쪽 페이지를 조회할 때 건너뛰는 행이 늘었습니다. 기존 화면에서는 특정 페이지 번호로 바로 이동하는 기능도 유지해야 했습니다.\n\n해결 방법: 신규 화면은 마지막 전송 ID 다음부터 조회했습니다. 페이지 번호를 선택하는 기존 화면은 해당 페이지의 ID만 먼저 구한 뒤, 그 ID에 해당하는 본문만 조회합니다.\n\n확인: 신규 화면은 다음 페이지가 마지막 전송 ID 이후부터 이어지는지, 기존 화면은 쿼리를 바꾼 뒤에도 페이지 이동과 목록 결과가 같은지 확인했습니다.\n\n제약과 남은 작업: 마지막 전송 ID 다음부터 조회하는 방식은 임의 페이지 이동이 어렵고, 키와 본문 조회를 나누면 SQL이 복잡해집니다. 조회량이 적은 화면은 기존 OFFSET 쿼리를 유지했습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=01#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "0c91c121c03d23460afdb5e824fc8e29dd981c73d1108ad4fd9386ec2a7ad1c7"
+      "sourceHash": "9b986154d467880cf05d4fc6be94c7ca71ca649c59e0ba613fcc33e68d973025"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:31ab67dac0fe",
+      "sourceRevision": "sha256:7bbb26ceeef0",
       "documentId": "knowledge_a84f370d44187375f3e5d343",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -59,12 +59,12 @@
       "documentType": "problem_solution",
       "title": "별정통신사 요청의 대상별 결과 보존",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 여러 대상이 한 요청 파일에 묶여 있어, 뒤에서 발생한 오류를 전체에 적용하면 앞서 확인한 비가입자까지 다시 처리하게 됩니다.\n\n해결 방법: 대상별 결과를 분리했습니다. 다른 대상의 조회나 파일 생성이 실패해도 확인된 비가입자 결과는 유지하고 재처리에서 제외했습니다.\n\n확인: 일부 또는 전체 비가입자, 후속 조회 오류와 파일 쓰기 실패 시 결과 보존을 다루는 단위 및 통합 테스트 코드를 확인했습니다.\n\n제약과 남은 작업: 비가입자 완료는 발송 성공이 아닌 업무 처리 종료입니다. 가입 여부를 확인하지 못한 오류와 구분합니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 여러 대상이 한 요청 파일에 묶여 있어, 뒤에서 발생한 오류를 전체에 적용하면 앞서 확인한 비가입자까지 다시 처리하게 됩니다.\n\n해결 방법: 대상별 결과를 분리했습니다. 다른 대상의 조회나 파일 생성이 실패해도 확인된 비가입자 결과는 유지하고 재처리에서 제외했습니다.\n\n확인: 일부 또는 전체 비가입자, 후속 조회 오류와 파일 쓰기 실패 시 결과 보존을 다루는 단위 및 통합 테스트 코드를 확인했습니다.\n\n제약과 남은 작업: 비가입자로 확인된 대상은 발송할 필요가 없어 처리를 종료합니다. 조회 오류로 가입 여부를 모르는 대상은 재처리합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=02#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "31ab67dac0fe66334e593d8cde1ab3fa429a1a1fdd16ef4acbf21eadc6812710"
+      "sourceHash": "7bbb26ceeef0e59315eac72ccf8eaec65a2cf76090367c871b00019dd57af940"
     },
     {
       "schemaVersion": "1.0",
@@ -85,7 +85,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:59b43b082b37",
+      "sourceRevision": "sha256:c575f30a96e7",
       "documentId": "knowledge_4d09201247c5792ce37e8258",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -93,12 +93,12 @@
       "documentType": "problem_solution",
       "title": "이중화 서버의 작업 선점과 중단 작업 재처리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: KICS 서버와 분리된 해양경찰 연계 서버가 이중화되면서, 한 프로세스 안에서만 동작하는 ReentrantLock으로는 서버 간 중복 실행을 막을 수 없었습니다. 외부 API 대기 중 DB 커넥션을 오래 점유하는 문제도 피해야 했습니다.\n\n해결 방법: FOR UPDATE SKIP LOCKED로 잠긴 행을 건너뛰고 N(처리대상)을 P(처리 중)로 바꿔 선점했습니다. 외부 API는 트랜잭션 밖에서 호출했습니다. 선점 상태 저장과 완료 후 처리 상태 초기화는 각각 별도 트랜잭션으로 처리했습니다.\n\n확인: 해양경찰 KICS 이용 규모를 기준으로 설정한 100 RPS·300 TPS 부하로 1시간 테스트해 커넥션 풀 고갈, 오류, DB 잠금 문제 없이 전량 처리했습니다.\n\n제약과 남은 작업: 서버가 중단되면 해당 작업은 설정한 경과 시간과 점검 주기가 지난 뒤에 재처리됩니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 기존 ReentrantLock은 같은 프로세스 안에서만 유효했습니다. 두 서버의 작업을 DB에서 조율하면서도 외부 API의 응답을 기다리는 동안에는 DB 연결을 반환해야 했습니다.\n\n해결 방법: FOR UPDATE SKIP LOCKED로 다른 서버가 잠근 행을 건너뛰고 선택한 작업을 처리 중으로 변경한 뒤 커밋했습니다. 외부 API는 트랜잭션 밖에서 호출하고, 결과는 새 트랜잭션에서 반영했습니다.\n\n확인: 해양경찰 KICS 이용 규모를 기준으로 설정한 100 RPS·300 TPS 부하로 1시간 테스트해 커넥션 풀 고갈, 오류, DB 잠금 문제 없이 전량 처리했습니다.\n\n제약과 남은 작업: 작업을 선점한 서버가 중단되면 처리 기한이 지난 뒤 다음 점검 때 재처리합니다. 그동안 해당 요청은 대기합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=04#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "59b43b082b37c839869871c5b56f4d4d5458ce54527d217331f9b94bc09292d8"
+      "sourceHash": "c575f30a96e75fb325caea57838d5cea33333bc99bde6ee275af1452c3967b11"
     },
     {
       "schemaVersion": "1.0",
@@ -136,7 +136,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:54c70fa7d7f2",
+      "sourceRevision": "sha256:0c5feece8479",
       "documentId": "knowledge_e35aae37f4a24244d1c3cdc7",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -144,16 +144,16 @@
       "documentType": "project_overview",
       "title": "HappyGallery 프로젝트 개요",
       "heading": "프로젝트 개요",
-      "content": "프로젝트: HappyGallery\n\n공방 상품 판매와 예약 서비스\n\n공방 상품 주문과 클래스 예약을 처리합니다. React 화면과 Spring Boot API를 개발하고, 스마트스토어 주문과 재고를 동기화했습니다.\n\n기간: 2026.02.21 — 현재\n\n구분: 개인 프로젝트\n\n공개 범위: 서비스와 저장소 공개\n\n담당: React 사용자·관리자 화면과 Spring Boot API 개발, OpenAPI 기반 TypeScript 클라이언트 생성, Worker 분리와 k3s 배포 자동화\n\n주요 구현 및 해결: 상품 주문, 간편결제, 클래스 예약, 스마트스토어 주문과 재고 연동을 하나의 서비스로 구현했습니다.\n\n확인한 범위: 동시 주문과 예약을 통합 테스트로 검증했습니다. 결제와 환불은 모의 결제사로 확인했으며, 실제 외부 계정 연동은 미검증입니다.\n\n사용 기술: Java 25, Spring Boot 4.1, Spring Security, JPA, MyBatis, MySQL, Redis, Flyway, React, TypeScript, TanStack Query, Orval, JUnit, Testcontainers, Playwright, Docker, Kubernetes, GitHub Actions, Renovate, Trivy, Argo CD, Micrometer, Prometheus, Grafana, Alertmanager, Sentry",
+      "content": "프로젝트: HappyGallery\n\n공방 상품 판매와 예약 서비스\n\n공방의 온라인 스토어와 클래스 예약 시스템을 개발했습니다. 결제사 응답이 없을 때는 주문 번호로 승인 여부를 먼저 확인해 중복 결제를 막았습니다.\n\n기간: 2026.02.21 — 현재\n\n구분: 개인 프로젝트\n\n공개 범위: 서비스와 저장소 공개\n\n담당: React로 고객·관리자 화면을, Spring Boot로 주문·예약 API를 개발했습니다. 알림 발송과 환불 복구는 별도 Worker로 분리하고 k3s 배포를 자동화했습니다.\n\n주요 구현 및 해결: 상품 주문, 간편결제, 클래스 예약, 스마트스토어 주문과 재고 연동을 하나의 서비스로 구현했습니다.\n\n확인한 범위: 통합 테스트에서 재고 한 개와 예약 한 자리에 각각 동시 요청을 보내자 주문과 예약 모두 한 건씩만 성공했습니다. 결제와 환불은 모의 결제사로 검증했습니다. 실제 외부 계정 연동은 확인하지 않았습니다.\n\n사용 기술: Java 25, Spring Boot 4.1, Spring Security, JPA, MyBatis, MySQL, Redis, Flyway, React, TypeScript, TanStack Query, Orval, JUnit, Testcontainers, Playwright, Docker, Kubernetes, GitHub Actions, Renovate, Trivy, Argo CD, Micrometer, Prometheus, Grafana, Alertmanager, Sentry",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery#project-overview",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_summary",
-      "sourceHash": "54c70fa7d7f2e1a7f5c09759bc0186e7679060c190524e1c5fd21961189f88a7"
+      "sourceHash": "0c5feece8479249e64ec3eb2228dc70d765a44106f10728a3dca39c520f5784d"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:de30abdf3457",
+      "sourceRevision": "sha256:778ba3f92f67",
       "documentId": "knowledge_25a9ccfdcc0cf2737f1c0323",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -161,12 +161,12 @@
       "documentType": "architecture_decision",
       "title": "업무 규칙을 HTTP, DB와 외부 연동 코드에서 분리했습니다.",
       "heading": "구현 방법과 선택 이유",
-      "content": "프로젝트: HappyGallery\n\n구현 방법: 포트와 어댑터 구조\n\n업무 규칙을 HTTP, DB와 외부 연동 코드에서 분리했습니다.\n\n6개 모듈 중 실행 모듈이 웹, DB, 외부 연동 어댑터를 연결합니다. 화살표는 포트를 중심으로 주요 의존 방향을 표시합니다. Gradle과 ArchUnit으로 이 방향을 검사합니다.\n\n적용 범위와 제약: API와 Worker는 같은 이미지로 별도 실행합니다. API가 주문과 알림 요청을 저장하고, Worker가 알림 발송과 환불 복구를 맡습니다. 일부 JPA 매핑은 도메인 모듈에 유지했습니다.",
+      "content": "프로젝트: HappyGallery\n\n구현 방법: 포트와 어댑터 구조\n\n업무 규칙을 HTTP, DB와 외부 연동 코드에서 분리했습니다.\n\n주문과 예약에 필요한 저장·결제 기능을 인터페이스로 정의했습니다. DB나 결제사 API의 세부 구현은 어댑터에 두고, 업무 코드가 어댑터를 직접 참조하지 않도록 Gradle과 ArchUnit으로 검사합니다.\n\n적용 범위와 제약: API와 Worker는 같은 이미지로 별도 실행합니다. API가 주문과 알림 요청을 저장하고, Worker가 알림 발송과 환불 복구를 맡습니다. 일부 JPA 매핑은 도메인 모듈에 유지했습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery#project-architecture",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "de30abdf3457fe9ed5f34b30a27540db88a9c981757d652d056dc74b53c0534d"
+      "sourceHash": "778ba3f92f67b2e8742041fa16bbfb27e909b0f00d1e517e35a46ed58c192550"
     },
     {
       "schemaVersion": "1.0",
@@ -187,7 +187,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:60e52ba695e6",
+      "sourceRevision": "sha256:98aff4f45b9c",
       "documentId": "knowledge_77c42ea4f8a7f6de098ab816",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -195,16 +195,16 @@
       "documentType": "problem_solution",
       "title": "결제 및 환불 재요청의 중복 처리 방지",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 결제사 응답이 유실되면 실패 이력이 사라지거나 같은 요청이 중복으로 승인되거나 환불될 수 있었습니다.\n\n해결 방법: 결제사 호출 전후의 상태를 독립 트랜잭션으로 저장했습니다. 승인 여부는 주문 ID로 확인합니다. 환불 요청의 UUID를 멱등 키와 취소 사유에 기록하고, 응답이 유실되면 결제 키로 취소 내역을 조회해 UUID와 금액을 대조합니다.\n\n확인: 실패 이력 보존, 같은 orderId와 환불 UUID의 결과 재사용, 늦은 응답 차단과 결과 재조회를 통합 테스트로 확인했습니다.\n\n제약과 남은 작업: 모의 결제사로 검증했습니다. 실제 결제사 장애 상황은 검증하지 않았습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 결제사가 이미 승인했어도 서버가 응답을 받지 못할 수 있습니다. 이때 요청 기록까지 롤백되면 실패 이력이 사라지거나 같은 결제를 다시 요청할 수 있습니다.\n\n해결 방법: 결제사 호출 전후의 상태를 각각 독립 트랜잭션으로 저장했습니다. 승인 응답이 없으면 주문 ID로 승인 여부를 조회합니다. 환불은 요청마다 UUID를 발급해 멱등 키와 취소 사유에 기록합니다. 응답이 없으면 결제 키로 취소 내역을 조회해 UUID와 금액을 대조합니다.\n\n확인: 같은 주문 ID나 환불 UUID로 다시 요청하면 기존 처리 결과를 반환했습니다. 실패 이력 보존과 결과 재조회, 늦게 도착한 응답 처리도 통합 테스트로 확인했습니다.\n\n제약과 남은 작업: 모의 결제사로 검증했습니다. 실제 결제사 장애 상황은 검증하지 않았습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=02#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "60e52ba695e6bf2ef37913f6b5aacf2484c4ce58286f7e97d6e7c6fdfe402502"
+      "sourceHash": "98aff4f45b9cf805119acac097444b02e30bc8cbf85e99518ac2681fba9f04fa"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:1f3dec6ac503",
+      "sourceRevision": "sha256:dc5b3439c5d6",
       "documentId": "knowledge_0f61b150fd8757d54e371119",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -212,33 +212,33 @@
       "documentType": "problem_solution",
       "title": "서버 중단 후 미전송 알림 재처리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 주문이나 예약을 커밋한 직후 프로세스가 종료되면 알림 호출 자체가 사라질 수 있습니다.\n\n해결 방법: 주문과 알림 요청을 같은 트랜잭션에 저장합니다. Worker는 알림톡과 대체 SMS 대기열에 모두 자리를 확보한 뒤 Outbox 작업을 선점합니다. 한쪽이라도 가득 차면 확보한 자리를 반환하고 시도 횟수를 차감하지 않은 채 다음 주기에 처리합니다.\n\n확인: 서버 중단 후 미전송 알림 재처리와 SMS 전환을 통합 테스트했습니다. 대기열 포화 시 예약 반환과 동시 예약 한도도 테스트했습니다.\n\n제약과 남은 작업: 수신 결과를 확인하지 못한 건은 실패로 단정해 다시 보내지 않습니다. 실제 NHN 계정 연동은 검증하지 않았습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 주문이나 예약을 저장한 직후 서버가 멈추면 고객에게 알림을 보내지 못한 채 처리 기록만 남습니다.\n\n해결 방법: 주문을 저장할 때 같은 트랜잭션에서 알림 요청도 Outbox에 기록합니다. Worker는 알림톡과 대체 SMS 대기열에 모두 여유가 있을 때만 발송 작업을 가져옵니다. 대기열이 가득 차면 재시도 횟수를 차감하지 않고 다음 주기에 처리합니다.\n\n확인: 서버 중단 후 미전송 알림 재처리와 SMS 전환을 통합 테스트했습니다. 한쪽 대기열이 가득 차면 다른 쪽에 미리 확보한 자리를 반환하는지도 확인했습니다.\n\n제약과 남은 작업: 수신 결과를 확인하지 못한 건은 실패로 단정해 다시 보내지 않습니다. 실제 NHN 계정 연동은 검증하지 않았습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=03#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "1f3dec6ac503b49076fbaf575ef053a76d8c3c4405a3f9fe69cdff164f8a6ff6"
+      "sourceHash": "dc5b3439c5d6d4a34543e54b2a0230bf372af314d1347ffefbb7ebaa22f13ddb"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:4ad30d3be21c",
+      "sourceRevision": "sha256:4189a294c894",
       "documentId": "knowledge_7fa9498e1f2522cccbbfaa08",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
       "serviceId": null,
       "documentType": "problem_solution",
-      "title": "동시 예약 정원과 주문 재고 초과 방지",
+      "title": "동시 예약과 주문이 몰릴 때 정원과 재고를 지키는 방법",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 마지막 한 자리를 두 사람이 동시에 예약하거나 남은 상품 한 개를 동시에 주문하면 정원이나 재고를 초과할 수 있습니다.\n\n해결 방법: 예약은 클래스와 예약 슬롯 행에 비관적 잠금을 건 뒤 인원을 확인했습니다. 주문은 상품 또는 SKU 행을 정해진 순서로 잠가 교착 상태를 피하고 재고를 차감했습니다.\n\n확인: 남은 자리 1개에 대한 예약과 재고 1개에 대한 주문을 각각 테스트해 동시 요청 중 1건만 성공하는지 확인했습니다.\n\n제약과 남은 작업: 단일 MySQL 기준 설계입니다. 같은 예약 슬롯이나 재고에 요청이 집중되면 잠금 대기가 늘어납니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 마지막 한 자리를 두 사람이 동시에 예약하거나 남은 상품 한 개를 동시에 주문하면 정원이나 재고를 초과할 수 있습니다.\n\n해결 방법: 예약은 클래스와 해당 시간대의 행을 잠근 뒤 남은 정원을 확인합니다. 주문은 상품이나 옵션별 재고 행을 항상 같은 순서로 잠근 뒤 수량을 차감해 교착 상태의 위험을 줄였습니다.\n\n확인: 남은 자리 1개에 대한 예약과 재고 1개에 대한 주문을 각각 테스트해 동시 요청 중 1건만 성공하는지 확인했습니다.\n\n제약과 남은 작업: 단일 MySQL에서 검증했습니다. 같은 시간대나 상품에 요청이 몰리면 잠금 대기 시간이 길어집니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=04#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "4ad30d3be21c77c07e3eee47d3747e36b9cdf97695831c9367f9e9415f5f338f"
+      "sourceHash": "4189a294c89461311be6727e039a77b3884a25b738916a02e74854d5e449a4e0"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:ade1a30c9a18",
+      "sourceRevision": "sha256:0982f14ef93e",
       "documentId": "knowledge_7c46121539dcad9d6a2bbb69",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -246,16 +246,16 @@
       "documentType": "problem_solution",
       "title": "개인정보 암호화와 전화번호 검색",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 전화번호와 주소를 평문으로 저장하지 않으면서도 주문 조회와 비회원 이력 찾기를 지원해야 했습니다.\n\n해결 방법: 복원이 필요한 값은 AES-GCM으로 암호화하고 일치 검색에는 HMAC 블라인드 인덱스를 사용했습니다.\n\n확인: 암호화 후 복호화, 잘못된 키 차단, 블라인드 인덱스 검색과 마이그레이션 재실행을 테스트했습니다.\n\n제약과 남은 작업: 부분 검색은 지원하지 않으며 키 유실 시 복구할 수 없으므로 암호화 백업과 키 보관 절차가 함께 필요합니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 전화번호와 주소를 평문으로 저장하지 않으면서도 주문 조회와 비회원 이력 찾기를 지원해야 했습니다.\n\n해결 방법: 복원이 필요한 값은 AES-GCM으로 암호화하고 일치 검색에는 HMAC 블라인드 인덱스를 사용했습니다.\n\n확인: 암호화 후 복호화, 잘못된 키 차단, 블라인드 인덱스 검색과 마이그레이션 재실행을 테스트했습니다.\n\n제약과 남은 작업: 전화번호 일부만으로는 검색할 수 없습니다. 암호화 키가 없으면 원문을 복구할 수 없어 키를 별도로 관리해야 합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=05#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "ade1a30c9a1808d1e8c5b21a471571a7c9a6fb42dd91f68761f186956e47743f"
+      "sourceHash": "0982f14ef93eb2977f645140295ed9725f9ee5ace6880eadcd34b7f238e69aaf"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:07152abdffca",
+      "sourceRevision": "sha256:f370b45f2d3e",
       "documentId": "knowledge_8e970dc149d8519c21387964",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -263,12 +263,12 @@
       "documentType": "problem_solution",
       "title": "검증한 컨테이너 이미지의 GitOps 배포",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.\n\n해결 방법: GitHub Actions에서 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사가 모두 통과하면 같은 실행에서 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다. Gradle 의존성과 Docker 빌드 레이어는 재사용합니다. 프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다. GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.\n\n확인: GitHub Actions 실행 기록에서 이미지 게시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 배포 결과는 Argo CD 동기화 상태와 배포 후 점검 결과로 확인합니다.\n\n제약과 남은 작업: GitHub Actions의 게시 성공만으로 Argo CD의 배포 완료를 판단할 수 없습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.\n\n해결 방법: GitHub Actions에서 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다. Gradle 의존성과 Docker 빌드 레이어는 재사용합니다. 프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다. GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.\n\n확인: GitHub Actions 실행 기록에서 이미지 게시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 배포 결과는 Argo CD 동기화 상태와 배포 후 점검 결과로 확인합니다.\n\n제약과 남은 작업: GitHub Actions의 게시 성공만으로 Argo CD의 배포 완료를 판단할 수 없습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=06#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "07152abdffcaef9a602e8140dfb938d571aa6bce4475c813c98691806a2d0a8a"
+      "sourceHash": "f370b45f2d3ebdb72ece9b02650a7a722f9249a07a084dc7e705da2c556a0e01"
     },
     {
       "schemaVersion": "1.0",
@@ -493,20 +493,20 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:d7d8d9b08cba",
+      "sourceRevision": "sha256:2b27c3225322",
       "documentId": "knowledge_859d7b8885ebd1e8d1e7bc83",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
       "serviceId": null,
       "documentType": "implementation_evidence",
-      "title": "배포 중 미처리 작업 경보가 발생한 원인",
+      "title": "배포 중 미처리 작업 경보가 울린 이유",
       "heading": "운영 경험",
-      "content": "Prometheus로 수집한 지표는 Grafana에서 확인하고, 경보는 Alertmanager로 전달합니다. Sentry에는 브라우저와 API의 오류를 추적하도록 설정하고 요청 본문과 인증 헤더를 수집 대상에서 제외했습니다.\n\n배포 중 업무 배치를 중단하면 미처리 작업 수(backlog)도 갱신되지 않았습니다. 처리 지연과 무관하게 배포 때마다 지표 갱신 지연 경보가 발생했습니다.\n\n업무 배치에는 배포 잠금을 유지하고, 조회 전용 지표 수집은 잠금과 관계없이 실행하도록 분리했습니다.\n\n조회 실패 시 마지막 측정값이 유지되는지 테스트했습니다. 배포 중 지표 6종이 계속 갱신되는지와 경보 재발 여부는 운영 환경에서 추가 확인이 필요합니다.",
+      "content": "Prometheus로 수집한 지표는 Grafana에서 확인하고 Alertmanager로 경보를 받습니다. 브라우저와 API 오류는 Sentry로 추적하도록 설정하되 요청 본문과 인증 헤더는 수집하지 않도록 했습니다.\n\n배포 중에는 업무 배치를 잠시 멈춥니다. 이때 미처리 작업 수를 집계하는 작업까지 멈춰, 실제 처리 지연이 없어도 지표가 갱신되지 않았다는 경보가 발생했습니다.\n\n업무 배치에는 배포 잠금을 유지하고, 조회 전용 지표 수집은 잠금과 관계없이 실행하도록 분리했습니다.\n\n조회 실패 시 마지막 측정값이 유지되는지 테스트했습니다. 배포 중 지표 6종이 계속 갱신되는지와 경보 재발 여부는 운영 환경에서 추가 확인이 필요합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery#project-operations",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "d7d8d9b08cba61ecccff39c097b40be88538a571f9b07494d72ff3f98a9b3d7d"
+      "sourceHash": "2b27c32253220440e96d9b422f392eff0b0571ebb1ec47cac687dae7ef6a18b3"
     },
     {
       "schemaVersion": "1.0",
@@ -731,7 +731,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:88c5caa6e42e",
+      "sourceRevision": "sha256:014f5a179258",
       "documentId": "knowledge_2a22962d9934e4c7beb6a52e",
       "projectId": "defense",
       "projectName": "차세대 군사법 정보 시스템",
@@ -739,16 +739,16 @@
       "documentType": "project_overview",
       "title": "차세대 군사법 정보 시스템 프로젝트 개요",
       "heading": "프로젝트 개요",
-      "content": "프로젝트: 차세대 군사법 정보 시스템\n\nBEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영\n\n국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.\n\n기간: 2024.06.23 — 2026.01.30\n\n구분: BEINTECH / 국방부 SI\n\n공개 범위: 담당 범위만 공개\n\n담당: 군교정 업무 화면, 세 기관 수용자 정보 연계 배치와 운영 장애 대응\n\n주요 구현 및 해결: 군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.\n\n운영 경험: 레거시 환경의 장애 분석: 통합 모니터링이 없는 폐쇄망에서 실행 이력, 서버 로그와 DB 상태를 대조해 중단된 배치를 복구했습니다.\n\nJenkins 배치 이력과 JEUS 로그, Tibero 데이터를 연결해 실패 단계를 찾고, 재처리 후 업무 데이터 반영까지 확인했습니다.\n\n확인한 범위: 폐쇄망에서 수용자 자료 배치, CSRF 검증, Presigned URL 업로드를 확인했습니다. 운영 중단 배치는 이력, 로그, DB로 원인을 찾고 재처리 후 군교정 DB 반영까지 확인했습니다.\n\n공개 범위: BEINTECH에서 수행한 국방부 SI입니다. 운영 데이터와 세부 연계 규격은 제외하고 담당한 개발과 운영 업무만 공개했습니다.\n\n사용 기술: Java 8, 전자정부 표준프레임워크 4.1, MyBatis, Tibero, Spring Security, JEUS, Jenkins, SVN",
+      "content": "프로젝트: 차세대 군사법 정보 시스템\n\nBEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영\n\n국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.\n\n기간: 2024.06.23 — 2026.01.30\n\n구분: BEINTECH / 국방부 SI\n\n공개 범위: 담당 범위만 공개\n\n담당: 군교정 업무 화면과 연계 배치를 개발하고, 운영 중 멈춘 배치를 복구했습니다. 화면 요청의 CSRF 검증과 대용량 파일 업로드도 구현했습니다.\n\n주요 구현 및 해결: 군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.\n\n운영 경험: 폐쇄망에서 중단된 배치 복구: 폐쇄망에서 통합 모니터링 도구 없이 중단된 배치를 복구했습니다.\n\nJenkins 배치 이력과 JEUS 로그, Tibero 데이터를 대조해 실패한 단계를 찾았습니다. 해당 단계부터 다시 실행한 뒤 군교정 DB에 자료가 반영됐는지 확인했습니다.\n\n확인한 범위: 세 기관의 자료가 군교정 DB에 반영되는지 확인했습니다. 업로드 권한이 없으면 파일 전송용 URL을 발급하지 않고, CSRF 토큰이 누락된 요청은 차단하는지도 검증했습니다.\n\n공개 범위: 운영 데이터와 기관별 연계 규격은 제외했습니다.\n\n사용 기술: Java 8, 전자정부 표준프레임워크 4.1, MyBatis, Tibero, Spring Security, JEUS, Jenkins, SVN",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/defense#project-overview",
       "route": "/projects/defense",
       "visibility": "public",
       "evidenceLevel": "portfolio_summary",
-      "sourceHash": "88c5caa6e42e8bf1c0ab63d6c9caab74d9fb36421cf3c5d588fa2c87813d1935"
+      "sourceHash": "014f5a179258108c2d0bf5c87d790658b96acdf5fec8159191133b09f9780103"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:f89340a39a5e",
+      "sourceRevision": "sha256:540ad47a98f2",
       "documentId": "knowledge_866555079d9244754207ec14",
       "projectId": "defense",
       "projectName": "차세대 군사법 정보 시스템",
@@ -756,16 +756,16 @@
       "documentType": "problem_solution",
       "title": "세 기관 자료를 검증해 군교정 DB에 반영",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 차세대 군사법 정보 시스템\n\n문제: 군사법원, 군검찰, 군사경찰마다 수용 대상자의 인적정보와 영장정보의 형식과 전달 시점이 달랐고, 연계가 중단되면 수용과 후속 군교정 업무를 처리할 수 없었습니다.\n\n해결 방법: 기관별 배치에서 필수값과 형식을 검증하고 자료를 변환해 군교정 DB에 반영했습니다.\n\n확인: 세 기관의 인적정보와 영장정보가 검증 후 군교정 DB에 반영되는 것을 확인했습니다.\n\n제약과 남은 작업: 기관별 자료 형식이 바뀌면 해당 기관의 검증과 변환 규칙을 함께 수정해야 합니다.",
+      "content": "프로젝트: 차세대 군사법 정보 시스템\n\n문제: 세 기관에서 보내는 인적정보와 영장정보는 형식과 도착 시점이 달랐습니다. 자료가 누락되면 군교정 담당자가 수용 절차를 진행할 수 없었습니다.\n\n해결 방법: 기관별 배치에서 필수값과 형식을 검증하고 자료를 변환해 군교정 DB에 반영했습니다.\n\n확인: 세 기관의 인적정보와 영장정보가 검증 후 군교정 DB에 반영되는 것을 확인했습니다.\n\n제약과 남은 작업: 기관별 자료 형식이 바뀌면 해당 기관의 검증과 변환 규칙을 함께 수정해야 합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/defense?case=01#project-problems",
       "route": "/projects/defense",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "f89340a39a5e9c41b1e97eda2e43790cffb183376aafb7c835bbdcbf05b7d062"
+      "sourceHash": "540ad47a98f2a8be6e3b64a5c6da69a574fe9bb86cdfab9655e31d1a9e9c7418"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:5954a3ccf2fe",
+      "sourceRevision": "sha256:ff496ff5eebb",
       "documentId": "knowledge_f1bd460fbda175cdb22b5845",
       "projectId": "defense",
       "projectName": "차세대 군사법 정보 시스템",
@@ -773,16 +773,16 @@
       "documentType": "problem_solution",
       "title": "WebSquare 상태 변경 요청에 CSRF 토큰 적용",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 차세대 군사법 정보 시스템\n\n문제: WebSquare의 모든 상태 변경 요청에서 CSRF 공격을 막아야 했습니다.\n\n해결 방법: CSRF 토큰을 WebSquare 공통 요청에 포함하고 누락되거나 일치하지 않는 요청은 필터에서 차단했습니다.\n\n확인: 정상 토큰만 허용하고, 누락 또는 불일치 요청은 필터에서 차단하는지 확인했습니다.\n\n제약과 남은 작업: 새 상태 변경 요청을 추가할 때마다 WebSquare 공통 요청 로직으로 토큰을 보내는지 확인해야 합니다.",
+      "content": "프로젝트: 차세대 군사법 정보 시스템\n\n문제: 화면별로 CSRF 토큰을 전송하면 새 화면을 추가할 때 토큰이 누락될 수 있었습니다.\n\n해결 방법: CSRF 토큰을 WebSquare 공통 요청에 포함하고 누락되거나 일치하지 않는 요청은 필터에서 차단했습니다.\n\n확인: 정상 토큰만 허용하고, 누락 또는 불일치 요청은 필터에서 차단하는지 확인했습니다.\n\n제약과 남은 작업: 새 상태 변경 요청을 추가할 때마다 WebSquare 공통 요청 로직으로 토큰을 보내는지 확인해야 합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/defense?case=02#project-problems",
       "route": "/projects/defense",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "5954a3ccf2fe24593f47a37533cf4f718e7bd65a47ef6f3bed17cd0a2b743a8f"
+      "sourceHash": "ff496ff5eebb5decb86073c3f89a9bf640b284786d327e06df110f8559b963c7"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:0f2f271ea99b",
+      "sourceRevision": "sha256:cf7746ce8c42",
       "documentId": "knowledge_05bbe2d13922761877360bfb",
       "projectId": "defense",
       "projectName": "차세대 군사법 정보 시스템",
@@ -790,12 +790,12 @@
       "documentType": "problem_solution",
       "title": "Presigned URL로 대용량 파일 직접 업로드",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 차세대 군사법 정보 시스템\n\n문제: 업무 서버가 대용량 파일 본문을 중계하면 동시 업로드 때 메모리, 디스크, 네트워크 부하가 커질 수 있었습니다. 기존 파일 저장 시스템은 유지해야 했습니다.\n\n해결 방법: 업로드 권한과 파일 정보를 검증한 뒤 Presigned URL을 발급해 브라우저가 파일 저장 시스템으로 직접 전송하게 했습니다.\n\n확인: 권한이 없는 요청에는 Presigned URL을 발급하지 않고, 허용된 파일은 업무 서버를 거치지 않고 저장되는 것을 확인했습니다.\n\n제약과 남은 작업: Presigned URL의 만료 시간과 업로드 조건을 정해야 하고, 업로드 완료 여부는 서버가 따로 확인해야 합니다. 브라우저와 파일 저장 시스템 사이에서 실패한 업로드를 다시 확인하는 절차도 필요합니다.",
+      "content": "프로젝트: 차세대 군사법 정보 시스템\n\n문제: 업무 서버가 대용량 파일 본문을 중계하면 동시 업로드 때 메모리, 디스크, 네트워크 부하가 커질 수 있었습니다. 기존 파일 저장 시스템은 유지해야 했습니다.\n\n해결 방법: 업로드 권한과 파일 정보를 검증한 뒤 Presigned URL을 발급해 브라우저가 파일 저장 시스템으로 직접 전송하게 했습니다.\n\n확인: 권한이 없는 요청에는 Presigned URL을 발급하지 않고, 허용된 파일은 업무 서버를 거치지 않고 저장되는 것을 확인했습니다.\n\n제약과 남은 작업: URL을 발급해도 파일 전송이 끝났는지는 알 수 없습니다. 만료 시간과 업로드 조건을 제한하고 저장 여부를 별도로 확인해야 합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/defense?case=03#project-problems",
       "route": "/projects/defense",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "0f2f271ea99b5b1b345f7f2dda473f04247700d93393a079dc1e4bc9adc34d32"
+      "sourceHash": "cf7746ce8c42cb576113f26ef9886b2ed722b7a73c422c7d803da233d0379e3d"
     }
   ]
 }

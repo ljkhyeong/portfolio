@@ -35,7 +35,7 @@ export const projectSummaries = [
         navigationLabel: "HappyGallery",
         eyebrow: "공방 상품 판매와 예약 서비스",
         homeSummary:
-            "공방의 상품 주문과 클래스 예약을 받고, 스마트스토어 주문과 재고를 동기화하는 서비스입니다. React로 사용자와 관리자 화면을, Spring Boot로 주문 및 예약 API를 개발했습니다.",
+            "공방 고객은 작품을 주문하고 클래스를 예약할 수 있습니다. 운영자는 자사몰과 스마트스토어의 주문과 재고를 한곳에서 관리합니다.",
         liveSite: {
             label: "Link",
             href: "https://happy-gallery.com",
@@ -46,9 +46,9 @@ export const projectSummaries = [
             href: "https://github.com/ljkhyeong/happyGallery",
         },
         summary:
-            "공방 상품 주문과 클래스 예약을 처리합니다. React 화면과 Spring Boot API를 개발하고, 스마트스토어 주문과 재고를 동기화했습니다.",
+            "공방의 온라인 스토어와 클래스 예약 시스템을 개발했습니다. 결제사 응답이 없을 때는 주문 번호로 승인 여부를 먼저 확인해 중복 결제를 막았습니다.",
         homeStory:
-            "결제사 응답이 유실되면 주문 ID로 승인 여부를 확인하고 결제 키로 취소 내역을 조회합니다. 환불 요청별 UUID와 금액을 대조해 중복 환불을 막습니다. 미전송 알림은 별도 Worker가 Outbox에서 읽어 처리합니다.",
+            "결제사 응답이 없으면 주문 ID로 승인 여부를 확인하고 결제 키로 취소 내역을 조회합니다. 환불 요청별 UUID와 금액을 대조해 이미 처리된 환불을 다시 요청하지 않도록 했습니다.",
         homeCheck: "결제와 환불은 모의 결제사로 검증했습니다.",
         coverScreenshot: {
             id: "product-options",
@@ -80,8 +80,7 @@ export const projectSummaries = [
         eyebrow: "BEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영",
         homeSummary:
             "군사법원, 군검찰, 군사경찰의 수용자 자료를 군교정 DB에 반영하는 배치를 개발했습니다. CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드도 구현했습니다.",
-        homeStory:
-            "통합 모니터링이 없는 폐쇄망에서 실행 이력, 서버 로그와 DB 상태를 대조해 중단된 배치를 복구했습니다.",
+        homeStory: "폐쇄망에서 통합 모니터링 도구 없이 중단된 배치를 복구했습니다.",
         summary:
             "국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.",
         period: "2024.06.23 — 2026.01.30",
