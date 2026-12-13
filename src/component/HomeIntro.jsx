@@ -1,5 +1,7 @@
 import { portfolioProfile } from "../data/profile"
 import { homeHeroContent } from "../data/homeHero"
+import { Link } from "react-router-dom"
+import { projectSummariesById } from "../data/projectSummaries"
 import DeliveryStack from "./DeliveryStack"
 
 const HomeIntro = ({ print = false }) =>
@@ -18,13 +20,9 @@ const HomeIntro = ({ print = false }) =>
                     {homeHeroContent.role} {portfolioProfile.name}
                 </p>
                 <h1 id="home-hero-title" data-route-heading="/">
-                    {homeHeroContent.opening}
-                    <br />
-                    {homeHeroContent.promise}
+                    {homeHeroContent.title}
                 </h1>
-                <p className="landing-copy">
-                    {homeHeroContent.introduction} {homeHeroContent.delivery}
-                </p>
+                <p className="landing-copy">{homeHeroContent.introduction}</p>
                 <div className="landing-actions">
                     <a href="#career">
                         프로젝트 보기 <span aria-hidden="true">↓</span>
@@ -34,7 +32,13 @@ const HomeIntro = ({ print = false }) =>
                     </a>
                 </div>
             </div>
-            <DeliveryStack />
+            <Link
+                className="landing-diagram"
+                to={`${projectSummariesById.happygallery.route}#project-delivery`}
+                aria-label="HappyGallery CI/CD 파이프라인 상세 보기"
+            >
+                <DeliveryStack />
+            </Link>
         </section>
     )
 export default HomeIntro

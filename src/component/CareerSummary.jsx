@@ -3,7 +3,6 @@ import HighlightedText from "./HighlightedText"
 import { Link } from "react-router-dom"
 import { careers, formatPeriod } from "../data/profile"
 import { projectSummariesById } from "../data/projectSummaries"
-import { warrantTelecom } from "../data/warrantEvidence"
 
 const CareerSummary = ({ print = false }) => {
     const career = careers[0]
@@ -31,29 +30,29 @@ const CareerSummary = ({ print = false }) => {
                                 <h3>
                                     <Link to={project.route}>{project.title}</Link>
                                 </h3>
-                                {project.collaboration && (
+                                {(!print || project.collaboration) && (
                                     <p className="home-card__scope">
                                         {[project.collaboration, project.agencyScope]
                                             .filter(Boolean)
                                             .join(", ")}
                                     </p>
                                 )}
-                                <p>
-                                    <HighlightedText
-                                        text={
-                                            !print && id === "warrant"
-                                                ? warrantTelecom.design
-                                                : project.homeSummary
-                                        }
-                                        highlight={project.homeHighlight}
-                                    />
-                                </p>
-                                <p>
-                                    <HighlightedText
-                                        text={project.homeStory}
-                                        highlight={project.homeHighlight}
-                                    />
-                                </p>
+                                {print && (
+                                    <>
+                                        <p>
+                                            <HighlightedText
+                                                text={project.homeSummary}
+                                                highlight={project.homeHighlight}
+                                            />
+                                        </p>
+                                        <p>
+                                            <HighlightedText
+                                                text={project.homeStory}
+                                                highlight={project.homeHighlight}
+                                            />
+                                        </p>
+                                    </>
+                                )}
                                 <p className="home-card__links">
                                     <Link
                                         to={project.route}

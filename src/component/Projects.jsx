@@ -34,7 +34,7 @@ const ProjectLinks = ({ project }) => (
     </p>
 )
 
-const Projects = () => {
+const Projects = ({ print = false }) => {
     const project = projectSummariesById.happygallery
     const shot = project.coverScreenshot
     const image = coverImageOf(shot)
@@ -51,14 +51,20 @@ const Projects = () => {
                         <Link to={project.route}>{project.title}</Link>{" "}
                         <small>{formatPeriod(project.period)}</small>
                     </h3>
-                    <p>{project.homeSummary}</p>
-                    <p>
-                        <HighlightedText
-                            text={project.homeStory}
-                            highlight={project.homeHighlight}
-                        />
-                    </p>
-                    <p className="home-card__check">{project.homeCheck}</p>
+                    {print ? (
+                        <>
+                            <p>{project.homeSummary}</p>
+                            <p>
+                                <HighlightedText
+                                    text={project.homeStory}
+                                    highlight={project.homeHighlight}
+                                />
+                            </p>
+                            <p className="home-card__check">{project.homeCheck}</p>
+                        </>
+                    ) : (
+                        <p>{project.summary}</p>
+                    )}
                     <ProjectLinks project={project} />
                 </div>
                 <figure className="home-shot">

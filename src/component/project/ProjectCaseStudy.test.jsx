@@ -130,6 +130,8 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
     const pipeline = screen.getByRole("region", { name: "CI/CD 파이프라인" })
     expect(within(pipeline).getByRole("img")).toHaveTextContent("Argo CD")
     expect(pipeline).toHaveTextContent("Trivy")
+    expect(pipeline).toHaveTextContent("IDOR 방지")
+    expect(pipeline).toHaveTextContent("Renovate")
     expect(pipeline).toHaveTextContent("GitHub Actions")
     expect(pipeline).toHaveTextContent("다시 빌드하지 않고")
 

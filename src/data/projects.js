@@ -6,6 +6,10 @@ const delivery = {
     summary:
         "GitHub Actions에서 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사가 모두 통과하면 같은 실행에서 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
     note: "GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.",
+    ownership:
+        "주문 취소 시 회원은 로그인 세션으로, 비회원은 주문 접근 토큰으로 본인 주문인지 확인합니다. 회원 세션으로 주문을 취소할 때는 CSRF 토큰도 검증합니다.",
+    updates:
+        "Renovate는 의존성 취약점 알림에 따라 보안 업데이트 PR을 생성합니다. 매일 실행하는 Trivy 정기 검사에서 확인한 취약점은 자동 PR과 별도로 GitHub 이슈로 추적합니다.",
     detail: "Gradle 의존성과 Docker 빌드 레이어는 재사용합니다. 프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다.",
     compatibility:
         "이전 버전의 API와 Worker가 모두 종료된 후 사용하지 않는 DB 열을 제거합니다. CI에서 SQL 변경 범위와 순서를 검사하고, 배포 직전에는 Flyway 적용 이력과 실행 중인 앱·배치 버전을 대조합니다.",

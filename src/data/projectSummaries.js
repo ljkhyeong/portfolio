@@ -4,7 +4,7 @@ export const projectSummaries = [
         id: "warrant",
         homeHighlight: "SKIP LOCKED로 중복 실행을 막았습니다",
         homeCategory: "career",
-        collaboration: "LG CNS 컨소시엄 참여",
+        collaboration: "LG CNS 컨소시엄",
         agencyScope: "5개 기관 연계 시스템",
         index: "01",
         projectType: "career",

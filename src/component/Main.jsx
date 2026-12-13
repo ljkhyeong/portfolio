@@ -17,7 +17,7 @@ const Main = ({ print = false }) => {
             <main id="main-content" tabIndex="-1">
                 <HomeIntro print={print} />
                 <CareerSummary print={print} />
-                <Projects />
+                <Projects print={print} />
                 <About />
             </main>
             <footer className="home-contact" id="contact" aria-labelledby="contact-title">

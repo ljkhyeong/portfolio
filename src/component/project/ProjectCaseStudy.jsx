@@ -178,6 +178,14 @@ const DeliverySection = ({ delivery }) => (
         <PortfolioFlowDiagram variant="delivery" copy={delivery} />
         <div className="case-notes">
             <div>
+                <h3>주문 취소 시 IDOR 방지와 CSRF 검증</h3>
+                <p>{delivery.ownership}</p>
+            </div>
+            <div>
+                <h3>취약점 정기 검사와 자동 PR</h3>
+                <p>{delivery.updates}</p>
+            </div>
+            <div>
                 <h3>보안 검사와 게시 조건</h3>
                 <p>{delivery.detail}</p>
             </div>
