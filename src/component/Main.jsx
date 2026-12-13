@@ -7,16 +7,16 @@ import CareerSummary from "./CareerSummary"
 import { portfolioProfile } from "../data/profile"
 import "../css/Home.css"
 
-const Main = () => {
+const Main = ({ print = false }) => {
     return (
-        <div className="portfolio-page">
+        <div className={print ? "portfolio-page" : "portfolio-page landing"}>
             <a className="skip-link" href="#main-content">
                 본문으로 건너뛰기
             </a>
             <Header />
             <main id="main-content" tabIndex="-1">
-                <HomeIntro />
-                <CareerSummary />
+                <HomeIntro print={print} />
+                <CareerSummary print={print} />
                 <Projects />
                 <About />
             </main>

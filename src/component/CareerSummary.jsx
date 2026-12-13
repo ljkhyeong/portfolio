@@ -3,7 +3,9 @@ import HighlightedText from "./HighlightedText"
 import { Link } from "react-router-dom"
 import { careers, formatPeriod } from "../data/profile"
 import { projectSummariesById } from "../data/projectSummaries"
-const CareerSummary = () => {
+import { warrantTelecom } from "../data/warrantEvidence"
+
+const CareerSummary = ({ print = false }) => {
     const career = careers[0]
 
     return (
@@ -38,7 +40,11 @@ const CareerSummary = () => {
                                 )}
                                 <p>
                                     <HighlightedText
-                                        text={project.homeSummary}
+                                        text={
+                                            !print && id === "warrant"
+                                                ? warrantTelecom.design
+                                                : project.homeSummary
+                                        }
                                         highlight={project.homeHighlight}
                                     />
                                 </p>

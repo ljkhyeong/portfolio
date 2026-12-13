@@ -8,7 +8,12 @@ test.each(["/", "/portfolio/print"])(
     async (path) => {
         window.history.pushState({}, "", path)
         render(<App />)
-        await screen.findByRole("heading", { name: /임정규/, level: 1 })
+        const title = path === "/" ? /보안을 설계합니다/ : /임정규/
+        await screen.findByRole("heading", { name: title, level: 1 })
+        if (path === "/") {
+            expect(screen.getByText("풀스택 개발자 임정규")).toBeVisible()
+            expect(screen.getByText(/별정통신사 연계 규약을 단독으로 분석/)).toBeVisible()
+        }
         expect(screen.getByText(/DevSecOps/)).toBeInTheDocument()
         const career = screen.getByRole("region", { name: "경력" })
         expect(within(career).getAllByRole("article")).toHaveLength(2)

@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/happygallery.png",
-    "sourceSha256": "3dccbda6ff89376ad5d3051b1ad4fa64a586a4f91d8bee8b8b4cfa5e5956a81c",
+    "sourceSha256": "792fd402f7e10cd3d9af447d3597531851c0b2f07860bedbedb72d09293098cd",
     "artifactSha256": "4fdab0b21ab6befdcb80dd449be90bc45858959801435f821d848d2fdb06f2de",
     "renderer": {
         "id": "chrome",
-        "name": "Chromium Headless Shell",
-        "version": "153.0.8010.12",
+        "name": "Chrome 또는 Chromium",
+        "version": "Google Chrome for Testing 153.0.8010.12",
         "platform": "darwin",
         "architecture": "arm64"
     }

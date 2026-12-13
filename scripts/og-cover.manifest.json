@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og-cover.png",
-    "sourceSha256": "51c3beea7a4f8fd7df154f3bcf88259266bd566cd23aef4940cdd01b1bac1c3a",
-    "artifactSha256": "66bd33725486405a8c9051fb2beab1456bb278cca03dfdb81eace3e38b140b10",
+    "sourceSha256": "acecf79dd387a72e67dbed4e9345c9aa31725f2a2927cc77e8f2dec495d60adc",
+    "artifactSha256": "54a7b88b4a453f38d448f83ec3b056700d096c30676c99b0cec17d85b63b3756",
     "renderer": {
         "id": "chrome",
-        "name": "Chromium Headless Shell",
-        "version": "153.0.8010.12",
+        "name": "Chrome 또는 Chromium",
+        "version": "Google Chrome for Testing 153.0.8010.12",
         "platform": "darwin",
         "architecture": "arm64"
     }

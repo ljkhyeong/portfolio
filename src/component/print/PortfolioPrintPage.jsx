@@ -19,7 +19,7 @@ const PortfolioPrintPage = () => {
                 </button>
             </nav>
             <div className="portfolio-web-print__document" ref={documentRef}>
-                <Main />
+                <Main print />
             </div>
         </div>
     )
