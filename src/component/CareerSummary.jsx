@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading"
 import HighlightedText from "./HighlightedText"
 import { Link } from "react-router-dom"
 import { careers, formatPeriod } from "../data/profile"
@@ -8,7 +9,9 @@ const CareerSummary = () => {
     return (
         <section className="home-section" id="career" aria-labelledby="career-title">
             <div className="home-section__head">
-                <h2 id="career-title">경력</h2>
+                <SectionHeading icon="career" id="career-title">
+                    경력
+                </SectionHeading>
                 <p>
                     {career.organization} {career.position}, {career.period}
                 </p>

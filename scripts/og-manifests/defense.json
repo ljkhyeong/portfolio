@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/defense.png",
-    "sourceSha256": "9959ca88adfdb243131616e1f884fc1702cf63b7e5c7ebf2fb4e16027759712c",
+    "sourceSha256": "3dccbda6ff89376ad5d3051b1ad4fa64a586a4f91d8bee8b8b4cfa5e5956a81c",
     "artifactSha256": "70daab77b8bb55a5d2b30621fed5a18108d31b84a186bbd8d597077c732798b5",
     "renderer": {
         "id": "chrome",

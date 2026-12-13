@@ -1,3 +1,4 @@
+import SectionHeading from "../SectionHeading"
 import { useEffect, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { portfolioProfile } from "../../data/profile"
@@ -467,9 +468,14 @@ const PortfolioKnowledgePage = () => {
             <main id="knowledge-main" tabIndex="-1">
                 <section className="knowledge-hero" aria-labelledby="knowledge-title">
                     <div className="knowledge-hero__copy">
-                        <h1 id="knowledge-title" data-route-heading="/search">
+                        <SectionHeading
+                            as="h1"
+                            icon="search"
+                            id="knowledge-title"
+                            data-route-heading="/search"
+                        >
                             프로젝트 문서 검색
-                        </h1>
+                        </SectionHeading>
                         <p>키워드로 공개 프로젝트 문서를 검색하고 관련 문단과 원문을 확인하세요.</p>
                     </div>
                 </section>

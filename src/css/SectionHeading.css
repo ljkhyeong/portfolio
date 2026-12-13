@@ -1,0 +1,13 @@
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.38em;
+}
+.section-heading > svg {
+    --icon-size: clamp(22px, 0.92em, 26px);
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-top: calc((1lh - var(--icon-size)) / 2);
+    color: var(--accent);
+}

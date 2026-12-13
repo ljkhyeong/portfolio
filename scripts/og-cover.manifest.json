@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og-cover.png",
-    "sourceSha256": "f5ba13b8d7735305d9016698010f5ddacbc788ebf9f3e04f937370a4a7eff220",
-    "artifactSha256": "a2acf70683cd3abcb4c37f03171616ce24a21497ca106c13bd2e7c8ad5efc4f2",
+    "sourceSha256": "51c3beea7a4f8fd7df154f3bcf88259266bd566cd23aef4940cdd01b1bac1c3a",
+    "artifactSha256": "66bd33725486405a8c9051fb2beab1456bb278cca03dfdb81eace3e38b140b10",
     "renderer": {
         "id": "chrome",
         "name": "Chromium Headless Shell",

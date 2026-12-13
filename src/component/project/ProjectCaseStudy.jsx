@@ -1,3 +1,4 @@
+import SectionHeading from "../SectionHeading"
 import HighlightedText from "../HighlightedText"
 import { Link, useSearchParams } from "react-router-dom"
 import { projectsById } from "../../data/projects"
@@ -152,7 +153,9 @@ const ArchitectureSection = ({ project }) => (
         aria-labelledby="architecture-title"
     >
         <div className="case-section-heading">
-            <h2 id="architecture-title">{project.architecture.label}</h2>
+            <SectionHeading icon="architecture" id="architecture-title">
+                {project.architecture.label}
+            </SectionHeading>
         </div>
         <PortfolioFlowDiagram
             variant="architecture"
@@ -168,7 +171,9 @@ const ArchitectureSection = ({ project }) => (
 const DeliverySection = ({ delivery }) => (
     <section id="project-delivery" className="case-delivery" aria-labelledby="delivery-title">
         <div className="case-section-heading">
-            <h2 id="delivery-title">CI/CD 파이프라인</h2>
+            <SectionHeading icon="delivery" id="delivery-title">
+                CI/CD 파이프라인
+            </SectionHeading>
         </div>
         <PortfolioFlowDiagram variant="delivery" copy={delivery} />
         <div className="case-notes">
@@ -188,7 +193,9 @@ const DeliverySection = ({ delivery }) => (
 const OperationsSection = ({ operations }) => (
     <section id="project-operations" className="case-operations" aria-labelledby="operations-title">
         <div className="case-section-heading">
-            <h2 id="operations-title">운영 경험</h2>
+            <SectionHeading icon="operations" id="operations-title">
+                운영 경험
+            </SectionHeading>
         </div>
         <p>{operations.monitoring}</p>
         <div className="case-notes">
@@ -215,7 +222,9 @@ const CaseDocuments = ({ documents }) => {
             aria-labelledby="documents-title"
         >
             <div className="case-section-heading">
-                <h2 id="documents-title">대표 문서</h2>
+                <SectionHeading icon="documents" id="documents-title">
+                    대표 문서
+                </SectionHeading>
             </div>
             <DocumentItems documents={visible} />
             {rest.length > 0 ? (
@@ -307,9 +316,15 @@ const ProjectCaseStudy = ({ projectId }) => {
                         <span className="case-kicker">
                             {project.projectType === "career" ? project.category : project.eyebrow}
                         </span>
-                        <h1 id="project-title" data-route-heading={project.route} tabIndex={-1}>
+                        <SectionHeading
+                            as="h1"
+                            icon="overview"
+                            id="project-title"
+                            data-route-heading={project.route}
+                            tabIndex={-1}
+                        >
                             {project.title}
-                        </h1>
+                        </SectionHeading>
                         <div className="case-hero__intro">
                             <p>
                                 {project.agencyScope && (
@@ -336,7 +351,12 @@ const ProjectCaseStudy = ({ projectId }) => {
                     aria-labelledby="system-title"
                 >
                     <div className="case-section-heading case-cover__heading">
-                        <h2 id="system-title">{project.systemTitle ?? "대표 화면"}</h2>
+                        <SectionHeading
+                            icon={project.screenshots ? "screens" : "network"}
+                            id="system-title"
+                        >
+                            {project.systemTitle ?? "대표 화면"}
+                        </SectionHeading>
                     </div>
                     <ProjectVisual project={project} problems={visibleProblems} />
                     {!project.screenshots && project.visualCaption ? (
@@ -364,9 +384,16 @@ const ProjectCaseStudy = ({ projectId }) => {
                         aria-labelledby="implementations-title"
                     >
                         <div className="case-section-heading">
-                            <h2 id="implementations-title">
+                            <SectionHeading
+                                icon={
+                                    project.implementationSectionTitle === "운영 경험"
+                                        ? "operations"
+                                        : "code"
+                                }
+                                id="implementations-title"
+                            >
                                 {project.implementationSectionTitle ?? "담당 구현"}
-                            </h2>
+                            </SectionHeading>
                         </div>
                         <div className="case-implementations__grid">
                             {project.implementations.map((item) => (
@@ -399,7 +426,9 @@ const ProjectCaseStudy = ({ projectId }) => {
                     aria-labelledby="problems-title"
                 >
                     <div className="case-section-heading">
-                        <h2 id="problems-title">문제와 해결 방법</h2>
+                        <SectionHeading icon="problem" id="problems-title">
+                            문제와 해결 방법
+                        </SectionHeading>
                     </div>
                     <ProblemCases
                         project={project}

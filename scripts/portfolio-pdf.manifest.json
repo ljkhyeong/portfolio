@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/임정규_포트폴리오.pdf",
-    "sourceSha256": "ee623dda9893a48396f2cb52f909e97f6e67f73ead9b61d51678931114aaf6c1",
-    "artifactSha256": "0c3255632111e02c51d2bd903d6135bdda99b537a590b7d0280d05e4f781cce8",
+    "sourceSha256": "fbf20f3cc66e3d0c85d3b1cd504d8d46ce705b05cc041f6f618b1eb11baf04b2",
+    "artifactSha256": "dc7e473c79a60872af3d88bf95d4df8921d63c693d2026f86bd71037fd002f91",
     "renderer": {
         "id": "chrome",
         "name": "Chromium Headless Shell",

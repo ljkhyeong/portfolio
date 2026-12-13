@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/e-warrant.png",
-    "sourceSha256": "9959ca88adfdb243131616e1f884fc1702cf63b7e5c7ebf2fb4e16027759712c",
+    "sourceSha256": "3dccbda6ff89376ad5d3051b1ad4fa64a586a4f91d8bee8b8b4cfa5e5956a81c",
     "artifactSha256": "9e8fb4ef265e38f504e00f39c71762feaca3d5dc95c0fa4bb55644ecc5ee7ea4",
     "renderer": {
         "id": "chrome",

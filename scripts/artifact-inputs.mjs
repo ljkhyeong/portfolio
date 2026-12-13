@@ -24,6 +24,8 @@ const commonRenderSourceTargets = [
     "src/App.css",
     "src/css/PortfolioTheme.css",
     "src/component/Main.jsx",
+    "src/component/SectionHeading.jsx",
+    "src/css/SectionHeading.css",
     "src/component/CareerSummary.jsx",
     "src/component/Header.jsx",
     "src/component/HomeIntro.jsx",

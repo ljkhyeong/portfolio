@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading"
 import Header from "./Header"
 import HomeIntro from "./HomeIntro"
 import Projects from "./Projects"
@@ -20,7 +21,9 @@ const Main = () => {
                 <About />
             </main>
             <footer className="home-contact" id="contact" aria-labelledby="contact-title">
-                <h2 id="contact-title">연락처</h2>
+                <SectionHeading icon="mail" id="contact-title">
+                    연락처
+                </SectionHeading>
                 <a
                     className="home-contact__email"
                     href={`mailto:${portfolioProfile.email}`}

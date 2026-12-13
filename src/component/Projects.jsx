@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading"
 import HighlightedText from "./HighlightedText"
 import { Link } from "react-router-dom"
 import { assetPath } from "../utils/assetPath"
@@ -43,7 +44,7 @@ const Projects = () => {
 
     return (
         <section className="home-section" id="work">
-            <h2>개인 프로젝트</h2>
+            <SectionHeading icon="projects">개인 프로젝트</SectionHeading>
             <article className="home-feature">
                 <div>
                     <h3>

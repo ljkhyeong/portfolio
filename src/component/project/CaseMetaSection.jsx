@@ -1,3 +1,4 @@
+import SectionHeading from "../SectionHeading"
 import "../../css/CaseMetaSection.css"
 
 const CaseMetaSection = ({
@@ -11,7 +12,9 @@ const CaseMetaSection = ({
     <section className="case-meta" id={id} aria-labelledby={headingId}>
         <div className="case-meta__stack">
             <div className="case-section-heading">
-                <h2 id={headingId}>사용 기술</h2>
+                <SectionHeading icon="stack" id={headingId}>
+                    사용 기술
+                </SectionHeading>
             </div>
             <ul aria-label={technologyLabel}>
                 {technologies.map((technology) => (
@@ -23,7 +26,7 @@ const CaseMetaSection = ({
         {links.length > 0 || linkNote ? (
             <div className="case-meta__links">
                 <div className="case-section-heading">
-                    <h2>관련 링크</h2>
+                    <SectionHeading icon="links">관련 링크</SectionHeading>
                 </div>
                 {links.length > 0 ? (
                     <ul>
