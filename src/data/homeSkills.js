@@ -1,5 +1,5 @@
 export const homeSkillGroups = [
-    { label: "백엔드", items: ["Java", "Spring Boot", "JPA", "MyBatis"] },
+    { label: "백엔드", items: ["Java", "Spring Boot", "Spring Batch", "JPA", "MyBatis"] },
     { label: "프론트엔드", items: ["React", "TypeScript", "WebSquare"] },
     { label: "DB·캐시", items: ["MySQL", "PostgreSQL", "Oracle", "Tibero", "Redis"] },
     { label: "검색·AI", items: ["Elasticsearch", "Spring AI"] },

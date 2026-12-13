@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og-cover.png",
-    "sourceSha256": "684906b0ec7dae9b02b58e0b65201e061fd40ba234d8f4368f30775d01fa3d0e",
+    "sourceSha256": "a7a1ee71099d5818be9526e8a1564d8b49bf3df44c1f8fed2e9fd8fb45c37858",
     "artifactSha256": "6432d5b0d079342bc1c11bd659dff9902b03f5204800adc563755fb8efaf463d",
     "renderer": {
         "id": "chrome",
