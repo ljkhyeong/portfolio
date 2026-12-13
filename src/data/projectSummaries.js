@@ -37,7 +37,7 @@ export const projectSummaries = [
         homeSummary:
             "공방의 상품 주문과 클래스 예약을 받고, 스마트스토어 주문과 재고를 동기화하는 서비스입니다. React로 사용자와 관리자 화면을, Spring Boot로 주문 및 예약 API를 개발했습니다.",
         liveSite: {
-            label: "서비스 보기",
+            label: "Link",
             href: "https://happy-gallery.com",
             note: "배포된 공방 홈페이지, 작품과 클래스 안내",
         },

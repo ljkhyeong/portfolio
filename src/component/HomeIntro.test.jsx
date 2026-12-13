@@ -25,6 +25,6 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
     ])
         expect(screen.getByText(label)).toBeVisible()
     expect(screen.getByRole("link", { name: "프로젝트 보기" })).toHaveAttribute("href", "#career")
-    expect(screen.getByRole("link", { name: "연락하기" })).toHaveAttribute("href", "#contact")
+    expect(screen.queryByRole("link", { name: "연락하기" })).not.toBeInTheDocument()
     expect(screen.getByRole("img", { name: /HappyGallery/ })).toBeVisible()
 })

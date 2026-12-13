@@ -27,9 +27,6 @@ const HomeIntro = ({ print = false }) =>
                     <a href="#career">
                         프로젝트 보기 <span aria-hidden="true">↓</span>
                     </a>
-                    <a href="#contact">
-                        연락하기 <span aria-hidden="true">↗</span>
-                    </a>
                 </div>
             </div>
             <Link

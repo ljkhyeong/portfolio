@@ -16,7 +16,7 @@ test("Projects 영역의 공개 정보와 이동 경로를 확인한다", () => 
         "href",
         "https://github.com/ljkhyeong/happyGallery",
     )
-    expect(screen.getByRole("link", { name: /서비스 보기/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Link/ })).toHaveAttribute(
         "href",
         "https://happy-gallery.com",
     )
