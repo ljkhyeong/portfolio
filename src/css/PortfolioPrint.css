@@ -175,6 +175,10 @@ body.portfolio-print-mode {
     .portfolio-web-print .home-contact {
         padding: 26px 0;
     }
+    /* 두 번째 쪽에 기술 스택과 연락처가 함께 들어가도록 섹션 간격만 줄인다. */
+    .portfolio-web-print :is(#work, #skills, #education, #study, #contact) {
+        padding-block: 17px;
+    }
     .portfolio-web-print #work {
         break-before: page;
     }

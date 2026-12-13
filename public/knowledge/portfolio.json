@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:ec8935725bbb",
+  "sourceRevision": "sha256:dfa1402a14a3",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -136,7 +136,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:87d512f58e97",
+      "sourceRevision": "sha256:54c70fa7d7f2",
       "documentId": "knowledge_e35aae37f4a24244d1c3cdc7",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -144,12 +144,12 @@
       "documentType": "project_overview",
       "title": "HappyGallery 프로젝트 개요",
       "heading": "프로젝트 개요",
-      "content": "프로젝트: HappyGallery\n\n공방 상품 판매와 예약 서비스\n\n공방 상품 주문과 클래스 예약을 처리합니다. React 화면과 Spring Boot API를 개발하고, 스마트스토어 주문과 재고를 동기화했습니다.\n\n기간: 2026.02.21 — 현재\n\n구분: 개인 프로젝트\n\n공개 범위: 서비스와 저장소 공개\n\n담당: React 사용자·관리자 화면과 Spring Boot API 개발, OpenAPI 기반 TypeScript 클라이언트 생성, Worker 분리와 k3s 배포 자동화\n\n주요 구현 및 해결: 상품 주문, 간편결제, 클래스 예약, 스마트스토어 주문과 재고 연동을 하나의 서비스로 구현했습니다.\n\n확인한 범위: 동시 주문과 예약을 통합 테스트로 검증했습니다. 결제와 환불은 모의 결제사로 확인했으며, 실제 외부 계정 연동은 미검증입니다.\n\n사용 기술: Java 25, Spring Boot 4.1, Spring Security, JPA, MySQL, Redis, React, TypeScript, Testcontainers, Playwright, Orval, Flyway, GitHub Actions, Trivy, Argo CD, k3s, Prometheus, Grafana, Alertmanager, Sentry",
+      "content": "프로젝트: HappyGallery\n\n공방 상품 판매와 예약 서비스\n\n공방 상품 주문과 클래스 예약을 처리합니다. React 화면과 Spring Boot API를 개발하고, 스마트스토어 주문과 재고를 동기화했습니다.\n\n기간: 2026.02.21 — 현재\n\n구분: 개인 프로젝트\n\n공개 범위: 서비스와 저장소 공개\n\n담당: React 사용자·관리자 화면과 Spring Boot API 개발, OpenAPI 기반 TypeScript 클라이언트 생성, Worker 분리와 k3s 배포 자동화\n\n주요 구현 및 해결: 상품 주문, 간편결제, 클래스 예약, 스마트스토어 주문과 재고 연동을 하나의 서비스로 구현했습니다.\n\n확인한 범위: 동시 주문과 예약을 통합 테스트로 검증했습니다. 결제와 환불은 모의 결제사로 확인했으며, 실제 외부 계정 연동은 미검증입니다.\n\n사용 기술: Java 25, Spring Boot 4.1, Spring Security, JPA, MyBatis, MySQL, Redis, Flyway, React, TypeScript, TanStack Query, Orval, JUnit, Testcontainers, Playwright, Docker, Kubernetes, GitHub Actions, Renovate, Trivy, Argo CD, Micrometer, Prometheus, Grafana, Alertmanager, Sentry",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery#project-overview",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_summary",
-      "sourceHash": "87d512f58e97197519382cba971d548bf7ad1dc7d3b2ea77aced85dc765c57b0"
+      "sourceHash": "54c70fa7d7f2e1a7f5c09759bc0186e7679060c190524e1c5fd21961189f88a7"
     },
     {
       "schemaVersion": "1.0",
