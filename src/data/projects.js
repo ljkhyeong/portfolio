@@ -637,7 +637,6 @@ const projects = [
             "Java 8",
             "전자정부 표준프레임워크 4.1",
             "MyBatis",
-            "Tibero",
             "Spring Security",
             "JEUS",
             "Jenkins",

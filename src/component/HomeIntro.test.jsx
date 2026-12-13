@@ -17,7 +17,7 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
         "이미지 빌드",
         "GitHub Actions",
         "시큐어 개발",
-        "IDOR 방지 · CSRF 검증",
+        "IDOR 방지 · CSRF 검증 등",
         "자동 배포",
         "Argo CD",
         "취약점 폴링 및 자동 PR",

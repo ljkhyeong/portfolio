@@ -1,7 +1,7 @@
 const stages = [
     {
         title: "시큐어 개발",
-        tool: "IDOR 방지 · CSRF 검증",
+        tool: "IDOR 방지 · CSRF 검증 등",
         mark: "M-20-6H20V24H-20ZM-12-6V-15A12 12 0 0 1 12-15V-6M0 5v8",
     },
     {

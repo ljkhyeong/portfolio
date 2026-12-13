@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:50cc384f0821",
+  "sourceRevision": "sha256:17f79eb5289c",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -731,7 +731,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:014f5a179258",
+      "sourceRevision": "sha256:7cdd80cf79de",
       "documentId": "knowledge_2a22962d9934e4c7beb6a52e",
       "projectId": "defense",
       "projectName": "차세대 군사법 정보 시스템",
@@ -739,12 +739,12 @@
       "documentType": "project_overview",
       "title": "차세대 군사법 정보 시스템 프로젝트 개요",
       "heading": "프로젝트 개요",
-      "content": "프로젝트: 차세대 군사법 정보 시스템\n\nBEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영\n\n국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.\n\n기간: 2024.06.23 — 2026.01.30\n\n구분: BEINTECH / 국방부 SI\n\n공개 범위: 담당 범위만 공개\n\n담당: 군교정 업무 화면과 연계 배치를 개발하고, 운영 중 멈춘 배치를 복구했습니다. 화면 요청의 CSRF 검증과 대용량 파일 업로드도 구현했습니다.\n\n주요 구현 및 해결: 군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.\n\n운영 경험: 폐쇄망에서 중단된 배치 복구: 폐쇄망에서 통합 모니터링 도구 없이 중단된 배치를 복구했습니다.\n\nJenkins 배치 이력과 JEUS 로그, Tibero 데이터를 대조해 실패한 단계를 찾았습니다. 해당 단계부터 다시 실행한 뒤 군교정 DB에 자료가 반영됐는지 확인했습니다.\n\n확인한 범위: 세 기관의 자료가 군교정 DB에 반영되는지 확인했습니다. 업로드 권한이 없으면 파일 전송용 URL을 발급하지 않고, CSRF 토큰이 누락된 요청은 차단하는지도 검증했습니다.\n\n공개 범위: 운영 데이터와 기관별 연계 규격은 제외했습니다.\n\n사용 기술: Java 8, 전자정부 표준프레임워크 4.1, MyBatis, Tibero, Spring Security, JEUS, Jenkins, SVN",
+      "content": "프로젝트: 차세대 군사법 정보 시스템\n\nBEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영\n\n국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.\n\n기간: 2024.06.23 — 2026.01.30\n\n구분: BEINTECH / 국방부 SI\n\n공개 범위: 담당 범위만 공개\n\n담당: 군교정 업무 화면과 연계 배치를 개발하고, 운영 중 멈춘 배치를 복구했습니다. 화면 요청의 CSRF 검증과 대용량 파일 업로드도 구현했습니다.\n\n주요 구현 및 해결: 군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.\n\n운영 경험: 폐쇄망에서 중단된 배치 복구: 폐쇄망에서 통합 모니터링 도구 없이 중단된 배치를 복구했습니다.\n\nJenkins 배치 이력과 JEUS 로그, Tibero 데이터를 대조해 실패한 단계를 찾았습니다. 해당 단계부터 다시 실행한 뒤 군교정 DB에 자료가 반영됐는지 확인했습니다.\n\n확인한 범위: 세 기관의 자료가 군교정 DB에 반영되는지 확인했습니다. 업로드 권한이 없으면 파일 전송용 URL을 발급하지 않고, CSRF 토큰이 누락된 요청은 차단하는지도 검증했습니다.\n\n공개 범위: 운영 데이터와 기관별 연계 규격은 제외했습니다.\n\n사용 기술: Java 8, 전자정부 표준프레임워크 4.1, MyBatis, Spring Security, JEUS, Jenkins, SVN",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/defense#project-overview",
       "route": "/projects/defense",
       "visibility": "public",
       "evidenceLevel": "portfolio_summary",
-      "sourceHash": "014f5a179258108c2d0bf5c87d790658b96acdf5fec8159191133b09f9780103"
+      "sourceHash": "7cdd80cf79de8a794e08c360bd7101be1531c1e9d56d9e90b0a7abab78ef3ca2"
     },
     {
       "schemaVersion": "1.0",
