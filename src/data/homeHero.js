@@ -45,7 +45,7 @@ export const homeQuestions = [
                 target: "?case=02#project-problems",
             },
             {
-                title: "알림 · Outbox",
+                title: "알림 · Outbox 패턴",
                 text: "주문과 알림을 한 트랜잭션에 저장하고 Worker가 미발송 건 재처리",
                 target: "?case=03#project-problems",
             },

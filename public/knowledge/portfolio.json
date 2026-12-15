@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:19ef8359b45e",
+  "sourceRevision": "sha256:285a32599fba",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -34,7 +34,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:ffe159e4f2fb",
+      "sourceRevision": "sha256:f57db80d9cb4",
       "documentId": "knowledge_956fd9403b543cb3b13e0da0",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -42,12 +42,12 @@
       "documentType": "problem_solution",
       "title": "전송 이력 화면별로 페이지 조회 방식 분리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 전송 이력이 쌓일수록 뒤쪽 페이지를 조회할 때 건너뛰는 행이 늘었습니다. 기존 화면에서는 특정 페이지 번호로 바로 이동하는 기능도 유지해야 했습니다.\n\n해결 방법: 신규 화면은 커서 기반 페이지네이션을 적용해 마지막 전송 ID 다음부터 조회했습니다. 페이지 번호를 선택하는 기존 화면은 해당 페이지의 ID만 먼저 구한 뒤, 그 ID에 해당하는 본문만 조회합니다.\n\n확인: 신규 화면은 다음 페이지가 마지막 전송 ID 이후부터 이어지는지, 기존 화면은 쿼리를 바꾼 뒤에도 페이지 이동과 목록 결과가 같은지 확인했습니다.\n\n제약과 남은 작업: 마지막 전송 ID 다음부터 조회하는 방식은 임의 페이지 이동이 어렵고, 키와 본문 조회를 나누면 SQL이 복잡해집니다. 조회량이 적은 화면은 기존 OFFSET 쿼리를 유지했습니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 전송 이력이 쌓일수록 뒤쪽 페이지를 조회할 때 건너뛰는 행이 늘었습니다. 기존 화면에서는 특정 페이지 번호로 바로 이동하는 기능도 유지해야 했습니다.\n\n해결 방법: 신규 화면은 커서 페이지네이션으로 마지막 전송 ID 다음부터 조회합니다. 페이지 번호로 이동하는 기존 화면은 ID를 먼저 구한 뒤 해당 본문만 조회합니다.\n\n확인: 신규 화면은 다음 페이지가 마지막 전송 ID 이후부터 이어지는지, 기존 화면은 쿼리를 바꾼 뒤에도 페이지 이동과 목록 결과가 같은지 확인했습니다.\n\n제약과 남은 작업: 마지막 전송 ID 다음부터 조회하는 방식은 임의 페이지 이동이 어렵고, 키와 본문 조회를 나누면 SQL이 복잡해집니다. 조회량이 적은 화면은 기존 OFFSET 쿼리를 유지했습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=01#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "ffe159e4f2fb03fefe92fa625ad335cf95c0aee79705fa141257234f93ed1fa3"
+      "sourceHash": "f57db80d9cb47250ea980e739dd93d88fb21761992fff4e94ef4b4129a558822"
     },
     {
       "schemaVersion": "1.0",
@@ -68,7 +68,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:10086d02f727",
+      "sourceRevision": "sha256:649b9bc80af1",
       "documentId": "knowledge_b0724aa33c2fc1ac16b7b0db",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -76,16 +76,16 @@
       "documentType": "problem_solution",
       "title": "요청 저장 전에 도착한 PDF 완료 응답 재처리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: PDF 완료 응답이 요청 상태의 DB 저장보다 먼저 도착하면 대상 요청을 찾지 못해 결과가 누락될 수 있었습니다.\n\n해결 방법: Spring Retry로 요청 상태를 다시 조회하고, 백오프와 지터(무작위 지연)로 재조회 시점을 분산했습니다.\n\n확인: 완료 응답이 요청 상태 저장보다 먼저 도착해도 재조회 후 결과가 반영되는 것을 확인했습니다.\n\n제약과 남은 작업: 재시도는 정해진 횟수까지만 합니다. 재시도 후에도 요청 상태가 없으면 실패로 기록하고 운영자가 확인하는 절차가 필요합니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: PDF 완료 응답이 요청 상태의 DB 저장보다 먼저 도착하면 대상 요청을 찾지 못해 결과가 누락될 수 있었습니다.\n\n해결 방법: Spring Retry에 백오프와 지터를 적용해 재조회 시점을 분산했습니다.\n\n확인: 완료 응답이 요청 상태 저장보다 먼저 도착해도 재조회 후 결과가 반영되는 것을 확인했습니다.\n\n제약과 남은 작업: 재시도는 정해진 횟수까지만 합니다. 재시도 후에도 요청 상태가 없으면 실패로 기록하고 운영자가 확인하는 절차가 필요합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=03#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "10086d02f727c54633bce8a59976fed2b6cadf9ec0ad804c645f444408ee1dea"
+      "sourceHash": "649b9bc80af1d470ffd67630ea6a37b5841f051ab91590952514c723bdf750cb"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:8c9ad81ead8a",
+      "sourceRevision": "sha256:3d97c44313b2",
       "documentId": "knowledge_4d09201247c5792ce37e8258",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -93,12 +93,12 @@
       "documentType": "problem_solution",
       "title": "이중화 서버의 작업 선점과 중단 작업 재처리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 기존 ReentrantLock은 같은 프로세스 안에서만 유효했습니다. 두 서버의 작업을 DB에서 조율하면서도 외부 API의 응답을 기다리는 동안에는 DB 연결을 반환해야 했습니다.\n\n해결 방법: 비관적 락으로 작업을 선점합니다. FOR UPDATE SKIP LOCKED로 다른 서버가 잠근 행을 건너뛰고 선택한 작업을 처리 중으로 변경한 뒤 커밋했습니다. 외부 API는 트랜잭션 밖에서 호출하고, 결과는 새 트랜잭션에서 반영했습니다.\n\n확인: 해양경찰 KICS 이용 규모를 기준으로 설정한 100 RPS·300 TPS 부하로 1시간 테스트해 커넥션 풀 고갈, 오류, DB 잠금 문제 없이 전량 처리했습니다.\n\n제약과 남은 작업: 작업을 선점한 서버가 중단되면 처리 기한이 지난 뒤 다음 점검 때 재처리합니다. 그동안 해당 요청은 대기합니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 기존 ReentrantLock은 같은 프로세스 안에서만 유효했습니다. 두 서버의 작업을 DB에서 조율하면서도 외부 API의 응답을 기다리는 동안에는 DB 연결을 반환해야 했습니다.\n\n해결 방법: FOR UPDATE SKIP LOCKED로 다른 서버가 잠근 행은 건너뛰고, 선점한 작업은 처리 중으로 변경한 뒤 커밋했습니다. 외부 API는 트랜잭션 밖에서 호출하고, 결과는 새 트랜잭션에서 반영했습니다.\n\n확인: 해양경찰 KICS 이용 규모를 기준으로 설정한 100 RPS·300 TPS 부하로 1시간 테스트해 커넥션 풀 고갈, 오류, DB 잠금 문제 없이 전량 처리했습니다.\n\n제약과 남은 작업: 작업을 선점한 서버가 중단되면 처리 기한이 지난 뒤 다음 점검 때 재처리합니다. 그동안 해당 요청은 대기합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=04#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "8c9ad81ead8ab307e31051f44ec4094faf3d8d32cf480a720a90801aa96d08dc"
+      "sourceHash": "3d97c44313b242f5cdd977a7a6f282b4b68d735d916b8e7c612061ce80d33bdf"
     },
     {
       "schemaVersion": "1.0",
@@ -119,7 +119,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:a50c0da4c286",
+      "sourceRevision": "sha256:a31c77aa265a",
       "documentId": "knowledge_b5da762f390f700528d6521f",
       "projectId": "warrant",
       "projectName": "전송형 전자영장 시스템",
@@ -127,12 +127,12 @@
       "documentType": "problem_solution",
       "title": "이중화 서버의 통신사 요청 파일명 충돌 처리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 두 서버가 같은 초에 요청 파일을 만들면 시간 기반 파일명이 겹칩니다. 파일 존재 여부 조회만으로는 동시 생성을 막을 수 없습니다.\n\n해결 방법: 공유 작업 폴더에서 CREATE_NEW로 파일명을 선점했습니다. 파일 존재 여부 확인과 생성을 하나의 원자적 연산으로 처리합니다. 사용 중이거나 송신 폴더에 남은 이름은 다음 순번으로 바꾸고, 첨부 이미지를 먼저 옮긴 뒤 XML을 공개했습니다.\n\n확인: 파일명 선점, 기존 파일 보존과 실패 시 임시 파일 정리 테스트 코드를 확인했습니다. 실제 NAS의 두 서버 동시 실행은 별도 검증이 필요합니다.\n\n제약과 남은 작업: EAI가 같은 초 안에 파일을 수거하면 이름이 재사용될 가능성은 남습니다.",
+      "content": "프로젝트: 전송형 전자영장 시스템\n\n문제: 두 서버가 같은 초에 요청 파일을 만들면 시간 기반 파일명이 겹칩니다. 파일 존재 여부 조회만으로는 동시 생성을 막을 수 없습니다.\n\n해결 방법: 공유 작업 폴더에서 CREATE_NEW로 파일명을 선점했습니다. 사용 중이거나 송신 폴더에 남은 이름은 다음 순번으로 바꾸고, 첨부 이미지를 먼저 옮긴 뒤 XML을 공개했습니다.\n\n확인: 파일명 선점, 기존 파일 보존과 실패 시 임시 파일 정리 테스트 코드를 확인했습니다. 실제 NAS의 두 서버 동시 실행은 별도 검증이 필요합니다.\n\n제약과 남은 작업: EAI가 같은 초 안에 파일을 수거하면 이름이 재사용될 가능성은 남습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/e-warrant?case=06#project-problems",
       "route": "/projects/e-warrant",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "a50c0da4c286bf537621f1b5b07083a2037db0bd7fb45f365fa1f9947cfe6454"
+      "sourceHash": "a31c77aa265a3b43fda396078f56eef94d338391471a984fecdc825a129f62c5"
     },
     {
       "schemaVersion": "1.0",
@@ -204,7 +204,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:45921db70d81",
+      "sourceRevision": "sha256:84019e1a2330",
       "documentId": "knowledge_0f61b150fd8757d54e371119",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -212,16 +212,16 @@
       "documentType": "problem_solution",
       "title": "서버 중단 후 미전송 알림 재처리",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 주문이나 예약을 저장한 직후 서버가 멈추면 고객에게 알림을 보내지 못한 채 처리 기록만 남습니다.\n\n해결 방법: Transactional Outbox 패턴을 적용해 주문과 알림 요청을 같은 트랜잭션에 저장합니다. Worker는 알림톡과 대체 SMS 대기열에 모두 여유가 있을 때만 발송 작업을 가져옵니다. 대기열이 가득 차면 재시도 횟수를 차감하지 않고 다음 주기에 처리합니다.\n\n확인: 서버 중단 후 미전송 알림 재처리와 SMS 전환을 통합 테스트했습니다. 한쪽 대기열이 가득 차면 다른 쪽에 미리 확보한 자리를 반환하는지도 확인했습니다.\n\n제약과 남은 작업: 수신 결과를 확인하지 못한 건은 실패로 단정해 다시 보내지 않습니다. 실제 NHN 계정 연동은 검증하지 않았습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 주문이나 예약을 저장한 직후 서버가 멈추면 고객에게 알림을 보내지 못한 채 처리 기록만 남습니다.\n\n해결 방법: Outbox 패턴으로 주문과 알림 요청을 한 트랜잭션에 저장합니다. 알림톡이나 대체 SMS 대기열이 가득 차면 Worker는 재시도 횟수를 차감하지 않고 다음 주기에 처리합니다.\n\n확인: 서버 중단 후 미전송 알림 재처리와 SMS 전환을 통합 테스트했습니다. 한쪽 대기열이 가득 차면 다른 쪽에 미리 확보한 자리를 반환하는지도 확인했습니다.\n\n제약과 남은 작업: 수신 결과를 확인하지 못한 건은 실패로 단정해 다시 보내지 않습니다. 실제 NHN 계정 연동은 검증하지 않았습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=03#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "45921db70d817dfd86cc2dd877d8009c19512412d252623593b698b8cfc34f2f"
+      "sourceHash": "84019e1a233094e28efc435ef708254e50b71cbb879e661e252657192c04316d"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:9b842a9b13d4",
+      "sourceRevision": "sha256:5425d1ef1a96",
       "documentId": "knowledge_7fa9498e1f2522cccbbfaa08",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -229,12 +229,12 @@
       "documentType": "problem_solution",
       "title": "동시 예약과 주문에 비관적 락 적용",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 마지막 한 자리를 두 사람이 동시에 예약하거나 남은 상품 한 개를 동시에 주문하면 정원이나 재고를 초과할 수 있습니다.\n\n해결 방법: 예약은 클래스와 시간대 행에 비관적 쓰기 락을 걸고 잔여 정원을 확인합니다. JPA에서는 PESSIMISTIC_WRITE를, 직접 작성한 SQL에서는 SELECT ... FOR UPDATE를 사용했습니다. 주문은 상품 또는 옵션 ID 순서로 재고 행을 잠근 뒤 수량을 차감해 데드락 위험을 줄였습니다.\n\n확인: 남은 자리 1개에 대한 예약과 재고 1개에 대한 주문을 각각 테스트해 동시 요청 중 1건만 성공하는지 확인했습니다.\n\n제약과 남은 작업: 단일 MySQL에서 검증했습니다. 같은 시간대나 상품에 요청이 몰리면 잠금 대기 시간이 길어집니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 마지막 한 자리를 두 사람이 동시에 예약하거나 남은 상품 한 개를 동시에 주문하면 정원이나 재고를 초과할 수 있습니다.\n\n해결 방법: 예약은 클래스와 시간대에 비관적 락을 걸고 남은 정원을 확인합니다. JPA는 PESSIMISTIC_WRITE, SQL은 SELECT ... FOR UPDATE를 사용했습니다. 주문은 상품이나 옵션 ID 순으로 재고를 잠가 데드락 위험을 줄였습니다.\n\n확인: 남은 자리 1개에 대한 예약과 재고 1개에 대한 주문을 각각 테스트해 동시 요청 중 1건만 성공하는지 확인했습니다.\n\n제약과 남은 작업: 단일 MySQL에서 검증했습니다. 같은 시간대나 상품에 요청이 몰리면 잠금 대기 시간이 길어집니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=04#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "9b842a9b13d47bd92af4e5b29ade9aa9667aba7a49071bcc2fc5f9906655474a"
+      "sourceHash": "5425d1ef1a966df4c9ac6846874b11fd90e54552c4eceb5dc1be6ce5f20b2049"
     },
     {
       "schemaVersion": "1.0",
@@ -442,7 +442,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:98bbe98c2a0c",
+      "sourceRevision": "sha256:6c5c503d476b",
       "documentId": "knowledge_91854c87b5630297b768987b",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -450,16 +450,16 @@
       "documentType": "problem_solution",
       "title": "상품 목록과 후기 조회 최적화",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 상품 필터를 바꾸거나 후기를 더 볼 때 기존 조회 결과를 어떻게 처리할지 구분해야 했습니다.\n\n해결 방법: TanStack Query의 조회 키에 필터를 포함하고 staleTime을 상품 목록은 1분, 카테고리는 5분으로 설정했습니다. 같은 필터의 서버 렌더링 결과를 초기 데이터로 재사용합니다. 후기는 커서 페이지네이션을 적용해 더 보기를 누르면 다음 페이지의 후기만 받아 기존 목록에 추가합니다.\n\n확인: ProductListPage와 staleTimes에서 필터별 조회 키와 캐시 설정을, PublicReviewSection에서 후기 누적 방식을 확인했습니다.\n\n제약과 남은 작업: 목록이 길어질 때의 메모리 사용량과 응답 시간은 측정하지 않았습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 상품 필터를 바꾸거나 후기를 더 볼 때 기존 조회 결과를 어떻게 처리할지 구분해야 했습니다.\n\n해결 방법: TanStack Query의 queryKey에 필터를 포함하고 staleTime을 상품 목록은 1분, 카테고리는 5분으로 설정했습니다. 같은 필터의 서버 렌더링 결과를 초기 데이터로 재사용합니다. 후기는 커서 페이지네이션을 적용해 더 보기를 누르면 다음 페이지의 후기만 받아 기존 목록에 추가합니다.\n\n확인: ProductListPage와 staleTimes에서 필터별 조회 키와 캐시 설정을, PublicReviewSection에서 후기 누적 방식을 확인했습니다.\n\n제약과 남은 작업: 목록이 길어질 때의 메모리 사용량과 응답 시간은 측정하지 않았습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=17#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "98bbe98c2a0cbde6caf2c4f3ed7bf84e01ecf1f56a410ccb2a9f147f9c6ab4a4"
+      "sourceHash": "6c5c503d476b0731399a715ab02f42f62a951db7328f556c120b4f1f5e7551db"
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:621f3f0789ad",
+      "sourceRevision": "sha256:1ff80523d745",
       "documentId": "knowledge_c16e09e74114ff2feb030b63",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -467,12 +467,12 @@
       "documentType": "problem_solution",
       "title": "알림 재시도 간격과 브라우저 요청 재시도",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 일시적인 오류에 대응하되 주문과 같은 변경 요청이 자동으로 반복되지 않도록 했습니다.\n\n해결 방법: 알림 Outbox에 지수 백오프를 적용해 재시도 간격을 상한까지 두 배씩 늘립니다. 이 경로에는 무작위 지연(지터)을 적용하지 않습니다. 브라우저는 기본적으로 세션 변경 오류를 제외한 조회 실패만 한 번 재시도합니다.\n\n확인: NotificationOutboxTransactionService의 다음 실행 시각 계산과 TanStack Query의 기본 설정을 확인했습니다.\n\n제약과 남은 작업: 기본 설정에서는 변경 요청을 자동으로 재시도하지 않습니다. 개별 요청은 별도 설정을 따릅니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 일시적인 오류에 대응하되 주문과 같은 변경 요청이 자동으로 반복되지 않도록 했습니다.\n\n해결 방법: 알림 발송은 지터 없이 지수 백오프로 재시도합니다. 브라우저는 기본적으로 조회 실패 시 한 번만 재시도하며 세션 변경 오류는 제외합니다.\n\n확인: NotificationOutboxTransactionService의 다음 실행 시각 계산과 TanStack Query의 기본 설정을 확인했습니다.\n\n제약과 남은 작업: 기본 설정에서는 변경 요청을 자동으로 재시도하지 않습니다. 개별 요청은 별도 설정을 따릅니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=18#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "621f3f0789ad1c300c4335cba54338e4470dbd4efbf20540dca5ab9114a88e1e"
+      "sourceHash": "1ff80523d745ea507306e55b5fdcd97c51472548b930ac198012665a00d09c5e"
     },
     {
       "schemaVersion": "1.0",
@@ -493,7 +493,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:f2d7f610108e",
+      "sourceRevision": "sha256:e10c6e192cf9",
       "documentId": "knowledge_ef44e8c38b294989b62c3ff4",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -501,12 +501,12 @@
       "documentType": "problem_solution",
       "title": "주문 취소 시 IDOR 방지와 CSRF 검증",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 주문 ID만으로 취소를 허용하면 다른 사람의 주문도 취소할 수 있습니다. 로그인한 회원의 의사와 무관하게 취소 요청이 전송되는 CSRF도 방지해야 합니다.\n\n해결 방법: 회원은 로그인한 사용자 ID와 주문 소유자를 대조하고, 비회원은 해당 주문의 접근 토큰을 검증합니다. 회원의 취소 요청에는 CSRF 토큰 검증도 적용했습니다.\n\n확인: 회원 취소 경로는 세션의 사용자 ID를, 비회원 취소 경로는 주문 접근 토큰을 취소 처리 코드에 전달하는지 확인했습니다.\n\n제약과 남은 작업: CSRF 토큰은 주문 소유권을 증명하지 않습니다. 각 주문 변경 API에서 해당 주문에 대한 권한을 별도로 확인해야 합니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 주문 ID만으로 취소를 허용하면 다른 사람의 주문도 취소할 수 있습니다. 로그인한 회원의 의사와 무관하게 취소 요청이 전송되는 CSRF도 방지해야 합니다.\n\n해결 방법: 회원은 주문 소유자와 로그인한 사용자가 일치하는지 확인하고 CSRF 토큰을 검증합니다. 비회원은 해당 주문의 접근 토큰을 검증합니다.\n\n확인: 회원 취소 경로는 세션의 사용자 ID를, 비회원 취소 경로는 주문 접근 토큰을 취소 처리 코드에 전달하는지 확인했습니다.\n\n제약과 남은 작업: CSRF 토큰은 주문 소유권을 증명하지 않습니다. 각 주문 변경 API에서 해당 주문에 대한 권한을 별도로 확인해야 합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=20#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "f2d7f610108e5b247bd90fa5d4bede743f1f38d01f73a01f799202eeee807f01"
+      "sourceHash": "e10c6e192cf9538655cca3fc15d2199ff06f02c1687b93fa482a5df69fe17cbc"
     },
     {
       "schemaVersion": "1.0",
