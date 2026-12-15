@@ -14,7 +14,7 @@ test.each(["/", "/portfolio/print"])(
             expect(screen.getByText("풀스택 개발자 임정규")).toBeVisible()
             expect(screen.getByText("LG CNS 컨소시엄, 5개 기관 연계 시스템")).toBeVisible()
             expect(screen.getByText("국방부 산하 4개 기관 연계 시스템")).toBeVisible()
-            expect(screen.getByText(/전자영장 · SKIP LOCKED/)).not.toBeVisible()
+            expect(screen.getByText("FOR UPDATE SKIP LOCKED")).not.toBeVisible()
         }
         expect(
             screen.getByText(/^DevSecOps 지향$|개발과 운영 전 과정에 보안을 적용하는 DevSecOps/),

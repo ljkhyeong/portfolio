@@ -50,7 +50,7 @@ export const homeQuestions = [
                 target: "?case=03#project-problems",
             },
             {
-                title: "전자영장 · SKIP LOCKED",
+                title: "FOR UPDATE SKIP LOCKED",
                 text: "다른 서버가 잠근 행을 제외하고 처리할 요청을 선점",
                 project: "warrant",
                 target: "?case=04#project-problems",
