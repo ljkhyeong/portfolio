@@ -32,8 +32,13 @@ export const homeQuestions = [
     },
     {
         topic: "백엔드",
-        title: "동시 요청과 재시도에서 중복과 누락을 어떻게 막을까?",
+        title: "요청이 몰려도 데이터를 안전하게 처리하려면?",
         cases: [
+            {
+                title: "예약과 재고 · 비관적 락",
+                text: "정원과 재고를 확인하기 전에 해당 행을 잠가 초과 예약과 판매 방지",
+                target: "?case=04#project-problems",
+            },
             {
                 title: "환불 · 멱등 키",
                 text: "환불 요청마다 UUID를 발급하고 응답이 없으면 취소 내역 조회",
@@ -50,26 +55,36 @@ export const homeQuestions = [
                 project: "warrant",
                 target: "?case=04#project-problems",
             },
-        ],
-    },
-    {
-        topic: "DevSecOps",
-        title: "개발부터 배포까지 보안과 안정성을 어떻게 확보했을까?",
-        cases: [
-            {
-                title: "CI/CD · 무중단 배포",
-                text: "취약점과 DB 호환성 검사 통과 후 Argo CD로 롤링 배포",
-                target: "#project-delivery",
-            },
             {
                 title: "IDOR 방지 · CSRF 검증",
                 text: "주문 취소 시 소유권 확인, 회원 요청은 CSRF 토큰도 검증",
-                target: "#project-ownership",
+                target: "?case=20#project-problems",
             },
             {
                 title: "Rate Limiting · Circuit Breaker",
                 text: "IP별 로그인 요청 제한, 결제사 장애가 반복되면 호출 일시 차단",
-                target: "#project-resilience",
+                target: "?case=21#project-problems",
+            },
+        ],
+    },
+    {
+        topic: "DevSecOps",
+        title: "배포 전에 취약점과 호환성을 어떻게 검사할까?",
+        cases: [
+            {
+                title: "CI/CD · 무중단 배포",
+                text: "CI에서 검증한 이미지를 다시 빌드하지 않고 Argo CD로 롤링 배포",
+                target: "#project-delivery",
+            },
+            {
+                title: "Renovate · Trivy",
+                text: "의존성 보안 업데이트 PR 자동 생성, 이미지 취약점 검사",
+                target: "#project-updates",
+            },
+            {
+                title: "DB 호환성 · Flyway",
+                text: "DB 변경 이력과 실행 중인 API·Worker 버전을 배포 전에 대조",
+                target: "#project-compatibility",
             },
         ],
     },

@@ -22,21 +22,28 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
         ],
         [
             "백엔드",
-            ["?case=02#project-problems", "?case=03#project-problems", "?case=04#project-problems"],
+            [
+                "?case=04#project-problems",
+                "?case=02#project-problems",
+                "?case=03#project-problems",
+                "/projects/e-warrant?case=04#project-problems",
+                "?case=20#project-problems",
+                "?case=21#project-problems",
+            ],
         ],
-        ["DevSecOps", ["#project-delivery", "#project-ownership", "#project-resilience"]],
+        ["DevSecOps", ["#project-delivery", "#project-updates", "#project-compatibility"]],
     ]
     groups.forEach(([topic, targets], index) => {
         const row = rows[index]
         expect(row.querySelector("summary")).toHaveTextContent(topic)
         if (index) fireEvent.click(row.querySelector("summary"))
         const links = within(row).getAllByRole("link")
-        expect(links).toHaveLength(3)
+        expect(links).toHaveLength(targets.length)
         targets.forEach((target, i) => {
             expect(links[i]).toBeVisible()
             expect(links[i]).toHaveAttribute(
                 "href",
-                "/projects/" + (target.includes("case=04") ? "e-warrant" : "happygallery") + target,
+                target.startsWith("/") ? target : "/projects/happygallery" + target,
             )
         })
     })

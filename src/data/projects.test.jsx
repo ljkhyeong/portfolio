@@ -54,11 +54,11 @@ describe("project summary data", () => {
         })
         expect(passRefundProblem).toMatchObject({
             title: "이용권 변경 시 기존 구매 조건 보존",
-            decision: expect.stringContaining("순서대로 잠가"),
+            decision: expect.stringContaining("순서대로 비관적 락"),
             boundary: expect.stringContaining("관리자 재처리"),
         })
         expect(happyGallery.featuredProblemNumbers).not.toContain("07")
-        expect(happyGallery.featuredProblemNumbers).toEqual(["02", "04", "03", "05"])
+        expect(happyGallery.featuredProblemNumbers).toEqual(["02", "04", "03", "05", "20", "21"])
         expect(happyGallery.documents).toEqual(
             expect.arrayContaining([
                 expect.objectContaining({ label: "결제 승인 실패 이력과 중복 처리 방지" }),

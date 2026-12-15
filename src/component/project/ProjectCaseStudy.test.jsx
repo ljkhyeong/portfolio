@@ -128,7 +128,17 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
     const pipeline = screen.getByRole("region", { name: "CI/CD 파이프라인" })
     expect(within(pipeline).getByRole("img")).toHaveTextContent("Argo CD")
     expect(pipeline).toHaveTextContent("Trivy")
-    expect(pipeline).toHaveTextContent("IDOR 방지")
+    expect(pipeline).not.toHaveTextContent(/IDOR|CSRF|Rate Limiting|Circuit Breaker/)
+    const solutions = screen.getByRole("region", { name: "문제와 해결 방법" })
+    for (const term of [
+        "비관적 락",
+        "PESSIMISTIC_WRITE",
+        "IDOR 방지",
+        "CSRF 검증",
+        "Rate Limiting",
+        "Circuit Breaker",
+    ])
+        expect(solutions).toHaveTextContent(term)
     expect(pipeline).toHaveTextContent("Renovate")
     expect(pipeline).toHaveTextContent("GitHub Actions")
     expect(pipeline).toHaveTextContent("다시 빌드하지 않고")
@@ -317,7 +327,7 @@ test("상세 상단에 확인한 범위를 상태 점 없이 문장으로 한 �
     expect(hero).not.toHaveTextContent(caseResults.happygallery)
 })
 
-test("검색에서 연 사례는 대표 다섯 건에 없어도 해당 원문과 화면을 보여준다", () => {
+test("검색에서 연 사례는 대표 목록에 없어도 해당 원문과 화면을 보여준다", () => {
     render(
         <MemoryRouter initialEntries={["/projects/happygallery?case=12#project-problems"]}>
             <ProjectCaseStudy projectId="happygallery" />
@@ -326,8 +336,21 @@ test("검색에서 연 사례는 대표 다섯 건에 없어도 해당 원문과
     const region = screen.getByRole("region", { name: "문제와 해결 방법" })
     expect(within(region).getAllByRole("article")).toHaveLength(1)
     expect(region).toHaveTextContent("스마트스토어 주문을 공유 재고에 한 번만 반영")
-    expect(within(region).getByRole("link", { name: /대표 사례 보기/ })).toHaveAttribute(
+    expect(within(region).getByRole("link", { name: /다른 해결 사례 보기/ })).toHaveAttribute(
         "href",
         "/projects/happygallery#project-problems",
     )
+})
+
+test("다른 해결 사례를 열면 방금 읽은 사례는 제외한다", () => {
+    render(
+        <MemoryRouter initialEntries={["/projects/happygallery?case=20#project-problems"]}>
+            <ProjectCaseStudy projectId="happygallery" />
+        </MemoryRouter>,
+    )
+    const region = screen.getByRole("region", { name: "문제와 해결 방법" })
+    expect(region).toHaveTextContent("IDOR 방지")
+    fireEvent.click(within(region).getByRole("link", { name: /다른 해결 사례 보기/ }))
+    expect(region).not.toHaveTextContent("IDOR 방지")
+    expect(region).toHaveTextContent("비관적 락")
 })

@@ -1,6 +1,6 @@
 import SectionHeading from "../SectionHeading"
 import HighlightedText from "../HighlightedText"
-import { Link, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useSearchParams } from "react-router-dom"
 import { projectsById } from "../../data/projects"
 import { caseResults, caseIntroductions } from "../../data/caseHighlights"
 import featuredCasePresentations from "../../data/featuredProblems"
@@ -177,15 +177,7 @@ const DeliverySection = ({ delivery }) => (
         </div>
         <PortfolioFlowDiagram variant="delivery" copy={delivery} />
         <div className="case-notes">
-            <div id="project-resilience">
-                <h3>Rate Limiting과 Circuit Breaker</h3>
-                <p>{delivery.resilience}</p>
-            </div>
-            <div id="project-ownership">
-                <h3>주문 취소 시 IDOR 방지와 CSRF 검증</h3>
-                <p>{delivery.ownership}</p>
-            </div>
-            <div>
+            <div id="project-updates">
                 <h3>취약점 정기 검사와 자동 PR</h3>
                 <p>{delivery.updates}</p>
             </div>
@@ -193,7 +185,7 @@ const DeliverySection = ({ delivery }) => (
                 <h3>보안 검사와 게시 조건</h3>
                 <p>{delivery.detail}</p>
             </div>
-            <div>
+            <div id="project-compatibility">
                 <h3>롤링 배포와 DB 호환성</h3>
                 <p>{delivery.compatibility}</p>
             </div>
@@ -293,6 +285,7 @@ const projectSections = ({
 const ProjectCaseStudy = ({ projectId }) => {
     const project = projectsById[projectId]
     const [params] = useSearchParams()
+    const { state } = useLocation()
 
     if (!project) {
         return null
@@ -310,7 +303,9 @@ const ProjectCaseStudy = ({ projectId }) => {
     const featuredProblems = featuredProblemNumbers
         .map((number) => project.problems.find((problem) => problem.number === number))
         .filter(Boolean)
-    const visibleProblems = selectedProblem ? [selectedProblem] : featuredProblems
+    const visibleProblems = selectedProblem
+        ? [selectedProblem]
+        : featuredProblems.filter((problem) => problem.number !== state?.previousCase)
 
     return (
         <main
@@ -480,8 +475,12 @@ const ProjectCaseStudy = ({ projectId }) => {
                             featured={featuredCasePresentations[project.id]}
                         />
                         {selectedProblem ? (
-                            <Link className="case-search" to={project.route + "#project-problems"}>
-                                대표 사례 보기 →
+                            <Link
+                                className="case-search"
+                                to={project.route + "#project-problems"}
+                                state={{ previousCase: selectedProblem.number }}
+                            >
+                                다른 해결 사례 보기 →
                             </Link>
                         ) : (
                             project.problems.length > featuredProblems.length && (

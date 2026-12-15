@@ -32,14 +32,17 @@ const updateMetaContent = (attribute, key, value) => {
 }
 
 const RouteEffects = () => {
-    const { pathname } = useLocation()
+    const { pathname, search } = useLocation()
     const normalizedPathname = normalizeRoutePath(pathname)
-    const previousPathname = useRef(normalizedPathname)
+    const routeKey = normalizedPathname.startsWith("/projects/")
+        ? normalizedPathname + search
+        : normalizedPathname
+    const previousRoute = useRef(routeKey)
 
     useEffect(() => {
-        const shouldFocusTarget = previousPathname.current !== normalizedPathname
-        previousPathname.current = normalizedPathname
-        // 경로가 바뀔 때만 해시를 읽어 같은 페이지의 기본 앵커 스크롤을 유지한다.
+        const shouldFocusTarget = previousRoute.current !== routeKey
+        previousRoute.current = routeKey
+        // 경로나 프로젝트 사례가 바뀔 때만 해시를 읽어 같은 페이지의 기본 앵커 스크롤을 유지한다.
         const hash = window.location.hash
         const meta = routeMeta[normalizedPathname] ?? notFoundRouteMeta
         const canonicalUrl = toCanonicalUrl(normalizedPathname)
@@ -114,7 +117,7 @@ const RouteEffects = () => {
         })
 
         return () => headingObserver.disconnect()
-    }, [normalizedPathname])
+    }, [normalizedPathname, routeKey])
 
     return null
 }
