@@ -40,6 +40,7 @@ const commonRenderSourceTargets = [
     "src/css/ScrollToTopButton.css",
     "src/data/profile.js",
     "src/data/downloads.js",
+    "src/data/featuredProblems.js",
     "src/data/homeHero.js",
     "src/data/homeSkills.js",
     "src/data/projectSummaries.js",

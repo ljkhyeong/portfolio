@@ -232,8 +232,7 @@
     overflow-wrap: anywhere;
 }
 .home-brand,
-.home-downloads a,
-.landing-actions a {
+.home-downloads a {
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -261,104 +260,174 @@
     border-radius: 8px;
     padding: 8px 14px;
 }
-.landing-intro {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: 1.04fr 1fr;
-    align-items: center;
-    gap: 3%;
-    padding: clamp(28px, 3.2vw, 48px) 0;
-}
-.landing-intro::before,
-.landing-intro::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 calc(50% - 50vw);
-    pointer-events: none;
-}
 .landing > :is(header, footer),
 .landing > main > section {
     width: min(1120px, 92%);
     margin-inline: auto;
 }
-.landing-intro::before {
-    background: radial-gradient(ellipse at 73% 65%, #dcf5ed, transparent 48%),
-        linear-gradient(110deg, #fafcfc, #f1faf7);
-    border-block: 1px solid #dfece7;
+
+.landing-intro {
+    border-top: 2px solid var(--ink);
+    padding-top: 30px;
 }
-.landing-intro::after {
-    background: radial-gradient(#88b7aa 0.85px, transparent 1px) center/19px 19px;
-    mask-image: linear-gradient(to right, transparent 43%, #0006 78%, transparent);
-}
-.landing-role {
+.landing-byline,
+.case-index {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 17px;
-    font-weight: 650;
+    gap: 14px;
+    flex-wrap: wrap;
 }
-.landing-role::before {
+.landing-role {
+    font-size: 22px;
+    font-weight: 740;
+    letter-spacing: -0.04em;
+}
+.landing h1 {
+    font-size: 17px;
+    font-weight: 520;
+    letter-spacing: -0.025em;
+}
+.landing-copy {
+    margin: 9px 0 34px;
+    max-width: 56em;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+.case-index {
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+.case-index h2 {
+    font-size: 16px;
+    letter-spacing: -0.02em;
+}
+.case-index a {
+    color: var(--accent);
+    font-weight: 600;
+}
+.case-question {
+    --indent: 86px;
+    border-bottom: 1px solid var(--line);
+}
+.case-question summary {
+    cursor: pointer;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 42px 1fr auto 20px;
+    gap: 20px;
+    padding: 20px 24px;
+    list-style: none;
+}
+.case-question summary::-webkit-details-marker {
+    display: none;
+}
+.case-question summary:hover {
+    color: var(--accent);
+}
+.case-number,
+.case-origin {
+    font: 500 14px var(--mono, monospace);
+    color: var(--muted);
+}
+.case-question strong {
+    text-wrap: balance;
+    font-size: clamp(19px, 2.1vw, 26px);
+    font-weight: 630;
+    line-height: 1.35;
+    letter-spacing: -0.04em;
+}
+.case-toggle {
+    display: grid;
+    place-items: center;
+    height: 20px;
+}
+.case-toggle::before,
+.case-toggle::after {
     content: "";
-    width: 25px;
+    grid-area: 1/1;
+    width: 16px;
     height: 2px;
     background: currentColor;
 }
-.landing h1 {
-    margin: 17px 0 23px;
-    font-size: clamp(36px, 4.35vw, 52px);
-    font-weight: 760;
-    line-height: 1.16;
-    letter-spacing: -0.06em;
+.case-toggle::after {
+    transform: rotate(90deg);
 }
-.landing-copy {
-    max-width: 505px;
-    color: #444f55;
-    font-size: clamp(16px, 1.45vw, 18px);
-    line-height: 1.75;
-    text-wrap: pretty;
+.case-question[open] .case-toggle::after {
+    display: none;
 }
-.landing-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 31px;
-}
-.landing-actions a {
-    justify-content: center;
-    gap: 16px;
-    padding: 0 21px;
-    height: 51px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    font-weight: 620;
-    font-size: 16px;
-    transition: background 0.18s;
-}
-.landing-actions a:first-child {
+.case-question[open] {
+    background: #103d35;
     color: white;
-    background: var(--accent);
     border-color: transparent;
 }
-.landing-actions span {
-    font-size: 20px;
+.case-question[open] :is(.case-number, .case-toggle, a, summary:hover) {
+    color: var(--portfolio-signature);
 }
-.landing-actions a:hover,
-.home-downloads a:hover {
-    text-decoration: none;
-    background: var(--accent-soft);
+.case-question[open] .case-origin {
+    color: #bee1d3;
 }
-.landing-actions a:first-child:hover {
-    background: #095d49;
+.case-answer {
+    padding: 0 42px 22px var(--indent);
+    font-size: 16px;
+}
+.case-answer p {
+    margin-top: -9px;
+    color: #e4f4ed;
+}
+.case-answer ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 26px 0 18px;
+}
+.case-answer li {
+    position: relative;
+    padding: 14px 16px 0 0;
+    color: #c0ddd3;
+    font-size: 14px;
+}
+.case-answer li:not(:last-child) {
+    border-top: 1px dashed #729c90;
+}
+.case-answer li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -5px;
+    width: 9px;
+    height: 9px;
+    background: var(--portfolio-signature);
+    border-radius: 50%;
+}
+.case-answer b {
+    display: block;
+    font-size: 17px;
+    color: white;
+    font-weight: 600;
+}
+.case-answer a,
+.landing-diagram {
+    font-size: 15px;
+    font-weight: 650;
 }
 .landing-diagram {
     display: block;
-    border-radius: 16px;
+    width: min(94%, 480px);
+    text-align: center;
+    margin: auto;
+    padding-bottom: 22px;
 }
 .delivery-stack {
     display: block;
+    background: white;
     width: 100%;
+    margin-bottom: 12px;
+}
+.home-downloads a:hover {
+    text-decoration: none;
+    background: var(--accent-soft);
 }
 .landing .home-section {
     padding: 54px 0;
@@ -441,9 +510,6 @@
     .landing .home-career {
         gap: 16px;
     }
-    .landing h1 {
-        font-size: 4.35vw;
-    }
 }
 @media (max-width: 820px) {
     .landing > :is(header, footer),
@@ -476,38 +542,68 @@
     .home-brand svg {
         width: 27px;
     }
+
     .landing-intro {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 32px 0 18px;
+        padding-top: 20px;
     }
-    .landing h1 {
-        font-size: clamp(26px, 8.6vw, 50px);
-        margin: 12px 0 17px;
+    .landing-byline {
+        gap: 2px 12px;
     }
     .landing-role {
+        font-size: 18px;
+    }
+    .landing h1 {
         font-size: 15px;
     }
     .landing-copy {
-        max-width: 38em;
-        line-height: 1.65;
-    }
-    .landing-actions {
-        margin-top: 22px;
-        gap: 10px;
-    }
-    .landing-actions a {
-        height: 46px;
-        padding: 0 16px;
+        margin: 8px 0 24px;
         font-size: 15px;
-        gap: 10px;
+        line-height: 1.6;
     }
-    .delivery-stack {
-        width: min(100%, 410px);
-        margin: auto;
+    .case-index {
+        gap: 6px;
+        font-size: 13px;
     }
-    .landing-intro::after {
-        mask-image: linear-gradient(transparent 42%, #0005);
+    .case-index h2 {
+        font-size: 14px;
+    }
+    .case-question summary {
+        grid-template-columns: auto 1fr 16px;
+        gap: 6px 10px;
+        padding: 16px;
+    }
+    .case-question strong {
+        grid-area: 2/1/3/3;
+    }
+    .case-origin,
+    .case-number {
+        font-size: 12px;
+    }
+    .case-toggle {
+        grid-area: 1/3/3/4;
+    }
+    .case-answer {
+        padding: 0 16px 18px;
+        font-size: 15px;
+    }
+    .case-answer ol {
+        display: block;
+        margin: 16px 0 12px 4px;
+    }
+    .case-answer li {
+        padding: 0 0 10px 16px;
+        line-height: 1.45;
+    }
+    .case-answer b {
+        font-size: 15px;
+    }
+    .case-answer li:not(:last-child) {
+        border-top: 0;
+        border-left: 1px dashed #729c90;
+    }
+    .case-answer li::before {
+        left: -5px;
+        top: 6px;
     }
     .landing .home-career,
     .landing .home-feature {
@@ -541,8 +637,5 @@
     .landing .home-downloads {
         font-size: 12px;
         gap: 7px;
-    }
-    .landing-actions a {
-        padding: 0 12px;
     }
 }
