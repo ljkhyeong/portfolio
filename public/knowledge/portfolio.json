@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:17f79eb5289c",
+  "sourceRevision": "sha256:3a961875eb0c",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -442,7 +442,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:6ba797d4b00d",
+      "sourceRevision": "sha256:beb17c183966",
       "documentId": "knowledge_91854c87b5630297b768987b",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -450,12 +450,12 @@
       "documentType": "problem_solution",
       "title": "상품 목록과 후기 조회 방식",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 상품 필터를 바꾸거나 후기를 더 볼 때 기존 조회 결과를 어떻게 처리할지 구분해야 했습니다.\n\n해결 방법: 상품 목록은 선택한 필터로 조회합니다. 후기는 더 보기를 누르면 커서로 다음 페이지를 요청해 이전 결과에 이어 표시합니다.\n\n확인: ProductListPage와 PublicReviewSection에서 필터 조건과 페이지 누적 방식을 확인했습니다.\n\n제약과 남은 작업: 목록이 길어질 때의 메모리 사용량과 응답 시간은 측정하지 않았습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 상품 필터를 바꾸거나 후기를 더 볼 때 기존 조회 결과를 어떻게 처리할지 구분해야 했습니다.\n\n해결 방법: TanStack Query의 조회 키에 필터를 포함하고 staleTime을 상품 목록은 1분, 카테고리는 5분으로 설정했습니다. 같은 필터의 서버 렌더링 결과를 초기 데이터로 재사용합니다. 후기는 더 보기를 누르면 커서로 다음 페이지를 요청해 이전 결과에 이어 표시합니다.\n\n확인: ProductListPage와 staleTimes에서 필터별 조회 키와 캐시 설정을, PublicReviewSection에서 후기 누적 방식을 확인했습니다.\n\n제약과 남은 작업: 목록이 길어질 때의 메모리 사용량과 응답 시간은 측정하지 않았습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=17#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "6ba797d4b00d101b7c48b0b357fd14a782c39c7f120838b1df578c1c4651401d"
+      "sourceHash": "beb17c1839668c9aefe503367cae0fa4eb165f6b64aff51a8b5e0bebb458da3e"
     },
     {
       "schemaVersion": "1.0",
@@ -731,7 +731,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:7cdd80cf79de",
+      "sourceRevision": "sha256:0b6b6ae90b4b",
       "documentId": "knowledge_2a22962d9934e4c7beb6a52e",
       "projectId": "defense",
       "projectName": "차세대 군사법 정보 시스템",
@@ -739,12 +739,12 @@
       "documentType": "project_overview",
       "title": "차세대 군사법 정보 시스템 프로젝트 개요",
       "heading": "프로젝트 개요",
-      "content": "프로젝트: 차세대 군사법 정보 시스템\n\nBEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영\n\n국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.\n\n기간: 2024.06.23 — 2026.01.30\n\n구분: BEINTECH / 국방부 SI\n\n공개 범위: 담당 범위만 공개\n\n담당: 군교정 업무 화면과 연계 배치를 개발하고, 운영 중 멈춘 배치를 복구했습니다. 화면 요청의 CSRF 검증과 대용량 파일 업로드도 구현했습니다.\n\n주요 구현 및 해결: 군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.\n\n운영 경험: 폐쇄망에서 중단된 배치 복구: 폐쇄망에서 통합 모니터링 도구 없이 중단된 배치를 복구했습니다.\n\nJenkins 배치 이력과 JEUS 로그, Tibero 데이터를 대조해 실패한 단계를 찾았습니다. 해당 단계부터 다시 실행한 뒤 군교정 DB에 자료가 반영됐는지 확인했습니다.\n\n확인한 범위: 세 기관의 자료가 군교정 DB에 반영되는지 확인했습니다. 업로드 권한이 없으면 파일 전송용 URL을 발급하지 않고, CSRF 토큰이 누락된 요청은 차단하는지도 검증했습니다.\n\n공개 범위: 운영 데이터와 기관별 연계 규격은 제외했습니다.\n\n사용 기술: Java 8, 전자정부 표준프레임워크 4.1, MyBatis, Spring Security, JEUS, Jenkins, SVN",
+      "content": "프로젝트: 차세대 군사법 정보 시스템\n\nBEINTECH / 국방부 산하 4개 기관 연계 / 백엔드 개발과 운영\n\n국방부 산하 4개 기관의 자료를 연계하는 폐쇄망 시스템입니다. 수용자 자료 반영 배치, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 개발했습니다. 운영 중 멈춘 배치는 Jenkins, JEUS, Tibero 기록을 대조해 실패 단계를 찾고 복구했습니다.\n\n기간: 2024.06.23 — 2026.01.30\n\n구분: BEINTECH / 국방부 SI\n\n공개 범위: 담당 범위만 공개\n\n담당: 폐쇄망에서 Java 8과 전자정부 표준프레임워크 4.1, MyBatis로 군교정 업무 화면과 기관 연계 배치를 개발했습니다.\n\n주요 구현 및 해결: 군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.\n\n운영 경험: 배치 실행 이력 확인과 재처리: 폐쇄망에서 통합 모니터링 도구 없이 중단된 배치를 복구했습니다.\n\nJenkins 배치 이력과 JEUS 로그, Tibero 데이터를 대조해 실패한 단계를 찾았습니다. 해당 단계부터 다시 실행한 뒤 군교정 DB에 자료가 반영됐는지 확인했습니다.\n\n확인한 범위: 세 기관의 자료가 군교정 DB에 반영되는지 확인했습니다. 업로드 권한이 없으면 파일 전송용 URL을 발급하지 않고, CSRF 토큰이 누락된 요청은 차단하는지도 검증했습니다.\n\n공개 범위: 운영 데이터와 기관별 연계 규격은 제외했습니다.\n\n사용 기술: Java 8, 전자정부 표준프레임워크 4.1, MyBatis, Spring Security, JEUS, Jenkins, SVN",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/defense#project-overview",
       "route": "/projects/defense",
       "visibility": "public",
       "evidenceLevel": "portfolio_summary",
-      "sourceHash": "7cdd80cf79de8a794e08c360bd7101be1531c1e9d56d9e90b0a7abab78ef3ca2"
+      "sourceHash": "0b6b6ae90b4b707a1e5f2eb3b434ba1ff532cf8d8064d3bd4c461c849d34f6ec"
     },
     {
       "schemaVersion": "1.0",

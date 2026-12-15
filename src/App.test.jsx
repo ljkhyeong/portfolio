@@ -8,15 +8,17 @@ test.each(["/", "/portfolio/print"])(
     async (path) => {
         window.history.pushState({}, "", path)
         render(<App />)
-        const title = path === "/" ? /DevSecOps 지향 개발자/ : /임정규/
+        const title = path === "/" ? /DevSecOps 지향/ : /임정규/
         await screen.findByRole("heading", { name: title, level: 1 })
         if (path === "/") {
             expect(screen.getByText("풀스택 개발자 임정규")).toBeVisible()
             expect(screen.getByText("LG CNS 컨소시엄, 5개 기관 연계 시스템")).toBeVisible()
             expect(screen.getByText("국방부 산하 4개 기관 연계 시스템")).toBeVisible()
-            expect(screen.queryByText(/SKIP LOCKED/)).toBeNull()
+            expect(screen.getByText(/전자영장 · SKIP LOCKED/)).not.toBeVisible()
         }
-        expect(screen.getByText(/DevSecOps/)).toBeInTheDocument()
+        expect(
+            screen.getByText(/^DevSecOps 지향$|개발과 운영 전 과정에 보안을 적용하는 DevSecOps/),
+        ).toBeInTheDocument()
         const career = screen.getByRole("region", { name: "경력" })
         expect(within(career).getAllByRole("article")).toHaveLength(2)
         expect(within(career).getAllByRole("heading", { level: 3 })[0]).toHaveTextContent("전송형")

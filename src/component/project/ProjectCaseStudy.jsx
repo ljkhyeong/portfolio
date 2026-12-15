@@ -177,7 +177,11 @@ const DeliverySection = ({ delivery }) => (
         </div>
         <PortfolioFlowDiagram variant="delivery" copy={delivery} />
         <div className="case-notes">
-            <div>
+            <div id="project-resilience">
+                <h3>Rate Limiting과 Circuit Breaker</h3>
+                <p>{delivery.resilience}</p>
+            </div>
+            <div id="project-ownership">
                 <h3>주문 취소 시 IDOR 방지와 CSRF 검증</h3>
                 <p>{delivery.ownership}</p>
             </div>
@@ -246,6 +250,7 @@ const CaseDocuments = ({ documents }) => {
 
 const projectSections = ({
     hasArchitecture,
+    experienceOnly,
     hasDelivery,
     hasOperations,
     hasDocuments,
@@ -259,6 +264,9 @@ const projectSections = ({
         label: systemNavLabel ?? "대표 화면",
         mobileLabel: (systemNavLabel ?? "대표 화면").includes("화면") ? "화면" : "구성",
     },
+    ...(experienceOnly
+        ? [{ id: "project-problems", label: "개발 경험", mobileLabel: "개발" }]
+        : []),
     ...(hasImplementations
         ? [
               {
@@ -271,7 +279,9 @@ const projectSections = ({
     ...(hasArchitecture
         ? [{ id: "project-architecture", label: "아키텍처", mobileLabel: "구조" }]
         : []),
-    { id: "project-problems", label: "문제 해결", mobileLabel: "문제" },
+    ...(!experienceOnly
+        ? [{ id: "project-problems", label: "문제 해결", mobileLabel: "문제" }]
+        : []),
     ...(hasDelivery ? [{ id: "project-delivery", label: "CI/CD", mobileLabel: "CI/CD" }] : []),
     ...(hasOperations
         ? [{ id: "project-operations", label: "운영 경험", mobileLabel: "운영" }]
@@ -288,6 +298,7 @@ const ProjectCaseStudy = ({ projectId }) => {
         return null
     }
 
+    const experienceOnly = project.id === "defense"
     const hasArchitecture = Boolean(project.architecture)
     const hasDocuments = Boolean(project.documents?.length)
     const featuredProblemNumbers =
@@ -347,11 +358,13 @@ const ProjectCaseStudy = ({ projectId }) => {
                     <HeroAside project={project} />
                 </header>
 
-                <VerificationRail
-                    projectId={project.id}
-                    summary={caseResults[project.id]}
-                    note={project.status}
-                />
+                {!experienceOnly && (
+                    <VerificationRail
+                        projectId={project.id}
+                        summary={caseResults[project.id]}
+                        note={project.status}
+                    />
+                )}
 
                 <section
                     className="case-system case-cover"
@@ -374,6 +387,7 @@ const ProjectCaseStudy = ({ projectId }) => {
 
                 <CaseSectionNavigation
                     sections={projectSections({
+                        experienceOnly,
                         hasArchitecture,
                         hasDelivery: Boolean(project.delivery),
                         hasOperations: Boolean(project.operations),
@@ -385,6 +399,27 @@ const ProjectCaseStudy = ({ projectId }) => {
                 />
 
                 {hasArchitecture && <ArchitectureSection project={project} />}
+                {experienceOnly && (
+                    <section
+                        className="case-implementations"
+                        id="project-problems"
+                        aria-labelledby="experience-title"
+                    >
+                        <div className="case-section-heading">
+                            <SectionHeading icon="overview" id="experience-title">
+                                레거시 환경에서의 개발 경험
+                            </SectionHeading>
+                        </div>
+                        <div className="case-implementations__grid">
+                            {project.problems.map((item) => (
+                                <article className="case-implementations__item" key={item.number}>
+                                    <h3>{item.title}</h3>
+                                    <p>{item.decision}</p>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                )}
                 {project.implementations?.length > 0 ? (
                     <section
                         className="case-implementations"
@@ -428,37 +463,38 @@ const ProjectCaseStudy = ({ projectId }) => {
                     </section>
                 ) : null}
 
-                <section
-                    className="case-problems"
-                    id="project-problems"
-                    aria-labelledby="problems-title"
-                >
-                    <div className="case-section-heading">
-                        <SectionHeading icon="problem" id="problems-title">
-                            문제와 해결 방법
-                        </SectionHeading>
-                    </div>
-                    <ProblemCases
-                        project={project}
-                        problems={visibleProblems}
-                        featured={featuredCasePresentations[project.id]}
-                    />
-                    {selectedProblem ? (
-                        <Link className="case-search" to={project.route + "#project-problems"}>
-                            대표 사례 보기 →
-                        </Link>
-                    ) : (
-                        project.problems.length > featuredProblems.length && (
-                            <Link
-                                className="case-search"
-                                to={`/search?project=${project.id}&type=problem_solution`}
-                            >
-                                다른 문제 해결 사례 검색 →
+                {!experienceOnly && (
+                    <section
+                        className="case-problems"
+                        id="project-problems"
+                        aria-labelledby="problems-title"
+                    >
+                        <div className="case-section-heading">
+                            <SectionHeading icon="problem" id="problems-title">
+                                문제와 해결 방법
+                            </SectionHeading>
+                        </div>
+                        <ProblemCases
+                            project={project}
+                            problems={visibleProblems}
+                            featured={featuredCasePresentations[project.id]}
+                        />
+                        {selectedProblem ? (
+                            <Link className="case-search" to={project.route + "#project-problems"}>
+                                대표 사례 보기 →
                             </Link>
-                        )
-                    )}
-                </section>
-
+                        ) : (
+                            project.problems.length > featuredProblems.length && (
+                                <Link
+                                    className="case-search"
+                                    to={`/search?project=${project.id}&type=problem_solution`}
+                                >
+                                    다른 문제 해결 사례 검색 →
+                                </Link>
+                            )
+                        )}
+                    </section>
+                )}
                 {project.delivery && <DeliverySection delivery={project.delivery} />}
                 {project.operations && <OperationsSection operations={project.operations} />}
 

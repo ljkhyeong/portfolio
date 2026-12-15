@@ -6,6 +6,8 @@ const delivery = {
     summary:
         "GitHub Actions에서 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
     note: "GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.",
+    resilience:
+        "Redis로 IP별 로그인 요청 수를 제한합니다. 결제사 응답 대기 시간을 제한하고, 실패율이 기준을 넘으면 Circuit Breaker가 호출을 일시 차단합니다.",
     ownership:
         "주문 취소 시 회원은 로그인 세션으로, 비회원은 주문 접근 토큰으로 본인 주문인지 확인합니다. 회원 세션으로 주문을 취소할 때는 CSRF 토큰도 검증합니다.",
     updates:
@@ -366,9 +368,9 @@ const projects = [
                 constraint:
                     "상품 필터를 바꾸거나 후기를 더 볼 때 기존 조회 결과를 어떻게 처리할지 구분해야 했습니다.",
                 decision:
-                    "상품 목록은 선택한 필터로 조회합니다. 후기는 더 보기를 누르면 커서로 다음 페이지를 요청해 이전 결과에 이어 표시합니다.",
+                    "TanStack Query의 조회 키에 필터를 포함하고 staleTime을 상품 목록은 1분, 카테고리는 5분으로 설정했습니다. 같은 필터의 서버 렌더링 결과를 초기 데이터로 재사용합니다. 후기는 더 보기를 누르면 커서로 다음 페이지를 요청해 이전 결과에 이어 표시합니다.",
                 validation:
-                    "ProductListPage와 PublicReviewSection에서 필터 조건과 페이지 누적 방식을 확인했습니다.",
+                    "ProductListPage와 staleTimes에서 필터별 조회 키와 캐시 설정을, PublicReviewSection에서 후기 누적 방식을 확인했습니다.",
                 boundary: "목록이 길어질 때의 메모리 사용량과 응답 시간은 측정하지 않았습니다.",
             },
             {
@@ -578,7 +580,7 @@ const projects = [
         systemTitle: "수용자 인적정보 및 영장정보 연계 배치 흐름",
         systemNavLabel: "연계 흐름",
         category: "BEINTECH / 국방부 SI",
-        role: "군교정 업무 화면과 연계 배치를 개발하고, 운영 중 멈춘 배치를 복구했습니다. 화면 요청의 CSRF 검증과 대용량 파일 업로드도 구현했습니다.",
+        role: "폐쇄망에서 Java 8과 전자정부 표준프레임워크 4.1, MyBatis로 군교정 업무 화면과 기관 연계 배치를 개발했습니다.",
         oneLine:
             "군사법원, 군검찰과 군사경찰의 수용자 자료를 군교정 DB에 반영하고, CSRF 토큰 검증과 Presigned URL 기반 대용량 파일 업로드를 구현했습니다.",
         status: {
@@ -588,7 +590,7 @@ const projects = [
         implementationSectionTitle: "운영 경험",
         implementations: [
             {
-                title: "폐쇄망에서 중단된 배치 복구",
+                title: "배치 실행 이력 확인과 재처리",
                 description: projectSummariesById.defense.homeStory,
                 highlight: projectSummariesById.defense.homeHighlight,
                 detail: "Jenkins 배치 이력과 JEUS 로그, Tibero 데이터를 대조해 실패한 단계를 찾았습니다. 해당 단계부터 다시 실행한 뒤 군교정 DB에 자료가 반영됐는지 확인했습니다.",

@@ -1,14 +1,10 @@
 import { portfolioProfile } from "../data/profile"
-import featuredProblems from "../data/featuredProblems"
 import { homeHeroContent, homeQuestions } from "../data/homeHero"
 import { Link } from "react-router-dom"
 import { projectSummariesById } from "../data/projectSummaries"
-import DeliveryStack from "./DeliveryStack"
 
 const CaseQuestion = ({ question, index }) => {
-    const { project, title, delivery } = question
-    const { route, navigationLabel } = projectSummariesById[project]
-    const { problem, problemNumber, steps } = featuredProblems[project]
+    const { title, cases, topic } = question
     return (
         <details className="case-question" open={index === 0}>
             <summary>
@@ -16,37 +12,21 @@ const CaseQuestion = ({ question, index }) => {
                     0{index + 1}
                 </span>
                 <strong>{title}</strong>
-                <span className="case-origin">
-                    {navigationLabel}
-                    {delivery && " · CI/CD"}
-                </span>
+                <span className="case-origin">{topic}</span>
                 <span className="case-toggle" aria-hidden="true" />
             </summary>
-            {delivery ? (
-                <Link
-                    className="landing-diagram"
-                    to={route + "#project-delivery"}
-                    aria-label="HappyGallery CI/CD 파이프라인 상세 보기"
-                >
-                    <DeliveryStack />
-                    CI/CD 파이프라인 상세 보기 →
-                </Link>
-            ) : (
-                <div className="case-answer">
-                    <p>{problem}</p>
-                    <ol>
-                        {steps.map((step) => (
-                            <li key={step.title}>
-                                <b>{step.title}</b>
-                                {step.description}
-                            </li>
-                        ))}
-                    </ol>
-                    <Link to={route + "?case=" + problemNumber + "#project-problems"}>
-                        {navigationLabel} 구현 상세 보기 <span aria-hidden="true">→</span>
-                    </Link>
-                </div>
-            )}
+            <ul className="case-answer">
+                {cases.map(({ title: label, text, project = "happygallery", target }) => (
+                    <li key={label}>
+                        <Link to={projectSummariesById[project].route + target}>
+                            <b>
+                                {label} <span aria-hidden="true">↗</span>
+                            </b>
+                            {text}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
         </details>
     )
 }

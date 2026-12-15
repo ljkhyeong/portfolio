@@ -8,7 +8,7 @@ import ProjectCaseStudy from "./ProjectCaseStudy"
 const renderWithRouter = (component) =>
     render(<MemoryRouter initialEntries={["/"]}>{component}</MemoryRouter>)
 
-test.each(["happygallery", "warrant", "defense"])(
+test.each(["happygallery", "warrant"])(
     "%s 상세는 담당과 확인 결과를 소개하고 대표 화면 다음에 문제 해결을 보여준다",
     (projectId) => {
         renderWithRouter(<ProjectCaseStudy projectId={projectId} />)
@@ -278,6 +278,9 @@ test("군사법 상세는 군사법원, 군검찰 및 군사경찰의 데이터 
 
     const problems = document.getElementById("project-problems")
 
+    expect(problems).toHaveTextContent("레거시 환경에서의 개발 경험")
+    expect(screen.queryByText("문제와 해결 방법")).toBeNull()
+    expect(screen.getByText(/폐쇄망에서 Java 8/)).toBeVisible()
     expect(problems).toHaveTextContent("CSRF 토큰을 WebSquare 공통 요청에 포함")
     expect(problems).toHaveTextContent("필터에서 차단")
     expect(problems).toHaveTextContent("업로드 권한과 파일 정보를 검증")
