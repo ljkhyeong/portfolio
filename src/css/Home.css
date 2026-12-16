@@ -287,6 +287,15 @@
     font-weight: 520;
     letter-spacing: -0.025em;
 }
+.landing-approach {
+    margin-top: 12px;
+    color: #135e4c;
+    font-size: clamp(16px, 1.4vw, 18px);
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
 .landing-copy {
     margin: 9px 0 34px;
     max-width: 56em;
