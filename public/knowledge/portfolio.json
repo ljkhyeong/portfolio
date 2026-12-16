@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:285a32599fba",
+  "sourceRevision": "sha256:e30b233f12da",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -476,20 +476,20 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:4a1b511fcd08",
+      "sourceRevision": "sha256:d46bee771630",
       "documentId": "knowledge_48e851349ec78365080b0225",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
       "serviceId": null,
       "documentType": "problem_solution",
-      "title": "OpenAPI와 TypeScript 클라이언트 변경 검증",
+      "title": "OpenAPI와 Orval로 API 클라이언트 자동 생성",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 백엔드 API가 바뀌어도 프론트엔드가 이전 요청 형식을 사용할 수 있습니다.\n\n해결 방법: Orval로 OpenAPI 명세에서 TypeScript 클라이언트를 생성합니다. CI에서 다시 생성한 뒤 저장소와 비교합니다.\n\n확인: npm run api:check가 변경된 파일과 새로 생성된 미추적 파일을 모두 검사하도록 구성했습니다.\n\n제약과 남은 작업: 명세와 생성 코드의 일치 여부를 검사합니다. 실제 API 응답과 화면 동작은 별도 테스트로 확인합니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 백엔드에서 요청이나 응답 형식을 바꿔도 프론트엔드의 타입과 호출 함수에 변경 사항이 빠질 수 있습니다.\n\n해결 방법: Spring Controller와 DTO에서 OpenAPI 명세를 생성합니다. Orval로 명세를 읽어 상품·예약 API 등의 요청·응답 타입과 호출 함수를 TypeScript로 생성합니다.\n\n확인: CI에서 verifyOpenApi로 백엔드 코드와 저장소의 명세를 대조합니다. 프론트엔드는 npm run api:check로 클라이언트를 다시 생성하고, 변경된 파일이나 커밋하지 않은 새 파일이 있으면 빌드를 중단합니다.\n\n제약과 남은 작업: 생성 코드가 최신이어도 화면에서 변경된 필드를 잘못 사용할 수 있습니다. 실제 응답과 화면 동작은 별도로 테스트합니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=19#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "4a1b511fcd0857545a3ff4860a6a62c7df70ff57df26c1ff3ec3e9ae36976f5a"
+      "sourceHash": "d46bee771630a844995984e5382cfd1e68d93e17d1903fad1f7add0ad35a4764"
     },
     {
       "schemaVersion": "1.0",

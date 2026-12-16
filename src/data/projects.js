@@ -68,7 +68,7 @@ const projects = [
             tradeoff:
                 "API와 Worker는 같은 이미지로 별도 실행합니다. API가 주문과 알림 요청을 저장하고, Worker가 알림 발송과 환불 복구를 맡습니다. 일부 JPA 매핑은 도메인 모듈에 유지했습니다.",
         },
-        featuredProblemNumbers: ["02", "04", "03", "05", "20", "21"],
+        featuredProblemNumbers: ["02", "04", "03", "05", "20", "21", "19"],
         delivery,
         operations: {
             monitoring:
@@ -383,15 +383,15 @@ const projects = [
             },
             {
                 number: "19",
-                title: "OpenAPI와 TypeScript 클라이언트 변경 검증",
+                title: "OpenAPI와 Orval로 API 클라이언트 자동 생성",
                 constraint:
-                    "백엔드 API가 바뀌어도 프론트엔드가 이전 요청 형식을 사용할 수 있습니다.",
+                    "백엔드에서 요청이나 응답 형식을 바꿔도 프론트엔드의 타입과 호출 함수에 변경 사항이 빠질 수 있습니다.",
                 decision:
-                    "Orval로 OpenAPI 명세에서 TypeScript 클라이언트를 생성합니다. CI에서 다시 생성한 뒤 저장소와 비교합니다.",
+                    "Spring Controller와 DTO에서 OpenAPI 명세를 생성합니다. Orval로 명세를 읽어 상품·예약 API 등의 요청·응답 타입과 호출 함수를 TypeScript로 생성합니다.",
                 validation:
-                    "npm run api:check가 변경된 파일과 새로 생성된 미추적 파일을 모두 검사하도록 구성했습니다.",
+                    "CI에서 verifyOpenApi로 백엔드 코드와 저장소의 명세를 대조합니다. 프론트엔드는 npm run api:check로 클라이언트를 다시 생성하고, 변경된 파일이나 커밋하지 않은 새 파일이 있으면 빌드를 중단합니다.",
                 boundary:
-                    "명세와 생성 코드의 일치 여부를 검사합니다. 실제 API 응답과 화면 동작은 별도 테스트로 확인합니다.",
+                    "생성 코드가 최신이어도 화면에서 변경된 필드를 잘못 사용할 수 있습니다. 실제 응답과 화면 동작은 별도로 테스트합니다.",
             },
             {
                 number: "20",

@@ -14,11 +14,15 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
     const rows = document.querySelectorAll(".case-question")
     expect(rows).toHaveLength(3)
     expect(rows[0].open).toBe(true)
+    expect(within(rows[0]).getByRole("link", { name: /OpenAPI · Orval/ })).toHaveAttribute(
+        "href",
+        "/projects/happygallery?case=19#project-problems",
+    )
     expect(screen.queryByText("군사법")).toBeNull()
     const groups = [
         [
             "프론트엔드",
-            ["?case=08#project-problems", "?case=17#project-problems", "?case=17#project-problems"],
+            ["?case=19#project-problems", "?case=08#project-problems", "?case=17#project-problems"],
         ],
         [
             "백엔드",

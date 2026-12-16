@@ -133,6 +133,9 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
     for (const term of [
         "비관적 락",
         "PESSIMISTIC_WRITE",
+        "OpenAPI와 Orval",
+        "verifyOpenApi",
+        "npm run api:check",
         "IDOR 방지",
         "CSRF 검증",
         "Rate Limiting",

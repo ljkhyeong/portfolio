@@ -11,21 +11,21 @@ export const homeHeroContent = {
 export const homeQuestions = [
     {
         topic: "프론트엔드",
-        title: "상품을 탐색할 때 불필요한 요청을 어떻게 줄였을까?",
+        title: "API 변경은 어떻게 반영하고 중복 요청은 어떻게 줄일까?",
         cases: [
+            {
+                title: "OpenAPI · Orval",
+                text: "API 명세로 타입과 호출 함수를 자동 생성하고 CI에서 변경 누락 검증",
+                target: "?case=19#project-problems",
+            },
             {
                 title: "첫 화면 · SSR",
                 text: "공개 상품 정보는 서버에서 HTML에 반영",
                 target: "?case=08#project-problems",
             },
             {
-                title: "상품 목록 · TanStack Query",
-                text: "필터별 조회 결과는 1분, 카테고리는 5분간 재사용",
-                target: "?case=17#project-problems",
-            },
-            {
-                title: "후기 · 커서 페이지네이션",
-                text: "더 보기를 누르면 다음 페이지의 후기만 요청",
+                title: "목록과 후기 · TanStack Query",
+                text: "상품 목록은 필터별로 캐싱하고 후기는 커서 페이지네이션으로 추가 조회",
                 target: "?case=17#project-problems",
             },
         ],
