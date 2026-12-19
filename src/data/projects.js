@@ -9,12 +9,16 @@ const delivery = {
     cache: "GitHub Actions Cache로 Gradle 의존성, npm 패키지와 Playwright의 Chromium을 재사용해 반복 다운로드를 줄였습니다. Docker Buildx에서 백엔드와 프론트엔드의 레이어 캐시를 분리했습니다. 프론트엔드 이미지 빌드 시 캐시가 적중하면 npm ci를 다시 실행하지 않아 빌드 시간을 줄일 수 있습니다.",
     cacheRun: "https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619",
     updates:
-        "Renovate는 의존성 취약점 알림에 따라 보안 업데이트 PR을 생성합니다. 매일 실행하는 Trivy 정기 검사에서 확인한 취약점은 자동 PR과 별도로 GitHub 이슈로 추적합니다.",
-    detail: "프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다.",
+        "Renovate로 보안 업데이트 PR을 자동 생성합니다. 매일 Trivy로 소스에 포함된 인증 정보와 배포 후보·GitOps 선언 이미지를 검사합니다. 취약점과 검사 오류는 별도 이슈로 관리합니다.",
+    detail: "PR에서 Dependency Review로 의존성 변경을 확인합니다. npm audit과 Trivy 이미지 검사를 포함한 필수 검사에 실패하면 게시를 중단합니다. Kubernetes 설정의 HIGH·CRITICAL 항목은 보고서로 남깁니다.",
+    release:
+        "운영 이미지마다 CycloneDX 형식의 SBOM을 생성해 90일간 보관합니다. 이미지 게시와 GitOps 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰지 않도록 합니다.",
+    regression:
+        "PR에서는 Playwright로 핵심 시나리오를 검사합니다. 매주 전체 E2E 테스트 후 테스트 DB를 별도 MySQL에 복원해 테이블과 Flyway 이력을 검증합니다.",
     compatibility:
         "이전 버전의 API와 Worker가 모두 종료된 후 사용하지 않는 DB 열을 제거합니다. CI에서 SQL 변경 범위와 순서를 검사하고, 배포 직전에는 Flyway 적용 이력과 실행 중인 앱·배치 버전을 대조합니다.",
     evidence:
-        "GitHub Actions 실행 기록에서 이미지 게시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 배포 결과는 Argo CD 동기화 상태와 배포 후 점검 결과로 확인합니다.",
+        "GitHub Actions에서 확인한 범위는 GitOps 브랜치 갱신까지입니다. 실제 배포는 Argo CD 동기화 상태와 Pod의 이미지, HTTPS 응답으로 확인합니다. 동기화 실패와 배포 지연은 Prometheus와 Alertmanager로 감시하도록 설정했습니다.",
 }
 
 const projects = [
@@ -235,9 +239,13 @@ const projects = [
                 title: "검증한 컨테이너 이미지의 GitOps 배포",
                 constraint:
                     "테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.",
-                decision: [delivery.summary, delivery.cache, delivery.detail, delivery.note].join(
-                    " ",
-                ),
+                decision: [
+                    delivery.summary,
+                    delivery.cache,
+                    delivery.detail,
+                    delivery.release,
+                    delivery.note,
+                ].join(" "),
                 validation: delivery.evidence,
                 boundary:
                     "GitHub Actions의 게시 성공만으로 Argo CD의 배포 완료를 판단할 수 없습니다.",

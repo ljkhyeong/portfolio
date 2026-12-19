@@ -242,7 +242,10 @@
     font-weight: 750;
     letter-spacing: -0.045em;
 }
-.home-brand svg,
+.home-brand img {
+    border-radius: 50%;
+    object-fit: cover;
+}
 .landing-role {
     color: var(--accent);
 }
@@ -531,8 +534,9 @@
         font-size: 18px;
         gap: 6px;
     }
-    .home-brand svg {
-        width: 27px;
+    .home-brand img {
+        width: 29px;
+        height: 29px;
     }
 
     .landing-intro {

@@ -136,6 +136,9 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
         "href",
         project.delivery.cacheRun,
     )
+    expect(diagram).toHaveTextContent("CycloneDX SBOM")
+    expect(pipeline).toHaveTextContent("테스트 DB")
+    expect(pipeline).toHaveTextContent("Dependency Review")
     expect(pipeline).toHaveTextContent("Trivy")
     expect(pipeline).not.toHaveTextContent(/IDOR|CSRF|Rate Limiting|Circuit Breaker/)
     const solutions = screen.getByRole("region", { name: "문제와 해결 방법" })

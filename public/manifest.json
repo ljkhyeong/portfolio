@@ -3,9 +3,9 @@
     "name": "임정규 | 백엔드 개발자",
     "icons": [
         {
-            "src": "favicon.svg",
-            "type": "image/svg+xml",
-            "sizes": "any",
+            "src": "github-profile.jpg",
+            "type": "image/jpeg",
+            "sizes": "280x280",
             "purpose": "any"
         }
     ],

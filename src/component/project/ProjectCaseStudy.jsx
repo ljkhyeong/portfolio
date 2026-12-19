@@ -184,17 +184,25 @@ const DeliverySection = ({ delivery }) => (
                     <a href={delivery.cacheRun}>이미지 빌드 로그에서 npm ci 캐시 적중 확인 ↗</a>
                 </p>
             </div>
+            <div>
+                <h3>보안 검사와 게시 조건</h3>
+                <p>{delivery.detail}</p>
+            </div>
+            <div>
+                <h3>SBOM 생성과 배포 순서 관리</h3>
+                <p>{delivery.release}</p>
+            </div>
+            <div id="project-compatibility">
+                <h3>롤링 배포와 DB 호환성</h3>
+                <p>{delivery.compatibility}</p>
+            </div>
             <div id="project-updates">
                 <h3>취약점 정기 검사와 자동 PR</h3>
                 <p>{delivery.updates}</p>
             </div>
             <div>
-                <h3>보안 검사와 게시 조건</h3>
-                <p>{delivery.detail}</p>
-            </div>
-            <div id="project-compatibility">
-                <h3>롤링 배포와 DB 호환성</h3>
-                <p>{delivery.compatibility}</p>
+                <h3>회귀 테스트와 DB 복원 검증</h3>
+                <p>{delivery.regression}</p>
             </div>
         </div>
         <p>{delivery.evidence}</p>

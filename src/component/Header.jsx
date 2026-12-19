@@ -23,10 +23,7 @@ const PdfLink = ({ fileName, children }) => (
 const Header = () => (
     <header className="home-header">
         <a className="home-brand" href="#top" aria-label={`${portfolioProfile.name} 소개`}>
-            <svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill="currentColor" />
-                <path d="M10 7h12v12a6 6 0 0 1-12 0" fill="none" stroke="white" strokeWidth="4" />
-            </svg>
+            <img src={assetPath("github-profile.jpg")} alt="" width="36" height="36" />
             {portfolioProfile.name}
         </a>
         <nav aria-label="포트폴리오 탐색">

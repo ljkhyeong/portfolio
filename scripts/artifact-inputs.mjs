@@ -28,6 +28,7 @@ const commonRenderSourceTargets = [
     "src/css/SectionHeading.css",
     "src/component/CareerSummary.jsx",
     "src/component/Header.jsx",
+    "public/github-profile.jpg",
     "src/component/HomeIntro.jsx",
     "src/component/PortfolioNavigation.jsx",
     "src/component/Projects.jsx",

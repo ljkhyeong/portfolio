@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/happygallery.png",
-    "sourceSha256": "8f2749b682eaac11fd35ccbd904f71ed4d8959e01305066e06446b121b35a925",
+    "sourceSha256": "d829730e238067a1c3586ccd401c0d4b404c3be50f1a806b743ec5fa419748d7",
     "artifactSha256": "4fdab0b21ab6befdcb80dd449be90bc45858959801435f821d848d2fdb06f2de",
     "renderer": {
         "id": "chrome",

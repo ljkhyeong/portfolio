@@ -113,7 +113,7 @@ const diagrams = {
                 height: 132,
                 tag: "Docker Buildx",
                 title: ["이미지 빌드와 검사"],
-                detail: ["백엔드 · 프론트엔드", "레이어 캐시 재사용", "Trivy 취약점 검사"],
+                detail: ["레이어 캐시 재사용", "Trivy 이미지 검사", "CycloneDX SBOM 생성"],
             },
             {
                 id: "publish",
