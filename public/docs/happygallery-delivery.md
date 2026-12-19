@@ -1,5 +1,13 @@
 # CI/CD 보안 검사와 의존성 업데이트
 
+## GitHub Actions Cache로 빌드 최적화
+
+Gradle 의존성은 `setup-gradle`, npm 패키지는 `setup-node`, 배포 설정 검사에 필요한 pip 패키지는 `setup-python`으로 캐시합니다. E2E 테스트에서는 `actions/cache`로 Playwright의 Chromium을 복원합니다. npm 캐시가 있어도 프론트엔드 테스트에서는 `npm ci`를 실행합니다.
+
+Docker Buildx는 GitHub Actions 캐시(`type=gha`)에 백엔드와 프론트엔드 레이어를 따로 저장합니다. 프론트엔드는 의존성 설치 후에 커밋 SHA를 주입합니다. 소스만 바뀌고 설치 레이어의 캐시가 남아 있으면 해당 레이어를 재사용합니다. OS 보안 업데이트는 매번 실행합니다.
+
+[CI 실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607)에서 Gradle, npm, Chromium 캐시 복원을 확인했습니다. [이미지 빌드 로그](https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619)에는 프론트엔드 빌드 단계의 `RUN npm ci`가 `CACHED`로 표시됩니다.
+
 ## Renovate와 Trivy의 역할
 
 Renovate는 의존성 업데이트 PR을 생성하도록 설정했습니다. 일반 업데이트에는 대기 기간을 두고, 심각도가 HIGH 또는 CRITICAL인 보안 수정에는 대기 기간을 적용하지 않습니다. 자동 병합 대상은 공식 봇이 만든 Gradle·npm의 1.0 이상 정식 버전 중 같은 마이너 버전의 보안 패치입니다. 변경 파일 범위와 필수 CI 검사를 모두 통과해야 합니다. 실제 자동 병합 성공 여부는 별도 확인이 필요합니다.

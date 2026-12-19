@@ -4,11 +4,13 @@ import { warrantPerformance, warrantPerformanceSummary, warrantTelecom } from ".
 const delivery = {
     title: "CI에서 검사한 이미지를 그대로 배포합니다.",
     summary:
-        "GitHub Actions에서 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
+        "GitHub Actions에서 의존성과 Docker 레이어를 캐시하고 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
     note: "GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.",
+    cache: "GitHub Actions Cache로 Gradle 의존성, npm 패키지와 Playwright의 Chromium을 재사용해 반복 다운로드를 줄였습니다. Docker Buildx에서 백엔드와 프론트엔드의 레이어 캐시를 분리했습니다. 프론트엔드 이미지 빌드 시 캐시가 적중하면 npm ci를 다시 실행하지 않아 빌드 시간을 줄일 수 있습니다.",
+    cacheRun: "https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619",
     updates:
         "Renovate는 의존성 취약점 알림에 따라 보안 업데이트 PR을 생성합니다. 매일 실행하는 Trivy 정기 검사에서 확인한 취약점은 자동 PR과 별도로 GitHub 이슈로 추적합니다.",
-    detail: "Gradle 의존성과 Docker 빌드 레이어는 재사용합니다. 프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다.",
+    detail: "프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다.",
     compatibility:
         "이전 버전의 API와 Worker가 모두 종료된 후 사용하지 않는 DB 열을 제거합니다. CI에서 SQL 변경 범위와 순서를 검사하고, 배포 직전에는 Flyway 적용 이력과 실행 중인 앱·배치 버전을 대조합니다.",
     evidence:
@@ -102,7 +104,7 @@ const projects = [
                 type: "운영 기록",
                 label: "CI/CD와 보안 업데이트",
                 href: "/docs/happygallery-delivery.md",
-                note: "Renovate, Trivy, GitHub Actions와 Argo CD의 역할과 배포 조건",
+                note: "GitHub Actions 캐시 적용 범위와 실행 기록, 보안 검사와 배포 조건",
             },
             {
                 type: "운영 기록",
@@ -233,7 +235,9 @@ const projects = [
                 title: "검증한 컨테이너 이미지의 GitOps 배포",
                 constraint:
                     "테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.",
-                decision: delivery.summary + " " + delivery.detail + " " + delivery.note,
+                decision: [delivery.summary, delivery.cache, delivery.detail, delivery.note].join(
+                    " ",
+                ),
                 validation: delivery.evidence,
                 boundary:
                     "GitHub Actions의 게시 성공만으로 Argo CD의 배포 완료를 판단할 수 없습니다.",
@@ -464,9 +468,9 @@ const projects = [
                 note: "테스트, 컨테이너 검사, 이미지 게시와 GitOps 브랜치 갱신 결과",
             },
             {
-                label: "CI/CD 개선 제안 · PR #210",
+                label: "CI/CD 개선 · PR #210",
                 href: "https://github.com/ljkhyeong/happyGallery/pull/210",
-                note: "Chromium 캐시, Kubernetes 설정 검사, 주간 복원 테스트와 Argo CD 경보를 추가한 변경안입니다. 2026년 12월 13일 기준 병합 전입니다.",
+                note: "Chromium 캐시와 Kubernetes 설정 검사 등을 추가한 PR로, 2026년 12월 15일 병합했습니다.",
             },
         ],
     },

@@ -81,7 +81,7 @@ const diagrams = {
     },
     delivery: {
         description:
-            "GitHub Actions에서 테스트와 컨테이너 검사를 병렬로 진행합니다. 모두 성공하면 검사한 이미지를 게시하고 GitOps 브랜치에 해시를 기록합니다. Argo CD가 해당 이미지를 k3s에 배포합니다.",
+            "GitHub Actions Cache에서 Gradle과 npm 캐시를 복원합니다. 테스트와 병렬로 Docker 레이어 캐시를 활용해 이미지를 빌드하고 Trivy로 검사합니다. 모두 성공하면 검사한 이미지를 게시하고 GitOps 브랜치에 해시를 기록합니다. Argo CD가 해당 이미지를 k3s에 배포합니다.",
         height: 312,
         zones: [],
         nodes: [
@@ -98,22 +98,22 @@ const diagrams = {
             {
                 id: "tests",
                 x: 182,
-                y: 18,
+                y: 10,
                 width: 185,
-                height: 116,
-                tag: "GitHub Actions",
+                height: 132,
+                tag: "GitHub Actions Cache",
                 title: ["코드와 설정 검사"],
-                detail: ["모듈 테스트, E2E", "npm audit, 배포 설정"],
+                detail: ["Gradle · npm 캐시", "모듈 테스트 · E2E", "npm audit · 배포 설정"],
             },
             {
                 id: "scan",
                 x: 182,
-                y: 174,
+                y: 166,
                 width: 185,
-                height: 116,
-                tag: "GitHub Actions",
+                height: 132,
+                tag: "Docker Buildx",
                 title: ["이미지 빌드와 검사"],
-                detail: ["백엔드, 프론트엔드", "Trivy 취약점 검사"],
+                detail: ["백엔드 · 프론트엔드", "레이어 캐시 재사용", "Trivy 취약점 검사"],
             },
             {
                 id: "publish",
@@ -444,7 +444,7 @@ const PortfolioFlowDiagram = ({ variant, copy }) => {
                 role="region"
                 aria-label={`${diagram.title} 가로 스크롤 영역`}
                 tabIndex={0}
-                ref={viewportRef}
+                ref={variant === "delivery" ? undefined : viewportRef}
             >
                 <svg
                     className="editorial-diagram__canvas portfolio-flow__canvas"

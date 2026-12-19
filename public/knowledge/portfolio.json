@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:e30b233f12da",
+  "sourceRevision": "sha256:a0785da9485b",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -255,7 +255,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:f370b45f2d3e",
+      "sourceRevision": "sha256:f910e6d1495a",
       "documentId": "knowledge_8e970dc149d8519c21387964",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -263,12 +263,12 @@
       "documentType": "problem_solution",
       "title": "검증한 컨테이너 이미지의 GitOps 배포",
       "heading": "문제와 해결 방법",
-      "content": "프로젝트: HappyGallery\n\n문제: 테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.\n\n해결 방법: GitHub Actions에서 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다. Gradle 의존성과 Docker 빌드 레이어는 재사용합니다. 프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다. GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.\n\n확인: GitHub Actions 실행 기록에서 이미지 게시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 배포 결과는 Argo CD 동기화 상태와 배포 후 점검 결과로 확인합니다.\n\n제약과 남은 작업: GitHub Actions의 게시 성공만으로 Argo CD의 배포 완료를 판단할 수 없습니다.",
+      "content": "프로젝트: HappyGallery\n\n문제: 테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.\n\n해결 방법: GitHub Actions에서 의존성과 Docker 레이어를 캐시하고 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다. GitHub Actions Cache로 Gradle 의존성, npm 패키지와 Playwright의 Chromium을 재사용해 반복 다운로드를 줄였습니다. Docker Buildx에서 백엔드와 프론트엔드의 레이어 캐시를 분리했습니다. 프론트엔드 이미지 빌드 시 캐시가 적중하면 npm ci를 다시 실행하지 않아 빌드 시간을 줄일 수 있습니다. 프론트엔드 의존성은 npm audit으로, 백엔드와 프론트엔드 이미지는 Trivy로 검사합니다. 필수 검사에 실패하면 이미지 게시와 GitOps 브랜치 갱신을 중단합니다. GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.\n\n확인: GitHub Actions 실행 기록에서 이미지 게시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 배포 결과는 Argo CD 동기화 상태와 배포 후 점검 결과로 확인합니다.\n\n제약과 남은 작업: GitHub Actions의 게시 성공만으로 Argo CD의 배포 완료를 판단할 수 없습니다.",
       "sourceUrl": "https://ljkportfolio.netlify.app/projects/happygallery?case=06#project-problems",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
-      "sourceHash": "f370b45f2d3ebdb72ece9b02650a7a722f9249a07a084dc7e705da2c556a0e01"
+      "sourceHash": "f910e6d1495a68b785b90754a8b3ea1a7012aec81196747c4e982b80c3192f0a"
     },
     {
       "schemaVersion": "1.0",
@@ -595,7 +595,7 @@
     },
     {
       "schemaVersion": "1.0",
-      "sourceRevision": "sha256:9eb07b0d755b",
+      "sourceRevision": "sha256:a567fdeb54b7",
       "documentId": "knowledge_2ba4ac41d5e94caaefbd7048",
       "projectId": "happygallery",
       "projectName": "HappyGallery",
@@ -603,12 +603,12 @@
       "documentType": "representative_document",
       "title": "CI/CD와 보안 업데이트",
       "heading": "운영 기록",
-      "content": "# CI/CD 보안 검사와 의존성 업데이트\n\n## Renovate와 Trivy의 역할\n\nRenovate는 의존성 업데이트 PR을 생성하도록 설정했습니다. 일반 업데이트에는 대기 기간을 두고, 심각도가 HIGH 또는 CRITICAL인 보안 수정에는 대기 기간을 적용하지 않습니다. 자동 병합 대상은 공식 봇이 만든 Gradle·npm의 1.0 이상 정식 버전 중 같은 마이너 버전의 보안 패치입니다. 변경 파일 범위와 필수 CI 검사를 모두 통과해야 합니다. 실제 자동 병합 성공 여부는 별도 확인이 필요합니다.\n\nPR에서 Dependency Review로 변경된 의존성을 확인합니다. npm audit은 프론트엔드 의존성을, Trivy는 앱과 프론트엔드 컨테이너 이미지를 검사합니다. Trivy가 발견한 취약점에 대응하는 Renovate PR이 항상 생성되지는 않습니다. 정기 이미지 검사에서는 발견된 취약점과 검사 자체의 오류를 구분해 GitHub 이슈로 추적합니다.\n\n## GitHub Actions와 Argo CD의 역할\n\n새 커밋이 들어오면 이전 검증은 취소할 수 있지만 진행 중인 이미지 게시와 GitOps 갱신은 중간에 취소하지 않습니다. 필수 검사를 통과한 이미지를 같은 실행에서 가져와 재빌드 없이 게시합니다. 배포할 이미지의 해시를 GitOps 브랜치에 기록하면 Argo CD가 k3s에 반영합니다.\n\n[실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/48945298770)에서 확인한 범위는 이미지 게시와 GitOps 브랜치 갱신까지입니다. 실제 운영 반영은 Argo CD의 동기화 및 리소스 상태, 배포 후 이미지와 공개 경로 검사 결과로 확인합니다.\n\n[업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/7379a366/deploy/k3s/dependency-updates.md) · [CI/CD 구성](https://github.com/ljkhyeong/happyGallery/blob/7379a366/deploy/k3s/cicd.md)",
+      "content": "# CI/CD 보안 검사와 의존성 업데이트\n\n## GitHub Actions Cache로 빌드 최적화\n\nGradle 의존성은 `setup-gradle`, npm 패키지는 `setup-node`, 배포 설정 검사에 필요한 pip 패키지는 `setup-python`으로 캐시합니다. E2E 테스트에서는 `actions/cache`로 Playwright의 Chromium을 복원합니다. npm 캐시가 있어도 프론트엔드 테스트에서는 `npm ci`를 실행합니다.\n\nDocker Buildx는 GitHub Actions 캐시(`type=gha`)에 백엔드와 프론트엔드 레이어를 따로 저장합니다. 프론트엔드는 의존성 설치 후에 커밋 SHA를 주입합니다. 소스만 바뀌고 설치 레이어의 캐시가 남아 있으면 해당 레이어를 재사용합니다. OS 보안 업데이트는 매번 실행합니다.\n\n[CI 실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607)에서 Gradle, npm, Chromium 캐시 복원을 확인했습니다. [이미지 빌드 로그](https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619)에는 프론트엔드 빌드 단계의 `RUN npm ci`가 `CACHED`로 표시됩니다.\n\n## Renovate와 Trivy의 역할\n\nRenovate는 의존성 업데이트 PR을 생성하도록 설정했습니다. 일반 업데이트에는 대기 기간을 두고, 심각도가 HIGH 또는 CRITICAL인 보안 수정에는 대기 기간을 적용하지 않습니다. 자동 병합 대상은 공식 봇이 만든 Gradle·npm의 1.0 이상 정식 버전 중 같은 마이너 버전의 보안 패치입니다. 변경 파일 범위와 필수 CI 검사를 모두 통과해야 합니다. 실제 자동 병합 성공 여부는 별도 확인이 필요합니다.\n\nPR에서 Dependency Review로 변경된 의존성을 확인합니다. npm audit은 프론트엔드 의존성을, Trivy는 앱과 프론트엔드 컨테이너 이미지를 검사합니다. Trivy가 발견한 취약점에 대응하는 Renovate PR이 항상 생성되지는 않습니다. 정기 이미지 검사에서는 발견된 취약점과 검사 자체의 오류를 구분해 GitHub 이슈로 추적합니다.\n\n## GitHub Actions와 Argo CD의 역할\n\n새 커밋이 들어오면 이전 검증은 취소할 수 있지만 진행 중인 이미지 게시와 GitOps 갱신은 중간에 취소하지 않습니다. 필수 검사를 통과한 이미지를 같은 실행에서 가져와 재빌드 없이 게시합니다. 배포할 이미지의 해시를 GitOps 브랜치에 기록하면 Argo CD가 k3s에 반영합니다.\n\n[실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/48945298770)에서 확인한 범위는 이미지 게시와 GitOps 브랜치 갱신까지입니다. 실제 운영 반영은 Argo CD의 동기화 및 리소스 상태, 배포 후 이미지와 공개 경로 검사 결과로 확인합니다.\n\n[업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/7379a366/deploy/k3s/dependency-updates.md) · [CI/CD 구성](https://github.com/ljkhyeong/happyGallery/blob/7379a366/deploy/k3s/cicd.md)",
       "sourceUrl": "https://ljkportfolio.netlify.app/docs/happygallery-delivery.md",
       "route": "/projects/happygallery",
       "visibility": "public",
       "evidenceLevel": "public_document",
-      "sourceHash": "9eb07b0d755b9a4e507f104b00d0a9a52489d6537c0993cea15e043518a472ce"
+      "sourceHash": "a567fdeb54b761afe493a03cede9a0228cfb959842da81575954d4f0b6b00c75"
     },
     {
       "schemaVersion": "1.0",

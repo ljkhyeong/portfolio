@@ -177,6 +177,13 @@ const DeliverySection = ({ delivery }) => (
         </div>
         <PortfolioFlowDiagram variant="delivery" copy={delivery} />
         <div className="case-notes">
+            <div id="project-cache">
+                <h3>GitHub Actions Cache로 빌드 최적화</h3>
+                <p>{delivery.cache}</p>
+                <p>
+                    <a href={delivery.cacheRun}>이미지 빌드 로그에서 npm ci 캐시 적중 확인 ↗</a>
+                </p>
+            </div>
             <div id="project-updates">
                 <h3>취약점 정기 검사와 자동 PR</h3>
                 <p>{delivery.updates}</p>

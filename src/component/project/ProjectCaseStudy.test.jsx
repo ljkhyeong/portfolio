@@ -127,6 +127,15 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
     )
     const pipeline = screen.getByRole("region", { name: "CI/CD 파이프라인" })
     expect(within(pipeline).getByRole("img")).toHaveTextContent("Argo CD")
+    const diagram = within(pipeline).getByRole("img")
+    expect(diagram).toHaveTextContent("Gradle · npm 캐시")
+    expect(diagram).toHaveTextContent("레이어 캐시 재사용")
+    expect(pipeline).toHaveTextContent("GitHub Actions Cache")
+    expect(pipeline).toHaveTextContent("Playwright")
+    expect(within(pipeline).getByRole("link", { name: /npm ci/ })).toHaveAttribute(
+        "href",
+        project.delivery.cacheRun,
+    )
     expect(pipeline).toHaveTextContent("Trivy")
     expect(pipeline).not.toHaveTextContent(/IDOR|CSRF|Rate Limiting|Circuit Breaker/)
     const solutions = screen.getByRole("region", { name: "문제와 해결 방법" })
