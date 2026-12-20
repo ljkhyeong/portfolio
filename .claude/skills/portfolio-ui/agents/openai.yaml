@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · 화면 구현"
+    short_description: "React 화면 구조와 CSS 반응형 배치, 키보드 접근성 개선"
+    default_prompt: "$portfolio-ui 스킬로 지정한 화면의 반응형 배치를 수정하고 모바일과 키보드 탐색을 확인해줘."

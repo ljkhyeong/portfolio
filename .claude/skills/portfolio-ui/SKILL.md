@@ -1,6 +1,6 @@
 ---
 name: portfolio-ui
-description: 포트폴리오의 React 화면 구성, CSS, 반응형 배치와 키보드 접근성을 수정한다. 캡처나 화면 점검만 필요하면 portfolio-visual-check를 사용한다.
+description: 포트폴리오 React 화면 구성, CSS, 반응형 레이아웃이나 키보드 접근성을 수정한다. SVG 내부 배치 수정과 브라우저 점검만 하는 작업은 제외한다.
 ---
 
 # 화면 구성과 스타일

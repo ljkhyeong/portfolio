@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · 프로젝트 현행화"
+    short_description: "원본 저장소와 구현·운영 근거 대조 후 프로젝트 소개 갱신"
+    default_prompt: "$portfolio-project-refresh 스킬로 원본 변경을 대조해 프로젝트 요약과 상세에 반영하고 운영 여부가 불분명한 항목을 알려줘."

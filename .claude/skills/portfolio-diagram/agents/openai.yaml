@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · SVG 도식"
+    short_description: "프로젝트 상세와 검색 화면의 React SVG 구조도 및 흐름도 수정"
+    default_prompt: "$portfolio-diagram 스킬로 요청한 처리 흐름을 SVG 도식에 반영하고 연결선과 라벨 겹침을 확인해줘."

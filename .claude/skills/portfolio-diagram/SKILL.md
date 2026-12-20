@@ -1,6 +1,6 @@
 ---
 name: portfolio-diagram
-description: 포트폴리오 상세 및 검색 화면의 React SVG 구조도와 흐름도를 추가하거나 노드, 연결선, 라벨 겹침을 수정한다. 일반 설명용 그림은 제외한다.
+description: 포트폴리오 상세·검색 화면의 React SVG 도식을 만들거나 노드, 연결선, 라벨 배치를 수정한다. 라벨 문구만 다듬거나 기존 도식을 검사할 때는 제외한다.
 ---
 
 # React SVG 도식

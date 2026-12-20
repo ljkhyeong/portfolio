@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · 브라우저 검증"
+    short_description: "실제 화면 캡처와 반응형 배치, SVG 넘침 및 글자 대비 확인"
+    default_prompt: "$portfolio-visual-check 스킬로 대상 화면을 데스크톱과 모바일에서 확인하고 화면 폭별 결과와 캡처 경로를 알려줘."

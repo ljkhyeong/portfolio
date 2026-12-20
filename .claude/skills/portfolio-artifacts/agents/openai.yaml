@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · 배포 산출물"
+    short_description: "PDF·OG 이미지·글꼴·사이트맵과 검색 자료 생성 및 검사"
+    default_prompt: "$portfolio-artifacts 스킬로 변경한 파일이 영향을 주는 산출물을 찾아 필요한 것만 갱신하고 검사해줘."

@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · 문서 검색"
+    short_description: "공개 검색 자료 선정과 브라우저 검색, 검색 API 및 RAG 품질 검증"
+    default_prompt: "$portfolio-knowledge-search 스킬로 질문에 맞는 공개 문서가 검색되는지 확인하고 검색 결과와 답변 품질을 구분해 보고해줘."

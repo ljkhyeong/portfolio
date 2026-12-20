@@ -1,6 +1,6 @@
 ---
 name: portfolio-artifacts
-description: 포트폴리오와 경력기술서 PDF, OG 이미지, 글꼴, 사이트맵, 검색 JSON 및 경로별 메타 HTML을 생성하거나 검사 실패를 진단한다. 검색 대상과 순위 변경은 portfolio-knowledge-search에서 다룬다.
+description: 포트폴리오 PDF, OG 이미지, 글꼴, 사이트맵, 검색 JSON이나 경로별 메타 HTML을 생성하거나 검사 오류를 진단한다. 검색 문서 선정과 순위 조정은 제외한다.
 ---
 
 # 산출물 갱신

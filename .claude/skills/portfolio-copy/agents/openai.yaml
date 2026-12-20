@@ -1,0 +1,4 @@
+interface:
+    display_name: "포트폴리오 · 문구 검토"
+    short_description: "소개와 경력기술서, 프로젝트 사례의 한국어 표현 검토 및 수정"
+    default_prompt: "$portfolio-copy 스킬로 담당 업무와 검증 조건이 드러나도록 지정한 문구를 다듬어줘."

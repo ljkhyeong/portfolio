@@ -1,6 +1,6 @@
 ---
 name: portfolio-knowledge-search
-description: 포트폴리오 공개 문서 선정, 브라우저 검색, Spring Boot 검색 API, RAG 답변, 색인과 품질 평가에 사용한다. 생성 파일의 최신 여부만 확인할 때는 portfolio-artifacts를 사용한다.
+description: 포트폴리오 공개 검색 문서 선정, 브라우저 검색, Spring Boot 검색 API, RAG 답변, 색인과 검색 품질 평가에 사용한다. 검색 JSON만 다시 생성할 때는 제외한다.
 ---
 
 # 공개 문서 검색과 AI 답변
