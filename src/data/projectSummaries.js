@@ -1,4 +1,4 @@
-import { warrantTelecom } from "./warrantEvidence.js"
+import { warrantOperation, warrantTelecom } from "./warrantEvidence.js"
 export const projectSummaries = [
     {
         id: "warrant",
@@ -14,14 +14,14 @@ export const projectSummaries = [
         eyebrow: "BEINTECH / LG CNS 컨소시엄 / 해양경찰 KICS 전자영장 연계",
         homeSummary:
             "해양경찰 KICS의 통신사실확인자료 요청 화면과 연계 API, 배치를 개선했습니다. 별정통신사 연계에서는 요청 발송과 실패 건 재처리를 구현하고, 회신 배치 담당자와 파일 수신 및 DB 갱신 규칙을 공유했습니다.",
-        summary: `해양경찰 KICS의 업무 화면과 연계 API, 배치를 개발하고 통신 3사와 EAI/SFTP 방식으로 자료를 주고받도록 구현했습니다. ${warrantTelecom.design}`,
+        summary: `해양경찰 KICS의 업무 화면과 연계 API, 배치를 개발하고 통신 3사와 EAI/SFTP 방식으로 자료를 주고받도록 구현했습니다. ${warrantTelecom.design} ${warrantOperation.telecom}`,
         homeStory:
             "이중화 연계 서버에서 SKIP LOCKED로 중복 실행을 막았습니다. 외부 API는 트랜잭션 밖에서 호출하고, 중단된 작업은 설정한 시간이 지나면 재처리합니다.",
         period: "2026.03.24 — 현재",
         route: "/projects/e-warrant",
         tags: ["Java 11", "Spring Boot 2.6", "Spring Batch", "Oracle Database", "WebSquare"],
         visual: "warrant",
-        stage: "운영 중",
+        stage: warrantOperation.stage,
         visibility: "담당 구현과 테스트 요약 공개",
     },
     {

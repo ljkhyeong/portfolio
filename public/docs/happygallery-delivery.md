@@ -20,13 +20,13 @@ PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과
 
 -   백엔드는 모듈별 테스트와 OpenAPI 명세 검증을 실행합니다. 프론트엔드는 단위 테스트, 린트, Orval 생성 코드 검증과 빌드를 진행합니다. Playwright로 주요 사용자 흐름을 확인합니다.
 -   Kubernetes 매니페스트와 CSP를 검증합니다. Trivy의 Kubernetes 설정 검사에서 나온 HIGH·CRITICAL 항목은 7일간 보고서로 보관하며, 해당 발견만으로 배포를 차단하지 않습니다.
--   앱과 프론트엔드 이미지에서 Trivy로 OS·라이브러리 취약점과 인증 정보 노출을 검사합니다. 두 이미지가 모두 통과해야 게시할 수 있습니다.
+-   앱과 프론트엔드 이미지에서 Trivy로 OS·라이브러리 취약점과 인증 정보 노출을 검사합니다. 두 이미지가 모두 통과해야 GHCR에 푸시할 수 있습니다.
 
 ## 검증한 이미지의 GitOps 배포
 
-운영 이미지마다 CycloneDX 형식의 소프트웨어 구성 명세서(SBOM)를 만들어 90일간 보관합니다. 검사한 이미지는 GitHub Actions 아티팩트로 전달합니다. 전체 CI가 통과하고 배포가 활성화돼 있으면 같은 실행에서 보관한 이미지를 다시 빌드하지 않고 GHCR에 게시합니다.
+운영 이미지마다 CycloneDX 형식의 소프트웨어 구성 명세서(SBOM)를 만들어 90일간 보관합니다. 검사한 이미지는 GitHub Actions 아티팩트로 전달합니다. 전체 CI가 통과하고 배포가 활성화돼 있으면 같은 실행에서 보관한 이미지를 다시 빌드하지 않고 GHCR에 푸시합니다.
 
-이미지 게시와 GitOps 브랜치 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰는 것을 막습니다. GitOps 브랜치에 이미지 digest를 기록하면 Argo CD가 k3s에 반영합니다. [롤링 배포 중 호환성 검사](./happygallery-rolling.md)에서는 이전 API와 Worker가 사용 중인 DB 컬럼을 먼저 삭제하지 않도록 합니다.
+이미지 푸시와 GitOps 브랜치 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰는 것을 막습니다. GitOps 브랜치에 이미지 digest를 기록하면 Argo CD가 k3s에 반영합니다. [롤링 배포 중 호환성 검사](./happygallery-rolling.md)에서는 이전 API와 Worker가 사용 중인 DB 컬럼을 먼저 삭제하지 않도록 합니다.
 
 ## 정기 검사와 장애 대응
 
@@ -37,6 +37,6 @@ PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과
 
 Prometheus로 Argo CD 동기화 실패, 상태 수집 누락과 배포 지연을 감시하고 Alertmanager로 경보를 전달하도록 구성했습니다.
 
-[실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/48945298770)에서 확인한 범위는 이미지 게시와 GitOps 브랜치 갱신까지입니다. 실제 운영 반영은 Argo CD의 동기화 및 리소스 상태, 배포 후 이미지와 공개 경로 검사 결과로 확인합니다.
+[실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/48945298770)에서 확인한 범위는 이미지 푸시와 GitOps 브랜치 갱신까지입니다. 실제 운영 반영은 Argo CD의 동기화 및 리소스 상태, 배포 후 이미지와 공개 경로 검사 결과로 확인합니다.
 
 [업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/f998276ce7571f131e4dcf6ffe8dd739b820a333/deploy/k3s/dependency-updates.md) · [CI/CD 구성](https://github.com/ljkhyeong/happyGallery/blob/f998276ce7571f131e4dcf6ffe8dd739b820a333/deploy/k3s/cicd.md)

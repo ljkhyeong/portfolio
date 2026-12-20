@@ -1,6 +1,6 @@
 import { careers, portfolioProfile } from "./profile.js"
 import { projectSummariesById } from "./projectSummaries.js"
-import { warrantPerformanceSummary, warrantTelecom } from "./warrantEvidence.js"
+import { warrantOperation, warrantPerformanceSummary, warrantTelecom } from "./warrantEvidence.js"
 
 // 공개용 경력기술서의 원문. 기간과 성능 조건은 기존 포트폴리오 데이터를 참조한다.
 export const careerStatement = {
@@ -20,11 +20,11 @@ export const careerStatement = {
                 },
                 {
                     title: "별정통신사 연계 단독 분석·설계",
-                    text: `${warrantTelecom.design} ${warrantTelecom.delivery}`,
+                    text: `${warrantTelecom.design} ${warrantTelecom.delivery} ${warrantOperation.telecom}`,
                 },
                 {
                     title: "이중화 서버의 작업 선점과 트랜잭션 분리",
-                    text: "프로세스 내부 잠금으로는 서버 간 동시 실행을 막을 수 없어 Oracle의 FOR UPDATE SKIP LOCKED로 작업을 선점하고 처리 상태를 저장했습니다. 외부 API는 트랜잭션 밖에서 호출하고 결과를 별도 트랜잭션에 반영했습니다.",
+                    text: "서버 두 대가 같은 요청을 처리하지 않도록 Oracle의 FOR UPDATE SKIP LOCKED로 다른 서버가 잠근 행을 건너뛰고 처리할 요청만 선점했습니다. 외부 API는 트랜잭션 밖에서 호출하고 결과를 별도 트랜잭션에 반영했습니다.",
                     verification: `성능 검증: ${warrantPerformanceSummary}`,
                 },
                 {
@@ -47,7 +47,7 @@ export const careerStatement = {
                 },
                 {
                     title: "상태 변경 요청 검증과 대용량 파일 업로드",
-                    text: "WebSquare의 상태 변경 요청에 CSRF 토큰을 포함하고 서버 필터에서 누락·불일치를 차단했습니다. 대용량 파일은 서버가 권한과 파일 정보를 검증해 Presigned URL을 발급하고 브라우저가 저장소로 직접 전송하도록 구현했습니다.",
+                    text: "WebSquare의 상태 변경 요청에 CSRF 토큰을 포함하고 토큰이 없거나 일치하지 않으면 서버 필터에서 요청을 차단했습니다. 대용량 파일은 서버가 권한과 파일 정보를 검증해 Presigned URL을 발급하고 브라우저가 저장소로 직접 전송하도록 구현했습니다.",
                 },
             ],
         },
@@ -63,32 +63,32 @@ export const careerStatement = {
                     text: "주문 ID로 승인 여부를 확인하고 승인 후 처리가 중단되면 저장한 요청으로 복구합니다. 주문을 생성할 수 없으면 보상 환불을 요청합니다. 환불은 결제 키로 취소 내역을 조회해 요청별 UUID와 금액을 대조합니다. 모의 결제사로 중복 요청을 검증했습니다.",
                 },
                 {
-                    title: "동시 예약과 주문의 정합성",
-                    text: "예약 슬롯과 상품 재고에 비관적 잠금을 적용하고 잠금 순서를 고정했습니다. 남은 자리와 재고가 각각 1개일 때 동시에 요청해 한 건만 성공하는지 통합 테스트로 확인했습니다.",
+                    title: "비관적 락으로 초과 예약과 초과 판매 방지",
+                    text: "예약 시간대와 상품 재고에 비관적 락을 걸고, 여러 상품을 주문할 때는 ID 순으로 락을 걸어 데드락 위험을 줄였습니다. 잔여석과 재고가 각각 1개일 때 동시 요청 중 1건만 성공하는지 통합 테스트했습니다.",
                 },
                 {
                     title: "Outbox와 Worker를 통한 알림 처리",
-                    text: "주문과 알림 요청을 같은 트랜잭션에 저장합니다. Worker는 알림톡과 대체 SMS 대기열에 모두 자리를 확보한 뒤 Outbox 작업을 선점합니다. 한쪽이 포화되면 확보한 자리를 반환하고 시도 횟수를 소모하지 않습니다.",
+                    text: "주문과 알림 요청을 같은 트랜잭션에 저장합니다. Worker는 알림톡과 대체 SMS 발송 큐에 모두 여유가 있을 때만 Outbox에서 작업을 가져옵니다. 한쪽이라도 가득 차면 재시도 횟수를 늘리지 않고 다음 주기에 처리합니다.",
                 },
                 {
                     title: "개인정보 암호화와 전화번호 검색",
                     text: "전화번호와 주소를 AES-GCM으로 암호화하고 전화번호 일치 검색에는 HMAC 블라인드 인덱스를 사용했습니다.",
                 },
                 {
-                    title: "취약점 검사와 배포 자동화",
-                    text: "GitHub Actions에서 테스트와 Trivy 이미지 검사를 병렬로 실행합니다. 필수 검사를 통과한 이미지를 재빌드 없이 게시하고 GitOps 브랜치에 이미지 해시를 기록합니다. Argo CD가 해당 버전을 k3s에 배포하도록 구성했습니다.",
+                    title: "CI/CD 파이프라인에 취약점 검사 적용",
+                    text: "GitHub Actions에서 테스트와 Trivy 이미지 검사를 병렬로 실행합니다. 필수 검사를 통과한 이미지를 다시 빌드하지 않고 GHCR에 푸시한 뒤 GitOps 브랜치에 이미지 해시를 기록합니다. Argo CD가 해당 버전을 k3s에 배포하도록 구성했습니다.",
                 },
                 {
                     title: "롤링 배포 중 DB 호환성 검증",
-                    text: "구버전과 신버전이 공존하는 동안 기존 열을 유지하도록 스키마 변경을 단계별로 분리했습니다. CI에서 SQL 변경 범위와 순서를 검사하고 배포 직전에는 Flyway 적용 이력과 실행 중인 API·Worker 버전을 대조합니다.",
+                    text: "구버전과 신버전이 함께 실행되는 동안에는 DROP COLUMN을 실행하지 않도록 스키마 변경을 단계별로 분리했습니다. CI에서 SQL 변경 범위와 순서를 검사하고 배포 직전에는 Flyway 적용 이력과 실행 중인 API·Worker 버전을 대조합니다.",
                 },
                 {
                     title: "배포 중 지표 갱신 지연 경보 대응",
-                    text: "배포 중 업무 배치를 중단하면 미처리 작업 지표 갱신까지 중단돼 경보가 발생했습니다. 업무 배치에는 잠금을 유지하고 조회 전용 지표 수집을 분리했습니다. 경보 재발 여부는 운영 환경에서 추가 확인이 필요합니다.",
+                    text: "배포 중 업무 배치를 중단하면 미처리 작업 지표 갱신까지 중단돼 경보가 발생했습니다. 배포 중에는 업무 배치만 멈추고 지표 수집은 계속 실행하도록 분리했습니다. 경보 재발 여부는 운영 환경에서 추가 확인이 필요합니다.",
                 },
             ],
             verification:
-                "GitHub Actions에서 이미지 게시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 Toss·NHN·네이버 계정 연동은 확인하지 않았습니다.",
+                "GitHub Actions에서 이미지 푸시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 Toss·NHN·네이버 계정 연동은 확인하지 않았습니다.",
         },
     ],
 }

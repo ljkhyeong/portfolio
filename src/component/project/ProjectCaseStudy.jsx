@@ -185,7 +185,7 @@ const DeliverySection = ({ delivery }) => (
                 </p>
             </div>
             <div>
-                <h3>보안 검사와 게시 조건</h3>
+                <h3>보안 검사와 이미지 푸시 조건</h3>
                 <p>{delivery.detail}</p>
             </div>
             <div>

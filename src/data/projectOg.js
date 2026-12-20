@@ -1,9 +1,11 @@
+import { warrantOperation } from "./warrantEvidence.js"
+
 export const projectOgCards = [
     {
         id: "e-warrant",
         route: "/projects/e-warrant",
         title: ["전송형", "전자영장 시스템"],
-        category: "경력 프로젝트 / LG CNS 컨소시엄 / 5개 기관 연계 / 운영 중",
+        category: `LG CNS 컨소시엄 / 5개 기관 연계 / ${warrantOperation.stage}`,
         description: "별정통신사 연계 규약을 분석해\nDB 테이블과 발송·회신 구조를 설계했습니다.",
         caption: "해양경찰 KICS와 전자영장 시스템",
         steps: [

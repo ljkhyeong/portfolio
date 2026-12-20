@@ -15,7 +15,7 @@ const featuredProblems = {
     },
     warrant: {
         problemNumber: "04",
-        problem: "두 서버가 같은 요청을 가져가지 않도록 DB에서 처리할 작업을 먼저 선점했습니다.",
+        problem: "두 서버가 같은 요청을 처리하지 않도록 DB에서 처리할 요청을 선점했습니다.",
         steps: [
             {
                 title: "처리 대상 선점",
@@ -24,7 +24,7 @@ const featuredProblems = {
             { title: "외부 API 호출", description: "DB 트랜잭션 밖에서 실행" },
             {
                 title: "완료 또는 재처리",
-                description: "완료된 작업은 상태 초기화, 기한이 지난 작업은 다시 대기",
+                description: "완료 시 상태 초기화, 제한 시간 초과 시 대기 상태로 변경",
             },
         ],
     },

@@ -84,7 +84,7 @@
         "question": "Trivy로 검사한 컨테이너 이미지를 Argo CD로 어떻게 배포하나요?",
         "projectId": "happygallery",
         "titleIncludes": "GitOps 배포",
-        "criteria": "검사한 이미지의 게시와 GitOps 브랜치 갱신, Argo CD 배포를 구분한다."
+        "criteria": "검사한 이미지의 GHCR 푸시와 GitOps 브랜치 갱신, Argo CD 배포를 구분한다."
     },
     {
         "id": "telecom-design",
@@ -119,7 +119,7 @@
         "question": "Worker가 알림 발송 전에 대기열이 가득 차면 어떻게 하나요?",
         "projectId": "happygallery",
         "titleIncludes": "미전송 알림",
-        "criteria": "DB 선점 전에 용량을 확보하고 포화 시 시도 횟수를 쓰지 않는다."
+        "criteria": "작업을 가져오기 전에 두 발송 큐에 공간을 확보하고, 큐가 가득 차면 재시도 횟수를 늘리지 않는다."
     },
     {
         "id": "list",
