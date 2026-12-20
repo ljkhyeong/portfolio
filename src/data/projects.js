@@ -2,14 +2,14 @@ import { projectSummaries, projectSummariesById } from "./projectSummaries"
 import { warrantPerformance, warrantPerformanceSummary, warrantTelecom } from "./warrantEvidence"
 
 const delivery = {
-    title: "CI에서 검사한 이미지를 그대로 배포합니다.",
+    title: "앱 이미지만 변경한 배포에 자동 롤백을 적용했습니다.",
     summary:
-        "GitHub Actions에서 의존성과 Docker 레이어를 캐시하고 테스트와 이미지 검사를 병렬로 실행합니다. 필수 검사를 모두 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 푸시합니다.",
-    note: "GitOps 브랜치에 이미지의 고유 해시(digest)를 기록하면 Argo CD가 해당 버전을 k3s에 적용합니다. 배포 전에는 백업과 DB 호환성을, 배포 후에는 실제 이미지와 HTTPS 응답을 확인합니다.",
-    cache: "GitHub Actions Cache로 Gradle 의존성, npm 패키지와 Playwright의 Chromium을 재사용해 반복 다운로드를 줄였습니다. Docker Buildx에서 백엔드와 프론트엔드의 레이어 캐시를 분리했습니다. 프론트엔드 이미지 빌드 시 캐시가 적중하면 npm ci를 다시 실행하지 않아 빌드 시간을 줄일 수 있습니다.",
+        "GitHub Actions에서 테스트와 Trivy 이미지 검사를 병렬로 실행합니다. 필수 검사를 통과하면 해당 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 푸시합니다.",
+    note: "GitOps 브랜치에 이미지 다이제스트를 기록하면 Argo CD가 k3s에 배포합니다. 배포 전에는 DB 호환성과 백업을, 배포 후에는 Pod별 이미지와 HTTPS 응답을 확인합니다.",
+    cache: "Maven Central의 요청 제한(HTTP 429)에 대응해 병렬 잡의 중복 다운로드를 줄였습니다. 선행 잡에서 Gradle 의존성을 한 번만 받아 아티팩트로 공유하고, 패키징과 모듈별 테스트는 Gradle의 --offline 옵션으로 실행합니다. npm 패키지와 Playwright의 Chromium은 GitHub Actions Cache로 재사용합니다.",
     cacheRun: "https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619",
     updates:
-        "Renovate로 보안 업데이트 PR을 자동 생성합니다. 매일 Trivy로 소스에 포함된 인증 정보와 배포할 이미지와 GitOps 설정에 등록된 이미지를 검사합니다. 취약점과 검사 오류는 별도 이슈로 관리합니다.",
+        "Renovate로 일반 라이브러리의 패치는 CI 통과 후 자동 병합하고, Spring Boot와 Hibernate 패치는 직접 검토하도록 설정했습니다. 정기 검사에서는 npm과 컨테이너 이미지의 취약점을 별도 이슈로 관리합니다.",
     detail: "PR에서 Dependency Review로 의존성 변경을 확인합니다. npm audit과 Trivy 이미지 검사를 포함한 필수 검사에 실패하면 이미지를 푸시하지 않습니다. Kubernetes 설정의 HIGH·CRITICAL 항목은 보고서로 남깁니다.",
     release:
         "운영 이미지마다 CycloneDX 형식의 SBOM을 생성해 90일간 보관합니다. 이미지 푸시와 GitOps 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰지 않도록 합니다.",
@@ -17,8 +17,11 @@ const delivery = {
         "PR에서는 Playwright로 핵심 시나리오를 검사합니다. 매주 전체 E2E 테스트 후 테스트 DB를 별도 MySQL에 복원해 테이블과 Flyway 이력을 검증합니다.",
     compatibility:
         "이전 버전의 API와 Worker가 모두 종료된 뒤에만 DROP COLUMN을 실행합니다. CI에서 SQL 변경 범위와 순서를 검사하고, 배포 직전에는 Flyway 적용 이력과 실행 중인 앱·배치 버전을 대조합니다.",
+    backup: "최근 30분 이내에 생성하고 검증한 Cloudflare R2 백업이 있으면 재사용합니다. 조건을 충족하는 백업이 없으면 새로 백업하고 무결성을 확인합니다.",
+    recovery:
+        "Argo CD가 동기화를 재시도해도 실패하면 SyncFail 훅으로 복구를 요청합니다. 앱 이미지만 바뀐 경우 직전 정상 버전의 매니페스트를 새 커밋으로 올립니다. DB 마이그레이션이나 인프라 변경이 포함되면 자동 롤백을 차단합니다.",
     evidence:
-        "GitHub Actions에서 확인한 범위는 GitOps 브랜치 갱신까지입니다. 실제 배포는 Argo CD 동기화 상태와 Pod의 이미지, HTTPS 응답으로 확인합니다. 동기화 실패와 배포 지연은 Prometheus와 Alertmanager로 감시하도록 설정했습니다.",
+        "GitHub Actions에서 이미지 푸시와 GitOps 브랜치 갱신까지 확인했습니다. 자동 롤백은 운영 서버에 복구 서비스를 설치하고 활성화해야 동작합니다.",
 }
 
 const projects = [
@@ -108,7 +111,7 @@ const projects = [
                 type: "운영 기록",
                 label: "CI/CD와 보안 업데이트",
                 href: "/docs/happygallery-delivery.md",
-                note: "GitHub Actions 캐시 적용 범위와 실행 기록, 보안 검사와 배포 조건",
+                note: "Gradle 의존성 공유, 배포 전 백업 검증과 자동 롤백 조건",
             },
             {
                 type: "운영 기록",
@@ -166,7 +169,7 @@ const projects = [
             },
         ],
         category: "개인 프로젝트",
-        role: "React로 고객·관리자 화면을, Spring Boot로 주문·예약 API를 개발했습니다. 알림 발송과 환불 복구는 별도 Worker로 분리하고 k3s 배포를 자동화했습니다.",
+        role: "React로 고객·관리자 화면을, Spring Boot로 주문·예약 API를 개발했습니다. 알림 발송과 환불 복구는 Worker로 분리하고, GitHub Actions와 Argo CD로 k3s 배포와 앱 이미지 롤백을 자동화했습니다.",
         oneLine:
             "상품 주문, 간편결제, 클래스 예약, 스마트스토어 주문과 재고 연동을 하나의 서비스로 구현했습니다.",
         problems: [
@@ -236,19 +239,14 @@ const projects = [
             },
             {
                 number: "06",
-                title: "검증한 컨테이너 이미지의 GitOps 배포",
+                title: "GitOps 배포와 앱 이미지 자동 롤백",
                 constraint:
-                    "테스트 이후 이미지를 다시 빌드하면 보안 검사를 통과한 이미지와 실제 배포할 이미지가 달라질 수 있습니다.",
-                decision: [
-                    delivery.summary,
-                    delivery.cache,
-                    delivery.detail,
-                    delivery.release,
-                    delivery.note,
-                ].join(" "),
-                validation: delivery.evidence,
+                    "DROP COLUMN 실행 후 앱만 이전 버전으로 롤백하면 구버전에서 실행하는 SELECT 쿼리가 실패할 수 있습니다.",
+                decision: [delivery.summary, delivery.note, delivery.recovery].join(" "),
+                validation:
+                    "복구 후 Pod별 이미지와 공개 경로의 HTTPS 응답을 확인한 뒤 배치 잠금을 해제합니다. 이후 3분 안에 결제 확정·결제 만료·환불 복구 배치가 모두 성공해야 복구 완료 알림을 보내도록 구현했습니다.",
                 boundary:
-                    "GHCR에 이미지를 푸시한 뒤 실제 배포가 끝났는지는 Argo CD에서 따로 확인해야 합니다.",
+                    "DB와 미디어 파일은 자동 복구 대상에서 제외했습니다. 배포 재시도가 성공하거나 배포 대상이 바뀌면 롤백하지 않습니다.",
             },
             {
                 number: "07",
@@ -472,13 +470,13 @@ const projects = [
             },
             {
                 label: "CI 실행 및 GitOps 브랜치 갱신 내역",
-                href: "https://github.com/ljkhyeong/happyGallery/actions/runs/48945298770",
+                href: "https://github.com/ljkhyeong/happyGallery/actions/runs/50626404735",
                 note: "테스트, 컨테이너 검사, 이미지 푸시와 GitOps 브랜치 갱신 결과",
             },
             {
-                label: "CI/CD 개선 · PR #210",
-                href: "https://github.com/ljkhyeong/happyGallery/pull/210",
-                note: "Chromium 캐시와 Kubernetes 설정 검사 등을 추가한 PR로, 2026년 12월 15일 병합했습니다.",
+                label: "GitOps 배포 실패 시 자동 롤백 · PR #231",
+                href: "https://github.com/ljkhyeong/happyGallery/pull/231",
+                note: "Argo CD 동기화 실패 시 복구 조건과 배치 재개 검증 코드",
             },
         ],
     },

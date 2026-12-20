@@ -8,7 +8,7 @@ export const careerStatement = {
     career: careers.find((career) => career.id === "beintech"),
     role: "Java / Spring 백엔드 개발자",
     introduction:
-        "해양경찰 KICS의 통신사실확인자료 업무 개선을 전담하고 별정통신사 연계를 단독으로 분석·설계했습니다. 공공 SI와 개인 프로젝트에서 업무 화면과 백엔드 API를 개발했고, HappyGallery에서는 인프라를 구축하고 배포 파이프라인에 취약점 검사를 통합했습니다.",
+        "해양경찰 KICS의 통신사실확인자료 업무 개선을 전담하고 별정통신사 연계를 단독으로 분석·설계했습니다. 공공 SI와 개인 프로젝트에서 업무 화면과 백엔드 API를 개발했고, HappyGallery에서는 k3s 인프라를 구축하고 배포와 앱 이미지 롤백을 자동화했습니다.",
     careerProjects: [
         {
             ...projectSummariesById.warrant,
@@ -75,12 +75,12 @@ export const careerStatement = {
                     text: "전화번호와 주소를 AES-GCM으로 암호화하고 전화번호 일치 검색에는 HMAC 블라인드 인덱스를 사용했습니다.",
                 },
                 {
-                    title: "CI/CD 파이프라인에 취약점 검사 적용",
-                    text: "GitHub Actions에서 테스트와 Trivy 이미지 검사를 병렬로 실행합니다. 필수 검사를 통과한 이미지를 다시 빌드하지 않고 GHCR에 푸시한 뒤 GitOps 브랜치에 이미지 해시를 기록합니다. Argo CD가 해당 버전을 k3s에 배포하도록 구성했습니다.",
+                    title: "CI 병렬 실행과 GitOps 배포 자동화",
+                    text: "Gradle 의존성을 한 번만 내려받아 병렬 빌드와 테스트에서 공유했습니다. 테스트와 Trivy 검사를 통과한 이미지를 GHCR에 푸시하고 Argo CD로 k3s에 배포하도록 구성했습니다.",
                 },
                 {
-                    title: "롤링 배포 중 DB 호환성 검증",
-                    text: "구버전과 신버전이 함께 실행되는 동안에는 DROP COLUMN을 실행하지 않도록 스키마 변경을 단계별로 분리했습니다. CI에서 SQL 변경 범위와 순서를 검사하고 배포 직전에는 Flyway 적용 이력과 실행 중인 API·Worker 버전을 대조합니다.",
+                    title: "DB 호환성 검증과 자동 롤백",
+                    text: "배포 전 Flyway 이력과 API·Worker 버전을 대조합니다. Argo CD 동기화가 최종 실패하면 앱 이미지만 바뀐 경우에 한해 직전 정상 버전으로 롤백하도록 구현했습니다.",
                 },
                 {
                     title: "배포 중 지표 갱신 지연 경보 대응",
