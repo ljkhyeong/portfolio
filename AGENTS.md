@@ -26,6 +26,17 @@
 ## 스킬과 글쓰기
 
 - 스킬은 실제 작업 범위에 맞을 때 적용한다. 포트폴리오에 소개된 프로젝트 이름만으로 다른 저장소 전용 스킬을 적용하지 않는다.
-- 이 저장소 전용 절차는 `.claude/skills/portfolio-*/SKILL.md`에 있다. 문구, 프로젝트 현행화, 화면, 도식, 산출물, 검색 API, 화면 확인 작업이면 해당 파일을 읽고 따른다. 화면 캡처와 검사는 `portfolio-visual-check/scripts/capture.mjs`를 재사용한다.
+- 아래에서 요청에 해당하는 `.claude/skills/<이름>/SKILL.md`만 읽는다. 여러 작업이 겹치면 해당 단계에서 필요한 절차를 추가한다. 공통 검증은 위 순서를 따른다.
+
+| 작업 | 이름 |
+| --- | --- |
+| 소개·경력·사례 문구 다듬기 | `portfolio-copy` |
+| 원본과 대조해 구현·운영 상태 갱신, 프로젝트 추가 | `portfolio-project-refresh` |
+| 화면 구성·반응형·접근성 수정 | `portfolio-ui` |
+| React SVG 흐름도 작성·수정 | `portfolio-diagram` |
+| 브라우저 캡처·화면 점검 (기존 `scripts/capture.mjs` 재사용) | `portfolio-visual-check` |
+| PDF·OG·글꼴·사이트맵·검색 자료 생성 및 검사 | `portfolio-artifacts` |
+| 공개 문서 선정·검색·RAG·색인·평가 | `portfolio-knowledge-search` |
+
 - UI는 경력과 구현 내용을 빠르게 읽을 수 있게 구성한다. 디자인 스킬의 이미지, 모션과 레이아웃 권장안은 이 목적에 맞을 때 적용한다. 문구 수정에 전체 디자인 재설계 절차를 적용하지 않는다.
 - 자기소개서나 지원 답변을 작성할 때는 `self-intro/00_workflow.txt`를 읽는다.
