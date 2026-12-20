@@ -14,7 +14,7 @@ const routeMetaContent = {
     "/": defaultRouteMeta,
     "/projects/e-warrant": {
         title: "전송형 전자영장 시스템 | 임정규 포트폴리오",
-        description: `BEINTECH 소속으로 LG CNS 컨소시엄에 참여한 전자영장 시스템(${warrantOperation.openedOn} 개통)에서 해양경찰 KICS 연계 API와 배치, 통신 3사 자료 연계를 구현했습니다. 별정통신사 규약을 단독으로 분석하고 DB 테이블과 발송 및 회신 배치 구조를 설계했습니다.`,
+        description: `BEINTECH 소속으로 LG CNS 컨소시엄에 참여한 전자영장 시스템(${warrantOperation.openedOn} 개통)에서 해양경찰 KICS 연계 API와 배치, 통신 3사 자료 연계를 구현했습니다. 별정통신사 연계 규약을 단독으로 분석하고 DB 테이블과 발송 및 회신 배치 구조를 설계했습니다. ${warrantOperation.telecom}`,
         image: "/og-cover.png",
     },
     "/projects/happygallery": {
