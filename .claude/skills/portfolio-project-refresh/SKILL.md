@@ -14,6 +14,8 @@ description: 포트폴리오에 프로젝트를 추가하거나 원본 커밋과
 ## 반영
 
 -   검토 요청이면 근거와 후보를 제시한다. 반영 요청이면 `src/data/projectSummaries.js`, `projects.js`, `caseHighlights.js`, `featuredProblems.js`, `careerStatement.js`에서 해당 항목을 추적한다. 전자영장 사례는 `warrantEvidence.js`도 본다.
--   새 프로젝트는 기존 항목과 테스트를 기준으로 요약과 상세의 ID를 맞춘다. `src/App.jsx`의 동적 경로, `src/data/routeMeta.js`, `projectOg.js`와 홈 노출을 확인한다.
--   캡처는 개인정보와 토큰이 없는 화면을 사용한다. 실제 크기와 대체 설명, 모의 응답 여부를 기록한다. 표지 교체 시 `npm run cover:variants`의 대상과 결과를 확인한다.
+-   새 프로젝트는 `projectSummaries.js`의 ID·경로와 `projects.js`의 상세 항목을 맞춘다. `App.jsx`는 요약 목록에서 경로를 만들고 `projectList`는 같은 순서로 상세 데이터를 찾는다. `routeMeta.js`의 공개 경로와 `projectOg.js`의 카드 경로도 맞춘다.
+-   홈 경력은 `profile.js`의 `careers[0].projectIds`를, 개인 프로젝트는 `Projects.jsx`에서 지정한 항목을 표시한다. 홈 노출이 필요하면 해당 분기와 포트폴리오 인쇄본을 함께 확인한다.
+-   사례 번호는 검색 원문 링크의 `case` 값이다. 기존 번호와 앞자리 0을 유지하고, 대표 노출을 바꿀 때는 `featuredProblemNumbers`와 `featuredProblems.js`의 `problemNumber`를 구분한다.
+-   캡처는 개인정보와 토큰이 없는 화면을 사용한다. 실제 크기와 대체 설명, 모의 응답 여부를 기록한다. 표지는 `coverScreenshot`의 원본·잘라낼 영역을 확인한 뒤 `cwebp`가 설치된 환경에서 `npm run cover:variants`를 실행한다. 다른 프로젝트의 파생 이미지도 바뀌었는지 확인한다.
 -   변경한 흐름도, 공개 검색 자료와 인쇄본만 후속 확인한다. 근거 문서를 남길 때는 [기록 양식](references/evidence-template.md)을 쓴다. 결과에는 근거, 반영 범위와 미확인 항목을 구분한다.

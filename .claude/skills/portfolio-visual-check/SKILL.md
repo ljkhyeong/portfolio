@@ -25,7 +25,9 @@ node .claude/skills/portfolio-visual-check/scripts/capture.mjs --routes /,/proje
 | 프로젝트 상세 도식      | `--selector .editorial-diagram__viewport --contrast .editorial-diagram --scale 2` |
 | 접힌 설명 포함 확인     | `--expand --full`                                                                 |
 | 문구 전수 수집          | `--all --expand --text --no-shot` → `text/unique-lines.tsv`                       |
-| 404 화면                | `--routes /없는-경로` (routeMeta에 없는 경로는 404여도 실패로 보지 않음)          |
+| 404 화면                | `--routes /없는-경로` (미등록 경로의 404 화면은 허용하되 HTTP 오류는 별도 집계)   |
+
+`--all`은 `routeMeta.js`의 경로만 순회한다. 검색 필터나 특정 사례는 `--routes`로 따로 실행한다. 예를 들어 대표 목록에 없는 사례는 `--routes '/projects/happygallery?case=07#project-problems'`처럼 쿼리와 앵커를 인용한다. 같은 날 여러 번 실행할 때는 `--label`을 달리해 이전 보고서를 보존한다.
 
 지연 로딩 화면은 로딩 표시가 사라질 때까지, 이미지는 렌더링된 것만 디코딩될 때까지 기다린 뒤 검사한다. 출력은 `output/playwright/<label>-<날짜>/`에 저장되며 Git에서 제외된다. 새 최상위 산출물 폴더를 만들지 않는다.
 
@@ -33,7 +35,7 @@ node .claude/skills/portfolio-visual-check/scripts/capture.mjs --routes /,/proje
 
 | 검사           | 판정                                                                                                                                                                               |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 가로 넘침      | 문서 전체가 화면보다 넓을 때만 실패. 도식, 탭처럼 의도한 가로 스크롤 영역 안의 요소는 원인 목록에서 제외한다.                                                                      |
+| 가로 넘침      | 문서 너비가 화면보다 1px 넘게 클 때 실패. 도식, 탭처럼 의도한 가로 스크롤 영역 안의 요소는 원인 목록에서 제외한다.                                                                 |
 | 깨진 이미지    | 끝까지 스크롤해 지연 로딩을 실행한 뒤 불러오지 못한 `img`                                                                                                                          |
 | 브라우저 오류  | `pageerror`, `console.error`, 요청 실패, 같은 출처의 4xx·5xx 응답. 원인이 확인된 외부 요인만 `--ignore-console`로 제외한다.                                                        |
 | 도식 글자      | 글자와 겹치는 사각형 중 어느 것도 글자를 모두 감싸지 못하면 넘침이다. 테두리 있는 노드 상자면 실패, 테두리 없는 라벨 마스크면 경고(`svgLabelWarnings`)로 기록하고 캡처로 판단한다. |
@@ -42,7 +44,7 @@ node .claude/skills/portfolio-visual-check/scripts/capture.mjs --routes /,/proje
 
 ## 3. 캡처 확인
 
-변경한 요소가 보이는 캡처는 이미지로 직접 확인한다. 다음 항목은 자동 검사가 잡지 못한다.
+`--selector`와 일치하는 요소가 없어도 검사는 통과할 수 있다. `report.json`의 `results[].shots`에서 대상이 실제로 찍혔는지 확인하고 이미지를 직접 검토한다. 다음 항목은 자동 검사가 잡지 못한다.
 
 -   제목 구절의 줄바꿈, 한 글자만 다음 줄로 넘어간 줄
 -   HTML 글자와 이미지의 겹침, 카드와 열의 정렬
@@ -51,7 +53,7 @@ node .claude/skills/portfolio-visual-check/scripts/capture.mjs --routes /,/proje
 
 ## 4. 상호작용 확인
 
-브라우저에서 실제 메뉴, 사례 전환, 갤러리 확대와 키보드 초점을 확인한다. `--expand`는 HTML details만 펼친다. 버튼으로 표시하는 추가 사례는 직접 열고 모바일에서도 복귀 동작을 확인한다.
+변경한 메뉴, 갤러리 확대와 키보드 초점을 직접 확인한다. `--expand`는 HTML `details`만 펼친다. 추가 사례는 상세의 “다른 문제 해결 사례 검색”에서 검색 결과를 열고, 단일 사례에서 “다른 해결 사례 보기”로 돌아와 방금 본 사례가 제외되는지 모바일에서도 확인한다.
 
 검색 화면(`/search`)의 결과와 답변 상태는 로컬 검색과 API 연결 상태를 나누어 확인한다. 실제 AI 답변에는 API가 필요하다. API 없이 확인한 경우에는 결과에 그 사실을 적는다.
 

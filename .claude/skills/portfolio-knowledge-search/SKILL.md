@@ -15,7 +15,9 @@ description: 포트폴리오 공개 검색 문서 선정, 브라우저 검색, S
 
 ## 변경별 확인
 
--   브라우저는 `src/api/knowledgeSearch.js`, `src/api/localKnowledgeSearch.js`와 `src/component/search/`를 확인한다. API 미설정과 연결 실패 시 로컬 검색, 400·429 처리, 결과 없음, 답변 실패와 Turnstile 오류를 구분한다. 브라우저에 서버 키를 넣지 않는다.
--   검색 데이터나 순위가 바뀌면 `scripts/knowledge-evaluation-cases.json`에서 관련 질문과 근거 없는 질문을 확인하고 `npm run knowledge:evaluate -- --local`로 평가한다. 질문 수, 상위 5건 적중률과 MRR@5를 실행 결과에서 읽는다. 로컬 순위로 서버나 AI 답변 품질을 판단하지 않는다.
+-   검색 전환은 `src/component/search/usePortfolioKnowledge.js`에서 확인한다. API 미설정, 네트워크 오류, 시간 초과, 잘못된 응답, 404·5xx는 로컬 검색 대상이다. 취소된 요청과 400·429는 로컬로 재시도하지 않는다. 네트워크 오류나 404 이후 로컬 검색에 성공하면 같은 화면에서 API를 다시 호출하지 않는 동작도 확인한다.
+-   `PortfolioKnowledgePage.jsx`에서 로컬 결과와 빈 결과에는 AI 답변을 요청하지 않는지 확인한다. 서버 결과가 있으면 답변 실패와 Turnstile 오류를 구분한다. 브라우저에 서버 키를 넣지 않는다.
+-   문제 해결 문서의 `sourceUrl`은 `?case=<사례 번호>#project-problems`로 상세 화면을 연다. 대표 목록에 없는 사례도 검색 결과에서 해당 원문으로 연결되는지 확인한다.
+-   검색 데이터나 순위가 바뀌면 `scripts/knowledge-evaluation-cases.json`에서 관련 질문과 근거 없는 질문을 확인하고 `npm run knowledge:evaluate -- --local`로 평가한다. `output/validation/knowledge-evaluation.json`에서 상위 5건 적중률과 MRR@5, 개별 실패를 확인한다. 적중률 85% 미만이거나 응답 계약을 위반하면 평가가 실패한다. 로컬 순위로 서버나 AI 답변 품질을 판단하지 않는다.
 -   Java 변경이나 재색인은 [API 구현과 검증](references/api.md)과 `knowledge-api/README.md`를 확인한다. 응답 계약 변경은 웹과 평가 도구까지 추적한다.
 -   `npm run knowledge:sync`는 대상 색인을 변경한다. 운영 동기화와 비용이 드는 실제 모델 호출은 대상과 요청 범위가 명확할 때만 실행한다. 토큰과 키는 로그에 남기지 않는다.

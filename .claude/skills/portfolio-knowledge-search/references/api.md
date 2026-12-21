@@ -15,6 +15,10 @@
 
 HTTP 오류 본문은 `GlobalExceptionHandler`가 RFC 9457 `ProblemDetail`과 `code`로 만든다. 인터셉터와 컨트롤러는 응답을 직접 쓰지 않고 `KnowledgeApiException`을 던지며, Spring 표준 오류의 한글 문구는 `messages.properties`에 둔다. 웹이 읽는 `detail`, `code`와 `Retry-After`를 바꾸면 `src/api/knowledgeSearch.js`와 테스트를 함께 고친다.
 
+검색 결과가 비어 있으면 API 연결, 색인 상태, AI 설정을 나눠 확인한다. 첫 동기화 전에는 검색이 빈 결과를 반환한다. AI 프로필 없이도 BM25 검색이 가능하며 답변은 `GENERATION_UNAVAILABLE`과 검색 결과를 반환한다.
+
+서버 평가에는 저장소 루트에서 `npm run knowledge:evaluate -- --url <API 주소>`를 사용한다. `KNOWLEDGE_SYNC_KEY`가 설정돼 있으면 평가 전에 공개 자료와 대상 색인의 리비전을 대조한다. 불일치 시 대상과 배포 자료를 확인한다. AI 답변 평가는 `--answers`를 붙이고 `--local`과 함께 쓰지 않는다.
+
 검증은 `knowledge-api/README.md`에서 현재 Docker 이미지와 준비 절차를 확인하고 `knowledge-api/`에서 실행한다.
 
 -   단위 테스트는 `./gradlew test`, Elasticsearch 통합은 `./gradlew integrationTest`, 배포 파일 생성은 `./gradlew bootJar`를 사용한다. Docker 준비 실패, 테스트 실패와 미실행을 구분한다.
