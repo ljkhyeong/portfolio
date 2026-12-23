@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og/e-warrant.png",
-    "sourceSha256": "3cf48a27ec89ff0dabb7ca7ad934f6ab4a22d6dd0ae6a7ea8aec1ce973a31139",
-    "artifactSha256": "046f842af64b39b3f20bd9a7afe55cd64e6513868a0c387b8f87bacf630e5fdc",
+    "sourceSha256": "20e4fa5630414b0b00593efd7a3b1de04faf9901895742f254e1cabb37cafc2e",
+    "artifactSha256": "34806dfe512983b07492dc5f7a25f9504076ac24b11a5fe7c8ab4b49e95ac40f",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
