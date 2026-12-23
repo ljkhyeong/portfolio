@@ -54,7 +54,11 @@ const HomeIntro = ({ print = false }) =>
                 {homeHeroContent.approach}
                 <br />({homeHeroContent.approachNote})
             </p>
-            <p className="landing-copy">{homeHeroContent.introduction}</p>
+            <p className="landing-copy">
+                {homeHeroContent.introduction}
+                <br />
+                {homeHeroContent.personalProjectIntroduction}
+            </p>
             <div className="case-index">
                 <h2>프로젝트에서 마주한 질문들</h2>
                 <a href="#career">
