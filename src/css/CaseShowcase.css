@@ -790,7 +790,52 @@ main.case-showcase .problem-solution-list--index .problem-solution-list__item dl
     margin-block: 28px;
     word-break: keep-all;
 }
-.case-notes h3 {
+.delivery-paths {
+    display: grid;
+    margin-block: 20px 32px;
+    line-height: 1.65;
+    word-break: keep-all;
+}
+.delivery-paths > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 4px 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.delivery-paths dt {
+    font-weight: 700;
+}
+.delivery-paths dd {
+    margin: 0;
+}
+.delivery-group {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+.delivery-group h3 {
+    font: 700 23px/1.4 var(--sans);
+    margin: 0;
+}
+.delivery-group .case-notes {
+    margin-block: 18px;
+}
+.delivery-group > p {
+    line-height: 1.7;
+    word-break: keep-all;
+}
+.delivery-group [id] {
+    scroll-margin-top: 100px;
+}
+@media (max-width: 640px) {
+    .delivery-paths > div {
+        grid-template-columns: 1fr;
+    }
+}
+.case-notes h3,
+.case-notes h4 {
+    margin: 0;
     font: 600 20px/1.45 var(--sans);
     letter-spacing: -0.025em;
 }

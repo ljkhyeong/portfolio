@@ -81,7 +81,7 @@ const diagrams = {
     },
     delivery: {
         description:
-            "GitHub Actions Cache에서 Gradle과 npm 캐시를 복원합니다. 테스트와 병렬로 Docker 레이어 캐시를 활용해 이미지를 빌드하고 Trivy로 검사합니다. 모두 성공하면 검사한 이미지를 GHCR에 푸시하고 GitOps 브랜치에 해시를 기록합니다. Argo CD가 해당 이미지를 k3s에 배포합니다.",
+            "앱 배포가 필요한 경우 Gradle 의존성을 병렬 잡에서 공유하고 npm 캐시를 복원합니다. 테스트와 병렬로 Docker 레이어 캐시를 활용해 이미지를 빌드하고 Trivy로 검사합니다. 모두 성공하면 검사한 이미지를 GHCR에 푸시하고 GitOps 브랜치에 해시를 기록합니다. Argo CD가 해당 이미지를 k3s에 배포합니다.",
         height: 312,
         zones: [],
         nodes: [
@@ -91,9 +91,9 @@ const diagrams = {
                 y: 106,
                 width: 138,
                 height: 96,
-                tag: "소스 변경",
-                title: ["main 병합"],
-                detail: ["호환성 검사"],
+                tag: "main 병합",
+                title: ["변경 파일 확인"],
+                detail: ["앱 배포 대상"],
             },
             {
                 id: "tests",

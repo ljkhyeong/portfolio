@@ -8,8 +8,14 @@ DB와 이미지 파일을 따로 백업하면 DB에 남아 있는 이미지가 �
 2. 업무 테이블이 InnoDB인지 확인하고 하나의 트랜잭션에서 일관된 DB 스냅샷을 읽습니다. DB를 백업하는 동안 이미지 참조 행의 잠금을 계속 잡아 두지 않습니다.
 3. DB 스냅샷을 확보한 뒤 완성된 미디어 파일을 보관합니다. 업로드 중인 임시 파일은 제외합니다. 백업이 끝나면 참조가 사라진 파일은 별도 정리 작업에서 회수합니다.
 
+## MySQL 시점 복구(PITR)
+
+전체 백업과 함께 MySQL binlog 파일명과 위치를 기록합니다. 이후 변경 로그는 기본 5분 간격으로 압축하고 암호화해 Cloudflare R2에 보관합니다. 손상된 파일은 격리하고 서버 원본을 이용해 복구를 시도합니다. 원본이 없거나 검증 결과가 다르면 자동 복구를 중단합니다. 장애 발생과 정상화 시 알림을 보내도록 구성했습니다.
+
+[시점 복구 테스트 스크립트](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c/deploy/ansible/restore-drill.sh)는 격리된 MySQL에 테스트 주문을 생성한 뒤 전체 백업을 만듭니다. 주문 추가와 금액 변경 후 삭제 직전의 로그 위치를 기록합니다. 별도 DB에 전체 백업을 복원하고 해당 위치까지만 로그를 재생해 주문 건수와 금액 합계를 검사합니다. 운영 백업을 이용한 복구 시간과 데이터 손실 범위는 별도로 측정해야 합니다.
+
 ## 복구 확인 범위
 
 운영 DB에 부담을 주지 않도록 별도 DB로 복원한 후 테이블을 검사합니다. 배포 전에는 외부 저장소에 보관한 복구 자료의 검증 상태를 확인합니다. 단일 노드 장애 시 실제 복구 시간과 데이터 손실 범위는 측정하지 않았습니다.
 
-[온라인 백업 설계](https://github.com/ljkhyeong/happyGallery/blob/7379a366/deploy/k3s/online-backups.md) · [외부 백업 및 복구 절차](https://github.com/ljkhyeong/happyGallery/blob/7379a366/deploy/k3s/r2-backups.md)
+[온라인 백업 설계](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c/deploy/k3s/online-backups.md) · [외부 백업 및 복구 절차](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c/deploy/k3s/r2-backups.md)

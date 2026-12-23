@@ -76,11 +76,15 @@ export const careerStatement = {
                 },
                 {
                     title: "CI 병렬 실행과 GitOps 배포 자동화",
-                    text: "Gradle 의존성을 한 번만 내려받아 병렬 빌드와 테스트에서 공유했습니다. 테스트와 Trivy 검사를 통과한 이미지를 GHCR에 푸시하고 Argo CD로 k3s에 배포하도록 구성했습니다.",
+                    text: "마지막 GitOps 반영 이후 지정한 문서만 바뀌면 앱 빌드와 배포를 생략하고, 병렬 잡에서 Gradle 의존성을 공유했습니다. 테스트와 Trivy 검사를 통과한 이미지를 GHCR에 푸시하고 Argo CD로 k3s에 배포하도록 구성했습니다.",
                 },
                 {
                     title: "DB 호환성 검증과 자동 롤백",
                     text: "배포 전 Flyway 이력과 API·Worker 버전을 대조합니다. Argo CD 동기화가 최종 실패하면 앱 이미지만 바뀐 경우에 한해 직전 정상 버전으로 롤백하도록 구현했습니다.",
+                },
+                {
+                    title: "Ansible 서버 구축과 MySQL 시점 복구",
+                    text: "서버 이전에 대비해 Ansible로 k3s와 Argo CD 설치를 자동화했습니다. DB 변경 전 새로 백업하고, 전체 백업과 binlog로 특정 시점까지 복구하는 스크립트를 작성했습니다.",
                 },
                 {
                     title: "배포 중 지표 갱신 지연 경보 대응",

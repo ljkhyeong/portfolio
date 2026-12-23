@@ -2,14 +2,23 @@ import { projectSummaries, projectSummariesById } from "./projectSummaries"
 import { warrantPerformance, warrantPerformanceSummary, warrantTelecom } from "./warrantEvidence"
 
 const delivery = {
-    title: "앱 이미지만 변경한 배포에 자동 롤백을 적용했습니다.",
+    title: "변경 파일에 따라 빌드와 배포 범위를 결정합니다.",
+    scope: "main에 병합하면 마지막으로 GitOps에 반영한 커밋부터 변경 파일을 비교합니다. 이전 배포가 취소돼 코드 변경이 남아 있으면 문서만 추가로 수정해도 전체 CI를 실행합니다.",
+    paths: [
+        [
+            "지정한 문서만 변경",
+            "호환성과 의존성 정책은 검사하고 앱 빌드, E2E 테스트, 이미지 검사와 배포를 생략합니다.",
+        ],
+        ["백업 예약만 변경", "설정값을 검증하고 GitOps 브랜치의 백업 예약만 갱신합니다."],
+        ["앱 코드 변경", "전체 CI를 실행합니다. OpenAPI 명세와 배포 스크립트 변경도 포함합니다."],
+    ],
     summary:
         "GitHub Actions에서 테스트와 Trivy 이미지 검사를 병렬로 실행합니다. 필수 검사를 통과하면 해당 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 푸시합니다.",
     note: "GitOps 브랜치에 이미지 다이제스트를 기록하면 Argo CD가 k3s에 배포합니다. 배포 전에는 DB 호환성과 백업을, 배포 후에는 Pod별 이미지와 HTTPS 응답을 확인합니다.",
     cache: "Maven Central의 요청 제한(HTTP 429)에 대응해 병렬 잡의 중복 다운로드를 줄였습니다. 선행 잡에서 Gradle 의존성을 한 번만 받아 아티팩트로 공유하고, 패키징과 모듈별 테스트는 Gradle의 --offline 옵션으로 실행합니다. npm 패키지와 Playwright의 Chromium은 GitHub Actions Cache로 재사용합니다.",
     cacheRun: "https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619",
     updates:
-        "Renovate로 일반 라이브러리의 패치는 CI 통과 후 자동 병합하고, Spring Boot와 Hibernate 패치는 직접 검토하도록 설정했습니다. 정기 검사에서는 npm과 컨테이너 이미지의 취약점을 별도 이슈로 관리합니다.",
+        "Renovate로 일반 라이브러리의 패치는 CI 통과 후 자동 병합하고, Spring Boot와 Hibernate 패치는 직접 검토하도록 설정했습니다. Gradle 설정이 바뀌면 main에서 의존성 정보를 GitHub Dependency Graph에 등록합니다. npm과 이미지 취약점은 별도 이슈로 관리합니다.",
     detail: "PR에서 Dependency Review로 의존성 변경을 확인합니다. npm audit과 Trivy 이미지 검사를 포함한 필수 검사에 실패하면 이미지를 푸시하지 않습니다. Kubernetes 설정의 HIGH·CRITICAL 항목은 보고서로 남깁니다.",
     release:
         "운영 이미지마다 CycloneDX 형식의 SBOM을 생성해 90일간 보관합니다. 이미지 푸시와 GitOps 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰지 않도록 합니다.",
@@ -17,12 +26,79 @@ const delivery = {
         "PR에서는 Playwright로 핵심 시나리오를 검사합니다. 매주 전체 E2E 테스트 후 테스트 DB를 별도 MySQL에 복원해 테이블과 Flyway 이력을 검증합니다.",
     compatibility:
         "이전 버전의 API와 Worker가 모두 종료된 뒤에만 DROP COLUMN을 실행합니다. CI에서 SQL 변경 범위와 순서를 검사하고, 배포 직전에는 Flyway 적용 이력과 실행 중인 앱·배치 버전을 대조합니다.",
-    backup: "최근 30분 이내에 생성하고 검증한 Cloudflare R2 백업이 있으면 재사용합니다. 조건을 충족하는 백업이 없으면 새로 백업하고 무결성을 확인합니다.",
+    backup: "일반 배포에서는 최근 30분 이내에 생성하고 검증한 Cloudflare R2 백업을 재사용합니다. DB 마이그레이션이 있거나 변경 이력을 확인할 수 없으면 새로 백업합니다. 백업이나 검증에 실패하면 배포를 중단합니다.",
+    patch: "Trivy로 기존 이미지와 패치 후보를 비교합니다. 위험 항목이 줄고 신규 CRITICAL 등 차단 사유가 없으면 Renovate에 패치 PR 생성을 요청합니다. PR에서도 다시 검사해 위험 항목이 늘거나 신규 CRITICAL이 나오면 병합을 차단합니다.",
+    host: "서버 이전에 대비해 Ansible로 Ubuntu에 필요한 패키지와 k3s, Argo CD, cert-manager를 설치하고 백업 서비스를 설정하도록 구성했습니다. OS 설치와 인증 정보 복원, DNS 전환은 별도로 진행합니다.",
+    schedule:
+        "백업 예약은 별도 Argo CD 애플리케이션으로 관리합니다. 최초 등록 후에는 앱을 다시 배포하지 않고 전체 백업 시각과 MySQL binlog 보관 주기를 변경할 수 있습니다. 앱을 롤백해도 최신 예약을 유지합니다.",
+    hostTest:
+        "격리된 Ubuntu 환경에서 설정을 반복 적용하고, 예약이 중복되거나 검증에 실패할 때 기존 설정을 보호하는 테스트를 통과했습니다. 실제 서버 이전은 별도 검증이 필요합니다.",
+    pitr: "전체 백업 이후의 MySQL binlog를 기본 5분 간격으로 암호화해 R2에 보관하도록 구성했습니다. 전체 백업을 복원한 뒤 삭제 직전까지만 로그를 재생하는 테스트 스크립트를 작성했습니다.",
+    corruption:
+        "손상된 binlog 파일은 격리하고 서버에 남은 원본으로 복구를 시도합니다. 원본이 없거나 검증 결과가 다르면 복구를 중단합니다. 장애 발생과 정상화 시 알림을 보냅니다.",
     recovery:
         "Argo CD가 동기화를 재시도해도 실패하면 SyncFail 훅으로 복구를 요청합니다. 앱 이미지만 바뀐 경우 직전 정상 버전의 매니페스트를 새 커밋으로 올립니다. DB 마이그레이션이나 인프라 변경이 포함되면 자동 롤백을 차단합니다.",
     evidence:
         "GitHub Actions에서 이미지 푸시와 GitOps 브랜치 갱신까지 확인했습니다. 자동 롤백은 운영 서버에 복구 서비스를 설치하고 활성화해야 동작합니다.",
 }
+
+const deliveryGroups = [
+    {
+        title: "CI/CD · 빌드와 배포",
+        items: [
+            {
+                id: "project-cache",
+                title: "병렬 잡 간 Gradle 의존성 공유",
+                text: delivery.cache,
+                href: delivery.cacheRun,
+                link: "이미지 빌드 로그에서 npm ci 캐시 적중 확인",
+            },
+            {
+                id: "project-compatibility",
+                title: "롤링 배포와 DB 호환성",
+                text: delivery.compatibility,
+            },
+        ],
+    },
+    {
+        title: "DevSecOps · 취약점 검사와 패치",
+        items: [
+            { title: "보안 검사와 이미지 푸시 조건", text: delivery.detail },
+            { title: "SBOM 생성과 배포 순서 관리", text: delivery.release },
+            { id: "project-updates", title: "의존성 자동 병합 기준", text: delivery.updates },
+            {
+                title: "인프라 이미지 패치 전후 비교",
+                text: delivery.patch,
+                href: "https://github.com/ljkhyeong/happyGallery/pull/233",
+                link: "인프라 패치 검증 코드",
+            },
+        ],
+    },
+    {
+        title: "인프라 구축 자동화",
+        items: [
+            {
+                title: "Ansible로 새 서버 초기 설정",
+                text: delivery.host,
+                href: "https://github.com/ljkhyeong/happyGallery/blob/7e1d897c/deploy/ansible/rebuild.md",
+                link: "서버 이전 절차",
+            },
+            { title: "앱 배포와 백업 예약 분리", text: delivery.schedule },
+        ],
+        evidence: delivery.hostTest,
+        href: "https://github.com/ljkhyeong/happyGallery/actions/runs/51212872041",
+    },
+    {
+        title: "백업과 장애 복구",
+        items: [
+            { title: "DB 변경 전 신규 백업", text: delivery.backup },
+            { title: "앱 이미지 자동 롤백", text: delivery.recovery },
+            { title: "MySQL 시점 복구(PITR)", text: delivery.pitr },
+            { title: "binlog 손상 감지와 복구", text: delivery.corruption },
+        ],
+        evidence: delivery.regression,
+    },
+]
 
 const projects = [
     {
@@ -78,7 +154,7 @@ const projects = [
                 "API와 Worker는 같은 이미지로 별도 실행합니다. API가 주문과 알림 요청을 저장하고, Worker가 알림 발송과 환불 복구를 맡습니다. 일부 JPA 매핑은 도메인 모듈에 유지했습니다.",
         },
         featuredProblemNumbers: ["02", "04", "03", "05", "20", "21", "19"],
-        delivery,
+        delivery: { ...delivery, groups: deliveryGroups },
         operations: {
             monitoring:
                 "Prometheus로 수집한 지표는 Grafana에서 확인하고 Alertmanager로 경보를 받습니다. 브라우저와 API 오류는 Sentry로 추적하도록 설정하되 요청 본문과 인증 헤더는 수집하지 않도록 했습니다.",
@@ -111,7 +187,7 @@ const projects = [
                 type: "운영 기록",
                 label: "CI/CD와 보안 업데이트",
                 href: "/docs/happygallery-delivery.md",
-                note: "Gradle 의존성 공유, 배포 전 백업 검증과 자동 롤백 조건",
+                note: "변경 파일별 CI 실행 조건, 인프라 패치 검증과 Ansible 서버 구축",
             },
             {
                 type: "운영 기록",
@@ -427,6 +503,49 @@ const projects = [
                 boundary:
                     "IP를 공유하는 사용자는 같은 한도를 적용받습니다. 결제 응답이 늦어도 실제로 승인됐을 수 있어 재요청 전에 승인 여부를 조회합니다.",
             },
+            {
+                number: "22",
+                title: "문서만 변경할 때 앱 빌드와 배포 생략",
+                constraint:
+                    "직전 커밋만 비교하면 이전에 배포하지 못한 코드가 있어도 문서 변경으로 판단해 배포를 생략할 수 있습니다.",
+                decision: delivery.scope,
+                validation:
+                    "변경 파일을 분류하는 코드와 GitHub Actions의 실행 조건을 대조했습니다. 지정한 문서만 변경하면 호환성 검사는 유지하고 앱 빌드와 배포는 생략합니다.",
+                boundary:
+                    "OpenAPI 명세나 실행 스크립트가 포함되면 전체 검사를 실행합니다. 백업 예약만 바뀌면 예약 설정만 별도로 반영합니다.",
+            },
+            {
+                number: "23",
+                title: "Ansible로 서버 이전 준비와 초기 설정 자동화",
+                constraint:
+                    "새 서버에 패키지와 서비스를 수동으로 설치하다 보면 기존 서버와 버전이 다르거나 백업 예약이 중복될 수 있습니다.",
+                decision: delivery.host,
+                validation: delivery.hostTest,
+                boundary:
+                    "CI에서는 k3s 설치를 모의 처리했습니다. 실제 운영 데이터 복원과 서비스 전환은 별도 절차로 진행합니다.",
+            },
+            {
+                number: "24",
+                title: "DB 변경 전 백업과 MySQL 시점 복구",
+                constraint:
+                    "DB 구조가 바뀌기 전까지의 주문을 복구하려면 전체 백업 이후에 변경된 데이터도 필요합니다.",
+                decision: [delivery.backup, delivery.pitr].join(" "),
+                validation:
+                    "격리된 MySQL에서 테스트 주문을 추가하고 금액을 변경한 뒤 삭제합니다. 복구 스크립트에서 삭제 전 주문 건수와 합계가 일치하는지 검사합니다.",
+                boundary:
+                    "5분은 binlog 보관 주기입니다. 실제 장애 시 데이터 손실 범위와 복구 시간은 측정하지 않았습니다.",
+            },
+            {
+                number: "25",
+                title: "Trivy로 인프라 이미지 패치 전후 취약점 비교",
+                constraint:
+                    "패치 버전으로 업데이트해도 새 이미지에 다른 취약점이 포함될 수 있습니다.",
+                decision: delivery.patch,
+                validation:
+                    "Renovate가 올린 인프라 패치 PR에서 이미지 다이제스트와 변경 범위를 검사하고 기존 이미지와 후보 이미지를 다시 비교하는 코드를 확인했습니다.",
+                boundary:
+                    "전체 위험 항목 수가 늘지 않으면 새로운 HIGH 항목이 있어도 통과할 수 있어 검사 결과에서 신규 항목을 확인해야 합니다.",
+            },
         ],
         stack: [
             "Java 25",
@@ -447,6 +566,7 @@ const projects = [
             "Docker",
             "Kubernetes",
             "GitHub Actions",
+            "Ansible",
             "Renovate",
             "Trivy",
             "Argo CD",

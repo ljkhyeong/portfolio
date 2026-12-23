@@ -175,44 +175,39 @@ const DeliverySection = ({ delivery }) => (
                 CI/CD 파이프라인
             </SectionHeading>
         </div>
+        <p>{delivery.scope}</p>
+        <dl className="delivery-paths">
+            {delivery.paths.map(([label, detail]) => (
+                <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{detail}</dd>
+                </div>
+            ))}
+        </dl>
         <PortfolioFlowDiagram variant="delivery" copy={delivery} />
-        <div className="case-notes">
-            <div id="project-cache">
-                <h3>병렬 잡 간 Gradle 의존성 공유</h3>
-                <p>{delivery.cache}</p>
-                <p>
-                    <a href={delivery.cacheRun}>이미지 빌드 로그에서 npm ci 캐시 적중 확인 ↗</a>
-                </p>
+        {delivery.groups.map((group) => (
+            <div className="delivery-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="case-notes">
+                    {group.items.map(({ id, title, text, href, link }) => (
+                        <div key={title} id={id}>
+                            <h4>{title}</h4>
+                            <p>{text}</p>
+                            {href && (
+                                <p>
+                                    <a href={href}>{link} ↗</a>
+                                </p>
+                            )}
+                        </div>
+                    ))}
+                </div>
+                {group.evidence && (
+                    <p>
+                        {group.evidence} {group.href && <a href={group.href}>CI 실행 결과 ↗</a>}
+                    </p>
+                )}
             </div>
-            <div>
-                <h3>보안 검사와 이미지 푸시 조건</h3>
-                <p>{delivery.detail}</p>
-            </div>
-            <div>
-                <h3>SBOM 생성과 배포 순서 관리</h3>
-                <p>{delivery.release}</p>
-            </div>
-            <div id="project-compatibility">
-                <h3>롤링 배포와 DB 호환성</h3>
-                <p>{delivery.compatibility}</p>
-            </div>
-            <div id="project-updates">
-                <h3>의존성 자동 병합 기준과 취약점 관리</h3>
-                <p>{delivery.updates}</p>
-            </div>
-            <div>
-                <h3>회귀 테스트와 DB 복원 검증</h3>
-                <p>{delivery.regression}</p>
-            </div>
-            <div>
-                <h3>배포 전 백업 재사용</h3>
-                <p>{delivery.backup}</p>
-            </div>
-            <div>
-                <h3>Argo CD 동기화 실패 시 자동 롤백</h3>
-                <p>{delivery.recovery}</p>
-            </div>
-        </div>
+        ))}
         <p>{delivery.evidence}</p>
     </section>
 )

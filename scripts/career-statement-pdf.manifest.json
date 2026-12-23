@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/임정규_경력기술서.pdf",
-    "sourceSha256": "177683d689e010beaec64e6ef3f96663cecc6e26d4cbf3c6bf3719afe926af6b",
-    "artifactSha256": "0aea61e616ab722802d47fc363c43f0854f912370b795866cd620aceb4afb227",
+    "sourceSha256": "c502cec8f4dd3a41e06346d7d56dbc750c08bfded0ee0f3536ee1b4eb3eb7e0c",
+    "artifactSha256": "294c4200eb50c2a484b62c57f2b5af1865ba753355c24b61a86bd4ea2b57d2ef",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome 159.0.8154.110",
+        "version": "Google Chrome for Testing 153.0.8010.12",
         "platform": "darwin",
         "architecture": "arm64"
     }

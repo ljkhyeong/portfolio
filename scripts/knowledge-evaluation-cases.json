@@ -155,5 +155,33 @@
         "projectId": "happygallery",
         "titleIncludes": "OpenAPI",
         "criteria": "Orval 재생성과 변경 파일 검사를 설명한다."
+    },
+    {
+        "id": "docs-only",
+        "question": "문서만 변경하면 앱 빌드와 배포를 생략하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "문서만 변경할 때",
+        "criteria": "미배포 코드가 남은 경우 전체 검사를 실행한다."
+    },
+    {
+        "id": "rebuild",
+        "question": "Ansible로 서버 이전 시 어떤 초기 설정을 자동화했나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "Ansible로 서버 이전",
+        "criteria": "설치 자동화와 수동 복원 범위를 구분한다."
+    },
+    {
+        "id": "binlog",
+        "question": "MySQL binlog로 삭제 직전까지 어떻게 시점 복구하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "시점 복구",
+        "criteria": "복구 테스트와 운영 복구 실적을 구분한다."
+    },
+    {
+        "id": "infra-patch",
+        "question": "Trivy로 인프라 이미지 패치 전후 취약점을 어떻게 비교하나요?",
+        "projectId": "happygallery",
+        "titleIncludes": "패치 전후 취약점",
+        "criteria": "패치 요청과 병합 차단 기준을 구분한다."
     }
 ]

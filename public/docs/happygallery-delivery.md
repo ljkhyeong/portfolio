@@ -22,9 +22,13 @@ MySQL·Redis·Prometheus·Alertmanager·Grafana는 컴포넌트별로 PR을 분�
 
 PR에서 Dependency Review로 변경된 의존성을 확인합니다. npm audit은 프론트엔드 의존성을, Trivy는 앱과 프론트엔드 컨테이너 이미지를 검사합니다. Trivy가 발견한 취약점에 대응하는 Renovate PR이 항상 생성되지는 않습니다. 정기 이미지 검사에서는 발견된 취약점과 검사 자체의 오류를 구분해 GitHub 이슈로 추적합니다.
 
+[인프라 패치 검사](https://github.com/ljkhyeong/happyGallery/pull/233)에서는 Trivy로 기존 이미지와 패치 후보를 비교합니다. 위험 항목이 줄고 신규 CRITICAL, OS 지원 종료, 인증 정보 노출이 없으면 Renovate에 대기 중인 패치 PR 생성을 요청합니다. 병합 전에는 기준 브랜치의 코드로 다시 검사합니다. 위험 항목이 늘거나 신규 CRITICAL이 있으면 병합을 차단합니다. 전체 건수가 줄어도 신규 HIGH가 있을 수 있어 새로 추가된 항목을 따로 확인합니다.
+
+main의 Gradle 설정이나 의존성 잠금 파일이 바뀌면 Gradle Dependency Submission 워크플로가 GitHub Dependency Graph에 의존성 정보를 등록합니다.
+
 ## PR 검증과 배포 조건
 
-PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과 비교해 누적 변경을 검사합니다. 지정한 문서만 변경되면 빌드·E2E·이미지 검사·배포를 생략합니다. OpenAPI 명세 변경은 전체 검사 대상입니다.
+PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과 비교해 누적 변경을 검사합니다. [지정한 문서만 변경되면](https://github.com/ljkhyeong/happyGallery/pull/237) 호환성과 의존성 정책 등은 검사하고 앱 빌드, E2E 테스트, 이미지 검사와 앱 배포는 생략합니다. 이전 실행이 취소돼 아직 배포하지 않은 코드가 있거나 OpenAPI 명세와 실행 스크립트가 바뀐 경우에는 전체 검사를 실행합니다. 최초 배포, 수동 실행과 정기 회귀 테스트도 전체 검사 대상입니다.
 
 -   백엔드는 모듈별 테스트와 OpenAPI 명세 검증을 실행합니다. 프론트엔드는 단위 테스트, 린트, Orval 생성 코드 검증과 빌드를 진행합니다. Playwright로 주요 사용자 흐름을 확인합니다.
 -   Kubernetes 매니페스트와 CSP를 검증합니다. Trivy의 Kubernetes 설정 검사에서 나온 HIGH·CRITICAL 항목은 7일간 보고서로 보관하며, 해당 발견만으로 배포를 차단하지 않습니다.
@@ -36,9 +40,17 @@ PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과
 
 이미지 푸시와 GitOps 브랜치 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰는 것을 막습니다. GitOps 브랜치에 이미지 digest를 기록하면 Argo CD가 k3s에 반영합니다. [롤링 배포 중 호환성 검사](./happygallery-rolling.md)에서는 이전 API와 Worker가 사용 중인 DB 컬럼을 먼저 삭제하지 않도록 합니다.
 
+## Ansible로 서버 이전 준비
+
+[서버 재구축 플레이북](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c/deploy/ansible/rebuild.md)은 Ubuntu에 패키지와 k3s, cert-manager, Argo CD를 설치하고 백업 서비스와 배포 도구를 설정합니다. 기존 장비에 초기 설정을 다시 적용하지 않도록 재구축 전용 인벤토리와 설치 이력을 확인합니다. OS 설치, 인증 정보 복원과 DNS 전환은 별도 작업입니다.
+
+[호스트 설정 CI](https://github.com/ljkhyeong/happyGallery/actions/runs/51212872041)에서 격리된 Ubuntu 컨테이너로 반복 적용, 중복 예약 차단, 검증 실패 시 설정 복구를 확인했습니다. k3s는 모의 실행했습니다. 실제 장비 이전과 운영 데이터 복원은 별도로 검증해야 합니다.
+
+[백업 예약 전용 Argo CD 애플리케이션](https://github.com/ljkhyeong/happyGallery/pull/238)을 등록하면 전체 백업 시각과 binlog 보관 주기를 앱 배포와 별개로 관리할 수 있습니다. 예약만 변경하면 CI에서 설정값을 검사하고 GitOps 브랜치의 예약 설정만 갱신합니다. 앱을 롤백해도 백업 예약은 최신 설정을 유지합니다.
+
 ## 배포 전 백업과 실패 시 자동 롤백
 
-매일 새벽 3시에 온라인 백업을 예약하고 배포와 겹치지 않도록 잠금을 설정했습니다. Argo CD의 PreSync 훅에서 최근 30분 이내에 생성한 Cloudflare R2 백업의 무결성을 확인하고 재사용합니다. 조건에 맞는 백업이 없으면 새로 백업합니다.
+매일 새벽 3시에 온라인 백업을 예약하고 배포와 겹치지 않도록 잠금을 설정했습니다. Argo CD의 PreSync 훅에서 최근 30분 이내에 생성한 Cloudflare R2 백업의 무결성을 확인하고 재사용합니다. DB 마이그레이션이 포함되거나 변경 이력을 확인할 수 없거나 재사용할 백업이 없으면 새로 백업합니다. 새 백업을 만들거나 검증하는 데 실패하면 배포를 중단합니다.
 
 [자동 롤백](https://github.com/ljkhyeong/happyGallery/pull/231)은 운영 서버에 복구 서비스를 설치하고 활성화해야 동작합니다.
 
@@ -58,4 +70,4 @@ Prometheus로 Argo CD 동기화 실패, 상태 수집 누락과 배포 지연을
 
 [main 브랜치의 Production 실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/50626404735)에서 백엔드 의존성 준비, 패키징과 테스트, 컨테이너 보안 검사, GHCR 푸시와 GitOps 브랜치 갱신까지 성공한 것을 확인했습니다. Argo CD의 운영 반영과 자동 롤백 실행 여부는 이 기록만으로 확인할 수 없습니다.
 
-[업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/04460185f92e7f05a374e89634dd09a00634868e/deploy/k3s/dependency-updates.md) · [CI/CD 구성](https://github.com/ljkhyeong/happyGallery/blob/04460185f92e7f05a374e89634dd09a00634868e/deploy/k3s/cicd.md)
+[업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c107feb3e86b137d41d9664e9a6f0900a/deploy/k3s/dependency-updates.md) · [CI/CD 구성](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c107feb3e86b137d41d9664e9a6f0900a/deploy/k3s/cicd.md)
