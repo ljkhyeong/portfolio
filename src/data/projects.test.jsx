@@ -53,7 +53,7 @@ describe("project summary data", () => {
             decision: expect.stringContaining("독립 트랜잭션"),
         })
         expect(passRefundProblem).toMatchObject({
-            title: "이용권 변경 시 기존 구매 조건 보존",
+            title: "이용권 가격이 바뀌어도 기존 고객의 구매 조건을 어떻게 보장할까?",
             decision: expect.stringContaining("순서대로 비관적 락"),
             boundary: expect.stringContaining("관리자 재처리"),
         })
