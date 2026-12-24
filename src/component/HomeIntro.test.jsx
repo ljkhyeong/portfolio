@@ -9,7 +9,7 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
         </MemoryRouter>,
     )
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("DevSecOps 지향")
-    expect(screen.getByText(/풀스택 개발자 임정규/)).toBeVisible()
+    expect(screen.getByText(/Product Engineer 임정규/)).toBeVisible()
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^DevSecOps 지향$/)
     const rows = document.querySelectorAll(".case-question")
     expect(rows).toHaveLength(3)

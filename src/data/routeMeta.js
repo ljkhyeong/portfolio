@@ -1,12 +1,13 @@
+import { portfolioProfile } from "./profile.js"
 import { projectOgImagesByRoute } from "./projectOg.js"
 import { warrantOperation } from "./warrantEvidence.js"
 
 export const siteUrl = "https://ljkportfolio.netlify.app"
 
 export const defaultRouteMeta = {
-    title: "임정규 | 풀스택 개발자",
+    title: `${portfolioProfile.name} | ${portfolioProfile.role}`,
     description:
-        "임정규 개발자의 포트폴리오입니다. 전자영장 연계와 군사법 시스템 개발 경험을 소개합니다. HappyGallery에서는 CI/CD 파이프라인에 Trivy를 연동해 취약점 검사와 배포를 자동화했습니다.",
+        "전자영장 연계로 팩스와 이메일 업무를 전자화한 경험과 HappyGallery에서 주문·예약 정책을 설계하고 개발·배포·운영한 과정을 소개합니다.",
     image: "/og-cover.png",
 }
 
@@ -56,7 +57,7 @@ export const routeMeta = Object.fromEntries(
             image: projectOgImagesByRoute[route] ?? meta.image,
             imageAlt: projectOgImagesByRoute[route]
                 ? `${meta.title.split(" | ")[0]}의 핵심 처리 흐름`
-                : "풀스택 개발자 임정규의 프로젝트 경험을 소개하는 포트폴리오 홈 화면",
+                : `${portfolioProfile.role} ${portfolioProfile.name}의 프로젝트 경험을 소개하는 포트폴리오 홈 화면`,
         },
     ]),
 )

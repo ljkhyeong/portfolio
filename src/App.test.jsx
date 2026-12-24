@@ -14,7 +14,7 @@ test.each(["/", "/portfolio/print"])(
             expect(
                 screen.getByRole("link", { name: "임정규 소개" }).querySelector("img"),
             ).toHaveAttribute("src", expect.stringContaining("github-profile.jpg"))
-            expect(screen.getByText("풀스택 개발자 임정규")).toBeVisible()
+            expect(screen.getByText("Product Engineer 임정규")).toBeVisible()
             expect(screen.getByText("LG CNS 컨소시엄, 5개 기관 연계 시스템")).toBeVisible()
             expect(screen.getByText("국방부 산하 4개 기관 연계 시스템")).toBeVisible()
             expect(screen.getByText("FOR UPDATE SKIP LOCKED")).not.toBeVisible()

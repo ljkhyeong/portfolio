@@ -290,14 +290,25 @@
     font-weight: 520;
     letter-spacing: -0.025em;
 }
-.landing-approach {
+.landing-product {
     margin-top: 12px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 650;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+.landing-approach {
+    margin-top: 9px;
     color: #135e4c;
     font-size: clamp(16px, 1.4vw, 18px);
     font-weight: 600;
     line-height: 1.55;
     letter-spacing: -0.025em;
     text-wrap: balance;
+}
+.landing-approach > span {
+    text-wrap: pretty;
+    display: block;
 }
 .landing-copy {
     margin: 9px 0 34px;

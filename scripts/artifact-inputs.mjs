@@ -72,6 +72,7 @@ export const projectOgSourceTargets = [
     "og-preview.html",
     "src/component/share/og-entry.jsx",
     "src/component/share/ProjectOgPreview.jsx",
+    "src/data/profile.js",
     "src/data/projectOg.js",
     "src/data/projectSummaries.js",
     "src/data/warrantEvidence.js",

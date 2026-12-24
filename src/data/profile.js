@@ -1,5 +1,6 @@
 export const portfolioProfile = {
     name: "임정규",
+    role: "Product Engineer",
     location: "서울",
     email: "jolri24@naver.com",
     phone: "010 3972 6284",

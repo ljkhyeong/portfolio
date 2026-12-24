@@ -35,7 +35,7 @@ const HomeIntro = ({ print = false }) =>
     print ? (
         <section className="home-intro" id="top" aria-labelledby="home-hero-title">
             <h1 id="home-hero-title" data-route-heading="/">
-                {portfolioProfile.name} <span>{homeHeroContent.role}</span>
+                {portfolioProfile.name} <span>{portfolioProfile.role}</span>
             </h1>
             <p className="home-lead">{homeHeroContent.headline}</p>
             <p>{homeHeroContent.summary}</p>
@@ -44,15 +44,16 @@ const HomeIntro = ({ print = false }) =>
         <section className="landing-intro" id="top" aria-labelledby="home-hero-title">
             <div className="landing-byline">
                 <p className="landing-role">
-                    {homeHeroContent.role} {portfolioProfile.name}
+                    {portfolioProfile.role} {portfolioProfile.name}
                 </p>
                 <h1 id="home-hero-title" data-route-heading="/">
                     {homeHeroContent.title}
                 </h1>
             </div>
+            <p className="landing-product">{homeHeroContent.productIntroduction}</p>
             <p className="landing-approach">
                 {homeHeroContent.approach}
-                <br />({homeHeroContent.approachNote})
+                <span>({homeHeroContent.approachNote})</span>
             </p>
             <p className="landing-copy">
                 {homeHeroContent.introduction}

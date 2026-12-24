@@ -1,3 +1,4 @@
+import { portfolioProfile } from "../../data/profile"
 import { projectOgCardsById } from "../../data/projectOg"
 import "../../css/ProjectOg.css"
 
@@ -67,7 +68,9 @@ const ProjectOgPreview = ({ imageId }) => {
                 <span className="project-og__brand">
                     ljkhyeong<span aria-hidden="true"> / </span>PORTFOLIO
                 </span>
-                <span>풀스택 개발자 임정규</span>
+                <span>
+                    {portfolioProfile.role} {portfolioProfile.name}
+                </span>
             </header>
             <div className="project-og__body">
                 <section className="project-og__copy">
