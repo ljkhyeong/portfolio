@@ -1,0 +1,29 @@
+name: 검색 API 릴리스 전달
+
+on:
+    workflow_run:
+        workflows: ["공개 문서 검색 API 검증"]
+        types: [completed]
+        branches: [main]
+
+permissions: {}
+
+jobs:
+    dispatch:
+        if: >-
+            github.repository == 'ljkhyeong/portfolio' &&
+            github.event.workflow_run.head_repository.full_name == github.repository &&
+            github.event.workflow_run.path == '.github/workflows/knowledge-api.yml' &&
+            github.event.workflow_run.conclusion == 'success' &&
+            (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        environment: gitops-dispatch
+        steps:
+            - name: 검증된 API 게시 실행 번호 전달
+              uses: ljkhyeong/shared-workflows/actions/dispatch-gitops@d7f3021d885daac2d45a6c7ab06946a02517412f
+              with:
+                  client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+                  workflow: portfolio.yml
+                  release: ${{ github.event.workflow_run.id }}
