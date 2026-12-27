@@ -64,6 +64,10 @@ tasks.register('integrationTest', Test) {
     useJUnitPlatform {
         includeTags 'integration'
     }
+    def testImage = providers.gradleProperty('knowledgeTestImage')
+    if (testImage.isPresent()) {
+        systemProperty 'knowledge.test.image', testImage.get()
+    }
     environment 'DOCKER_AUTH_CONFIG', '{"auths":{}}'
     shouldRunAfter tasks.named('test')
 }
