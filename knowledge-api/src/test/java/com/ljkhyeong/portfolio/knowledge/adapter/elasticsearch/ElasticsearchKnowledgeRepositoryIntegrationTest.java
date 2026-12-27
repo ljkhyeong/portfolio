@@ -43,10 +43,13 @@ class ElasticsearchKnowledgeRepositoryIntegrationTest {
 
     private static final KnowledgeFilter ALL = new KnowledgeFilter(List.of(), List.of(), List.of());
 
+    private static final String TEST_IMAGE = System.getProperty(
+            "knowledge.test.image", "portfolio-knowledge-elasticsearch:9.6.0-nori");
+
     @Container
     @ServiceConnection
     private static final ElasticsearchContainer ELASTICSEARCH = new ElasticsearchContainer(
-            DockerImageName.parse("portfolio-knowledge-elasticsearch:9.6.0-nori")
+            DockerImageName.parse(TEST_IMAGE)
                     .asCompatibleSubstituteFor("docker.elastic.co/elasticsearch/elasticsearch")
     ).withEnv("xpack.security.enabled", "false")
             .withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m")
