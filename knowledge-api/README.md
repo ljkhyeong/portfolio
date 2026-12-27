@@ -288,6 +288,19 @@ CORS 기본 허용 주소는 다음 두 개이며 와일드카드를 사용하�
 
 운영 주소가 달라지면 `KNOWLEDGE_CORS_ALLOWED_ORIGINS`에 쉼표로 구분해 설정합니다.
 
+## 이미지별 CI와 배포 정보
+
+| 워크플로                      | 빌드 대상                                     | 호환성 검증                                                     | 게시 결과                                                                                        |
+| ----------------------------- | --------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `knowledge-api.yml`           | API 코드와 공개 검색 자료를 포함한 API 이미지 | `ES_DIGEST`로 고정한 GHCR 이미지로 통합 테스트와 검색 품질 평가 | `knowledge-release`의 `release.json`에 소스 커밋, API digest, 테스트한 Elasticsearch digest 기록 |
+| `knowledge-elasticsearch.yml` | `elasticsearch.Dockerfile`로 만든 Nori 이미지 | 후보 이미지로 API 통합 테스트                                   | `knowledge-elasticsearch-release`의 `release.json`에 소스 커밋과 Elasticsearch digest 기록       |
+
+각 워크플로는 자체 이미지를 검사합니다. PR과 매주 월요일의 검색 엔진 정기 검사는 이미지를 게시하지 않습니다. main 푸시와 main 수동 실행만 `knowledge-publish.yml`을 호출해 검증된 이미지 한 개를 게시합니다. 공통 게시 파일이 바뀌면 두 워크플로가 모두 실행됩니다.
+
+검색 엔진 버전을 올릴 때는 먼저 검색 엔진 CI의 게시 결과를 확인합니다. 이후 별도 PR로 API 워크플로의 `ES_DIGEST`를 새 digest로 바꾸고 검색 평가를 통과한 조합을 GitOps에 반영합니다. API의 `source`는 API를 빌드한 커밋이며 두 이미지의 태그는 서로 다를 수 있습니다. 기존 태그의 재게시가 필요하면 해당 실행에서 실패한 게시 작업만 재실행합니다.
+
+로컬에서 특정 이미지로 통합 테스트를 실행할 때는 이미지를 먼저 준비한 뒤 `./gradlew -PknowledgeTestImage=이미지명:태그 integrationTest`를 실행합니다. 생략하면 아래 기본 태그를 사용합니다.
+
 ## 검증
 
 ```bash
