@@ -6,6 +6,10 @@ on:
         branches: [main]
         paths:
             - "knowledge-api/**"
+            - "!knowledge-api/elasticsearch.Dockerfile"
+            - "!knowledge-api/README.md"
+            - "!knowledge-api/docker-compose.yml"
+            - ".github/workflows/knowledge-publish.yml"
             - "public/docs/**"
             - "public/knowledge/**"
             - "scripts/generate-knowledge-corpus.mjs"
@@ -22,6 +26,10 @@ on:
     pull_request:
         paths:
             - "knowledge-api/**"
+            - "!knowledge-api/elasticsearch.Dockerfile"
+            - "!knowledge-api/README.md"
+            - "!knowledge-api/docker-compose.yml"
+            - ".github/workflows/knowledge-publish.yml"
             - "public/docs/**"
             - "public/knowledge/**"
             - "scripts/generate-knowledge-corpus.mjs"
@@ -45,7 +53,10 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
         env:
-            ES_IMAGE: portfolio-knowledge-elasticsearch:9.6.0-nori
+            ES_DIGEST: sha256:8218b8595c91fd8d4b08604cb75c365a2ca5e78562c31c414592f27b744bd4e3
+            ES_IMAGE: portfolio-knowledge-elasticsearch:verified
+        outputs:
+            tested-es: ${{ steps.es.outputs.digest }}
 
         steps:
             - name: 저장소 확인
@@ -73,12 +84,17 @@ jobs:
                   npm run knowledge:generate
                   git diff --exit-code -- public/knowledge/portfolio.json
 
-            - name: 한국어 검색 이미지 준비
-              run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -f knowledge-api/elasticsearch.Dockerfile -t "$ES_IMAGE" .
+            - name: 검증할 검색 엔진을 고정된 digest로 가져오기
+              id: es
+              run: |
+                  ref="ghcr.io/ljkhyeong/portfolio-knowledge-elasticsearch@$ES_DIGEST"
+                  docker pull "$ref"
+                  docker tag "$ref" "$ES_IMAGE"
+                  echo "digest=$ES_DIGEST" >> "$GITHUB_OUTPUT"
 
             - name: 검색 API 검증
               working-directory: knowledge-api
-              run: ./gradlew --no-daemon test integrationTest bootJar
+              run: ./gradlew --no-daemon -PknowledgeTestImage="$ES_IMAGE" test integrationTest bootJar
 
             - name: Elasticsearch 통합 테스트 실행 확인
               working-directory: knowledge-api
@@ -117,13 +133,6 @@ jobs:
                   image: portfolio-knowledge-api:production
                   report: api-scan.json
 
-            - name: 공통 한국어 검색 이미지 검사
-              if: ${{ !cancelled() && hashFiles('api-scan.json') != '' }}
-              uses: ljkhyeong/shared-workflows/actions/scan@72ca6d10c0e365b15cb9c5858395b146105f4cb2
-              with:
-                  image: ${{ env.ES_IMAGE }}
-                  report: es-scan.json
-
             - name: 검사 결과 보관
               if: always()
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -142,16 +151,15 @@ jobs:
                   if-no-files-found: ignore
 
             - name: 검증한 이미지 저장
-              if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+              if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
               run: |
-                  docker tag "$ES_IMAGE" portfolio-knowledge-elasticsearch:production
-                  docker save portfolio-knowledge-api:production portfolio-knowledge-elasticsearch:production | gzip -1 > "$RUNNER_TEMP/knowledge.tar.gz"
+                  docker save portfolio-knowledge-api:production | gzip -1 > "$RUNNER_TEMP/knowledge.tar.gz"
 
             - name: 게시 작업으로 전달
-              if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+              if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
               with:
-                  name: verified-knowledge-images
+                  name: verified-knowledge-api
                   path: ${{ runner.temp }}/knowledge.tar.gz
                   retention-days: 1
                   compression-level: 0
@@ -159,42 +167,11 @@ jobs:
 
     publish:
         needs: test
-        if: github.repository == 'ljkhyeong/portfolio' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        runs-on: ubuntu-latest
-        timeout-minutes: 20
-        concurrency: knowledge-publish
+        if: github.repository == 'ljkhyeong/portfolio' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         permissions:
             contents: read
             packages: write
-        steps:
-            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-              with:
-                  name: verified-knowledge-images
-                  path: ${{ runner.temp }}
-            - name: 검증 이미지 복원 및 최신 커밋 확인
-              env:
-                  GH_TOKEN: ${{ github.token }}
-              run: |
-                  docker load -i "$RUNNER_TEMP/knowledge.tar.gz"
-                  test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-            - id: es
-              uses: ljkhyeong/shared-workflows/actions/publish-ghcr@72ca6d10c0e365b15cb9c5858395b146105f4cb2
-              with:
-                  image: portfolio-knowledge-elasticsearch
-                  token: ${{ github.token }}
-            - id: api
-              uses: ljkhyeong/shared-workflows/actions/publish-ghcr@72ca6d10c0e365b15cb9c5858395b146105f4cb2
-              with:
-                  image: portfolio-knowledge-api
-                  token: ${{ github.token }}
-            - name: GitOps 승격용 이미지 식별자 생성
-              env:
-                  API_DIGEST: ${{ steps.api.outputs.digest }}
-                  ES_DIGEST: ${{ steps.es.outputs.digest }}
-              run: |
-                  jq -n '{source:env.GITHUB_SHA,api:env.API_DIGEST,elasticsearch:env.ES_DIGEST}' > release.json
-            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-              with:
-                  name: knowledge-release
-                  path: release.json
-                  if-no-files-found: error
+        uses: ./.github/workflows/knowledge-publish.yml
+        with:
+            component: api
+            tested-es: ${{ needs.test.outputs.tested-es }}
