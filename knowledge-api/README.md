@@ -8,7 +8,7 @@
 -   Spring Boot 4.1.4
 -   Spring AI 2.0.0
 -   Elasticsearch 9.6.0 + 한국어 분석기 Nori
--   Elasticsearch Java Client 9.4.2(Spring Boot 관리 버전)
+-   Elasticsearch Java Client 9.4.10(Spring Boot 관리 버전)
 -   운영 AI: OpenAI
 -   로컬 AI: Ollama
 
