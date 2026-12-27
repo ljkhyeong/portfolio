@@ -53,7 +53,6 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
         env:
-            ES_DIGEST: sha256:8218b8595c91fd8d4b08604cb75c365a2ca5e78562c31c414592f27b744bd4e3
             ES_IMAGE: portfolio-knowledge-elasticsearch:verified
         outputs:
             tested-es: ${{ steps.es.outputs.digest }}
@@ -87,6 +86,8 @@ jobs:
             - name: 검증할 검색 엔진을 고정된 digest로 가져오기
               id: es
               run: |
+                  ES_DIGEST=$(cat knowledge-api/elasticsearch.digest)
+                  [[ "$ES_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
                   ref="ghcr.io/ljkhyeong/portfolio-knowledge-elasticsearch@$ES_DIGEST"
                   docker pull "$ref"
                   docker tag "$ref" "$ES_IMAGE"

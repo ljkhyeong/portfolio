@@ -90,3 +90,45 @@ jobs:
         uses: ./.github/workflows/knowledge-publish.yml
         with:
             component: elasticsearch
+
+    propose:
+        needs: publish
+        if: github.repository == 'ljkhyeong/portfolio' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: write
+            pull-requests: write
+            actions: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+            - name: 검색 엔진 변경 PR 생성 및 API 검증 시작
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  DIGEST: ${{ needs.publish.outputs.digest }}
+              run: |
+                  file=knowledge-api/elasticsearch.digest
+                  [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+                  printf '%s\n' "$DIGEST" > "$file"
+                  git add -- "$file"
+                  if git diff --cached --quiet; then exit 0; fi
+                  test "$(git diff --cached --name-only)" = "$file"
+                  test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+                  branch="automation/es-$GITHUB_RUN_ID"
+                  if git ls-remote --exit-code origin "refs/heads/$branch"; then
+                    git fetch origin "refs/heads/$branch"
+                    test "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$(git write-tree)"
+                  else
+                    git config user.name 'github-actions[bot]'
+                    git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                    git commit -m "ci: 검색 엔진 이미지 갱신"
+                    git push origin "HEAD:refs/heads/$branch"
+                  fi
+                  state=$(gh pr list --base main --head "$branch" --state all --json state --jq '.[0].state // empty')
+                  if [[ -z "$state" ]]; then
+                    gh pr create --base main --head "$branch" --title "ci: 검색 엔진 이미지 갱신" \
+                      --body "게시 결과 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID · $DIGEST. API 통합 테스트와 검색 평가를 확인한 뒤 병합하세요."
+                  elif [[ "$state" != OPEN ]]; then
+                    exit 0
+                  fi
+                  gh workflow run knowledge-api.yml --ref "$branch"

@@ -2,6 +2,9 @@ name: 검증한 검색 이미지 한 개 게시
 
 on:
     workflow_call:
+        outputs:
+            digest:
+                value: ${{ jobs.publish.outputs.digest }}
         inputs:
             component:
                 type: string
@@ -15,6 +18,8 @@ jobs:
         if: github.repository == 'ljkhyeong/portfolio' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         runs-on: ubuntu-latest
         timeout-minutes: 20
+        outputs:
+            digest: ${{ steps.image.outputs.digest }}
         concurrency: knowledge-publish-${{ inputs.component }}
         permissions:
             contents: read
@@ -41,7 +46,7 @@ jobs:
                   docker load -i "$RUNNER_TEMP/knowledge.tar.gz"
                   test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
             - id: image
-              uses: ljkhyeong/shared-workflows/actions/publish-ghcr@72ca6d10c0e365b15cb9c5858395b146105f4cb2
+              uses: ljkhyeong/shared-workflows/actions/publish-ghcr@2ee42d882f3b5ed57ef79596d56592f6cef3f63c
               with:
                   image: portfolio-knowledge-${{ inputs.component }}
                   token: ${{ github.token }}
