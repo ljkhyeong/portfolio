@@ -45,7 +45,7 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
         env:
-            ES_IMAGE: portfolio-knowledge-elasticsearch:9.4.8-nori
+            ES_IMAGE: portfolio-knowledge-elasticsearch:9.6.0-nori
 
         steps:
             - name: 저장소 확인

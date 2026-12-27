@@ -1,2 +1,2 @@
-FROM docker.elastic.co/elasticsearch/elasticsearch:9.4.8
+FROM docker.elastic.co/elasticsearch/elasticsearch-wolfi:9.6.0
 RUN bin/elasticsearch-plugin install --batch analysis-nori
