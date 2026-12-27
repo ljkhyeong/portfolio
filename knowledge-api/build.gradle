@@ -2,7 +2,7 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.1.4'
+    id 'org.springframework.boot' version '4.1.0'
 }
 
 group = 'com.ljkhyeong.portfolio'
@@ -20,7 +20,6 @@ repositories {
 
 dependencies {
     implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation platform('com.fasterxml.jackson:jackson-bom:2.22.4')
     implementation platform('org.springframework.ai:spring-ai-bom:2.0.0')
     annotationProcessor platform(SpringBootPlugin.BOM_COORDINATES)
 
