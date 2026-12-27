@@ -46,7 +46,7 @@ class ElasticsearchKnowledgeRepositoryIntegrationTest {
     @Container
     @ServiceConnection
     private static final ElasticsearchContainer ELASTICSEARCH = new ElasticsearchContainer(
-            DockerImageName.parse("portfolio-knowledge-elasticsearch:9.6.0-nori")
+            DockerImageName.parse("portfolio-knowledge-elasticsearch:9.4.8-nori")
                     .asCompatibleSubstituteFor("docker.elastic.co/elasticsearch/elasticsearch")
     ).withEnv("xpack.security.enabled", "false")
             .withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m")
