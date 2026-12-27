@@ -5,9 +5,9 @@
 ## 실행 구성
 
 -   Java 21
--   Spring Boot 4.1.0
+-   Spring Boot 4.1.4
 -   Spring AI 2.0.0
--   Elasticsearch 9.4.8 + 한국어 분석기 Nori
+-   Elasticsearch 9.6.0 + 한국어 분석기 Nori
 -   Elasticsearch Java Client 9.4.2(Spring Boot 관리 버전)
 -   운영 AI: OpenAI
 -   로컬 AI: Ollama
@@ -291,7 +291,7 @@ CORS 기본 허용 주소는 다음 두 개이며 와일드카드를 사용하�
 ## 검증
 
 ```bash
-docker build -f elasticsearch.Dockerfile -t portfolio-knowledge-elasticsearch:9.4.8-nori ..
+docker build -f elasticsearch.Dockerfile -t portfolio-knowledge-elasticsearch:9.6.0-nori ..
 ./gradlew test
 ./gradlew integrationTest
 ./gradlew bootJar
