@@ -57,7 +57,7 @@ class SpringAiAnswerGenerationAdapterTest {
         verify(chatModel).call(prompt.capture());
         assertThat(prompt.getValue().getSystemMessage().getText()).contains("제공된 근거만 사용해");
         assertThat(prompt.getValue().getUserMessage().getText())
-                .contains("알림은 어떻게 복구하나요?", "[1] BATON / 알림 복구", "{재처리} 근거");
+                .contains("알림은 어떻게 복구하나요?", "허용 citationId 목록: 1", "citationId=\"1\"\nBATON / 알림 복구", "{재처리} 근거");
         assertThat(answer.answerable()).isTrue();
         assertThat(answer.paragraphs().getFirst().text()).isEqualTo("알림 이벤트를 다시 처리합니다.");
         assertThat(answer.paragraphs().getFirst().citationIds()).containsExactly("1");
