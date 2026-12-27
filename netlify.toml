@@ -2,6 +2,9 @@
 command = "npm test && npm run build"
 publish = "build"
 
+[context.production]
+command = "npm test && VITE_KNOWLEDGE_API_BASE_URL=https://happy-gallery.com/portfolio VITE_KNOWLEDGE_TURNSTILE_SITE_KEY=0x4AAAAAAHEXwpy5UZPDEkIA npm run build"
+
 [build.environment]
 NODE_VERSION = "22"
 
