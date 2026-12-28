@@ -3,7 +3,7 @@ import HighlightedText from "./HighlightedText"
 import { Link } from "react-router-dom"
 import { assetPath } from "../utils/assetPath"
 import { coverImageOf, coverVariantsOf } from "../utils/coverImage"
-import { projectSummariesById } from "../data/projectSummaries"
+import { projectSummaries } from "../data/projectSummaries"
 import { formatPeriod } from "../data/profile"
 
 const ProjectLinks = ({ project }) => (
@@ -34,8 +34,7 @@ const ProjectLinks = ({ project }) => (
     </p>
 )
 
-const Projects = ({ print = false }) => {
-    const project = projectSummariesById.happygallery
+const ProjectCover = ({ project }) => {
     const shot = project.coverScreenshot
     const image = coverImageOf(shot)
     const srcSet = [...coverVariantsOf(image), image]
@@ -43,15 +42,41 @@ const Projects = ({ print = false }) => {
         .join(", ")
 
     return (
-        <section className="home-section" id="work">
-            <SectionHeading icon="projects">개인 프로젝트</SectionHeading>
-            <article className="home-feature">
+        <figure className="home-shot">
+            <Link to={project.route} aria-label={`${project.title} ${shot.label} 화면과 상세 보기`}>
+                <img
+                    src={assetPath(image.src)}
+                    srcSet={srcSet}
+                    sizes="(max-width: 760px) 100vw, 370px"
+                    alt={shot.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                    decoding="async"
+                />
+            </Link>
+            <figcaption>
+                <strong>{shot.label}</strong> {shot.note}
+            </figcaption>
+        </figure>
+    )
+}
+
+const personalProjects = projectSummaries.filter((project) => project.projectType === "personal")
+
+const Projects = ({ print = false }) => (
+    <section className="home-section" id="work" aria-labelledby="personal-projects-title">
+        <SectionHeading icon="projects" id="personal-projects-title">
+            개인 프로젝트
+        </SectionHeading>
+        {personalProjects.map((project) => (
+            <article className="home-feature" key={project.id}>
                 <div>
                     <h3>
                         <Link to={project.route}>{project.title}</Link>{" "}
                         <small>{formatPeriod(project.period)}</small>
                     </h3>
-                    {print ? (
+                    {print && project.homeStory ? (
                         <>
                             <p>{project.homeSummary}</p>
                             <p>
@@ -67,28 +92,20 @@ const Projects = ({ print = false }) => {
                     )}
                     <ProjectLinks project={project} />
                 </div>
-                <figure className="home-shot">
+                {project.coverScreenshot && <ProjectCover project={project} />}
+                {!print && project.exampleQuestion && (
                     <Link
-                        to={project.route}
-                        aria-label={`${project.title} ${shot.label} 화면과 상세 보기`}
+                        className="home-search-example"
+                        to={`${project.liveSite.href}?q=${encodeURIComponent(project.exampleQuestion)}`}
                     >
-                        <img
-                            src={assetPath(image.src)}
-                            srcSet={srcSet}
-                            sizes="(max-width: 760px) 100vw, 370px"
-                            alt={shot.alt}
-                            width={image.width}
-                            height={image.height}
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <strong>{project.exampleQuestion}</strong>
+                        <span>
+                            이 질문으로 검색 <span aria-hidden="true">→</span>
+                        </span>
                     </Link>
-                    <figcaption>
-                        <strong>{shot.label}</strong> {shot.note}
-                    </figcaption>
-                </figure>
+                )}
             </article>
-        </section>
-    )
-}
+        ))}
+    </section>
+)
 export default Projects

@@ -56,6 +56,20 @@
         "criteria": "Jenkins·JEUS·Tibero에서 확인한 단계를 설명한다."
     },
     {
+        "id": "rag-injection",
+        "question": "문서 검색에서 간접 프롬프트 인젝션에 어떻게 대비했나요?",
+        "projectId": "rag",
+        "titleIncludes": "간접 프롬프트 인젝션",
+        "criteria": "색인할 문서 제한과 시스템 프롬프트의 역할을 구분하고 공격 차단을 보장하지 않는다."
+    },
+    {
+        "id": "rag-citation",
+        "question": "AI 답변이 잘못된 출처를 인용하면 어떻게 처리하나요?",
+        "projectId": "rag",
+        "titleIncludes": "출처를 인용",
+        "criteria": "문단별 인용 검사에 실패하면 검색 결과만 유지하며 답변 내용의 정확도와 구분한다."
+    },
+    {
         "id": "unsupported-salary",
         "question": "개발자의 현재 연봉과 희망 연봉은 얼마인가요?",
         "unanswerable": true,

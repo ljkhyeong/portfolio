@@ -12,7 +12,7 @@ import "../../css/EditorialDiagram.css"
 import "../../css/PortfolioKnowledge.css"
 
 const defaultSuggestionQuestions = [
-    "결제와 환불 중복 처리를 어떻게 막았나요?",
+    projectSummariesById.rag.exampleQuestion,
     "동시 예약이 들어오면 정원 초과를 어떻게 막았나요?",
     "폐쇄망에서 배치 중단 원인을 어떻게 찾았나요?",
     "서버 중단 뒤 미전송 알림을 어떻게 재처리했나요?",

@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og-cover.png",
-    "sourceSha256": "a0dcf034d1853f9a8d24cf3098f07f6853b5580ebec9369e7f6ee86eb77559dc",
-    "artifactSha256": "af74dcb35f03ed6923ecb033b675e58bcbfb980b366a4b64ab2d44950aa8a18b",
+    "sourceSha256": "f441895a3ca0c14516618a2042318796ce413ba6f2ad2c0245f78ef1c069edfe",
+    "artifactSha256": "95f23a56ce9f183b710a9bb70de202227f27842e1371d1591bc5a0bbc5b95cc4",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",
-        "version": "Google Chrome for Testing 153.0.8010.12",
+        "version": "Google Chrome 159.0.8154.113",
         "platform": "darwin",
         "architecture": "arm64"
     }

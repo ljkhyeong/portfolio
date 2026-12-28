@@ -175,9 +175,14 @@ body.portfolio-print-mode {
     .portfolio-web-print .home-contact {
         padding: 26px 0;
     }
-    /* 두 번째 쪽에 기술 스택과 연락처가 함께 들어가도록 섹션 간격만 줄인다. */
+    /* A4에서도 모바일용 날짜 줄바꿈과 기술 스택의 행 간격을 그대로 쓰지 않는다. */
     .portfolio-web-print :is(#work, #skills, #education, #study, #contact) {
-        padding-block: 17px;
+        padding-block: 12px;
+        line-height: 1.5;
+    }
+    .portfolio-web-print .home-section small {
+        display: inline-block;
+        margin: 0;
     }
     .portfolio-web-print #work {
         break-before: page;
@@ -186,8 +191,27 @@ body.portfolio-print-mode {
         grid-template-columns: 1.45fr 1fr;
         gap: 20px;
     }
+    .portfolio-web-print .home-feature + .home-feature {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+    .portfolio-web-print :is(.home-section > h3, .home-feature, .home-section dl) {
+        margin-top: 14px;
+    }
+    .portfolio-web-print .home-section .home-card__links {
+        margin-top: 8px;
+    }
     .portfolio-web-print .home-section dl div {
         grid-template-columns: 130px 1fr;
+        margin-top: 3px;
+    }
+    .portfolio-web-print #study {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+    .portfolio-web-print #study .home-card__links {
+        margin: 0;
     }
     .portfolio-web-print .home-contact {
         flex-direction: row;

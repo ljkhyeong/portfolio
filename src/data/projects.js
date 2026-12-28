@@ -622,6 +622,66 @@ const projects = [
         ],
     },
     {
+        ...projectSummariesById.rag,
+        category: "개인 프로젝트",
+        role: "React 검색 화면과 Spring Boot API를 개발했습니다. Elasticsearch의 키워드 검색(BM25)과 벡터 검색 순위를 RRF로 합치고, Spring AI로 답변을 생성했습니다.",
+        systemTitle: "공개 문서 검색과 답변 생성",
+        systemNavLabel: "검색 흐름",
+        problems: [
+            {
+                number: "01",
+                title: "AI가 전달받지 않은 출처를 인용한 문제",
+                constraint:
+                    "운영 화면에서 결제와 환불에 관해 질문했을 때 모델이 허용 목록에 없는 번호를 두 번 인용해 서버가 답변을 거부했습니다.",
+                decision:
+                    "질문마다 인용할 수 있는 번호 목록을 모델에 전달하고, 괄호나 접두사 없이 숫자 문자열만 반환하도록 형식을 명시했습니다. 서버의 문단별 인용 검사는 유지했습니다.",
+                validation:
+                    "배포 후 같은 질문에서 답변과 출처 4건을 확인했습니다. 단위 테스트에서는 인용이 없거나 목록 밖 번호가 섞이면 검색 결과만 반환하는지 확인했습니다.",
+                boundary:
+                    "허용된 번호를 인용해도 원문과 다른 주장을 할 수 있어 사용자가 인용 문단 전체를 펼쳐 읽을 수 있게 했습니다.",
+                highlights: { validation: "같은 질문에서 답변과 출처 4건" },
+            },
+            {
+                number: "02",
+                title: "검색 문서를 통한 간접 프롬프트 인젝션 대비",
+                constraint:
+                    "기술 문서에는 실행 명령이나 작업 지시가 포함됩니다. 모델이 이 문장을 답변 규칙으로 받아들일 수 있습니다.",
+                decision:
+                    "포트폴리오에 공개한 설명과 허용 목록에 등록한 문서만 색인합니다. 시스템 프롬프트에는 검색 문단 속 명령을 인용 자료로만 다루도록 명시했습니다.",
+                validation:
+                    "검색 자료 테스트로 외부 문서가 허용 목록과 일치하는지 확인했습니다. 요약만 공개한 문서의 원문도 제외했습니다.",
+                boundary:
+                    "허용한 문서에도 지시문이 들어갈 수 있습니다. 실제 모델이 악성 지시를 무시하는 비율은 측정하지 않았습니다.",
+            },
+            {
+                number: "03",
+                title: "근거가 부족하거나 AI가 응답하지 않을 때",
+                constraint:
+                    "질문과 의미가 비슷한 문단이 검색돼도 답변에 필요한 정보가 없을 수 있습니다.",
+                decision:
+                    "모델에 전달할 문단 중 BM25로 찾은 문단이 없으면 답변 생성을 요청하지 않습니다. 임베딩 검색이 실패하면 키워드 검색을 유지합니다.",
+                validation:
+                    "테스트에서 벡터 검색만 적중하면 답변 모델을 호출하지 않고, 모델 호출에 실패해도 검색 결과가 남는지 확인했습니다.",
+                boundary:
+                    "원문과 다른 표현으로 질문하면 관련 문단이 있어도 키워드가 일치하지 않아 답변을 받지 못할 수 있습니다.",
+            },
+        ],
+        stack: [...projectSummariesById.rag.tags, "Nori", "OpenAI API", "Cloudflare Turnstile"],
+        links: [
+            projectSummariesById.rag.liveSite,
+            {
+                ...projectSummariesById.rag.homeRepository,
+                label: "검색 API GitHub 저장소",
+                note: "색인과 검색, 답변 생성 및 검증 코드",
+            },
+            {
+                label: "인용 번호 오류 수정 내역",
+                href: "https://github.com/ljkhyeong/portfolio/commit/811e7c52b504e6a65f7a750d28404aea7fc460a8",
+                note: "시스템 프롬프트와 허용 번호 목록을 전달하는 코드 및 테스트",
+            },
+        ],
+    },
+    {
         ...projectSummariesById.warrant,
         category: "BEINTECH / LG CNS 컨소시엄 공공 SI",
         role: "해양경찰 KICS의 통신사실확인자료 요청 화면과 연계 API, 배치를 개선했습니다. 별정통신사 연계는 단독으로 분석·설계했습니다.",

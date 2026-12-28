@@ -30,6 +30,11 @@ const routeMetaContent = {
             "국방부 산하 4개 기관(군사법원, 군검찰, 군사경찰, 군교정) 연계 시스템에서 수용자 자료 검증 배치, CSRF 토큰 검증, Presigned URL 기반 대용량 파일 업로드 개발과 운영 장애 대응을 맡은 경력 사례",
         image: "/og-cover.png",
     },
+    "/projects/rag": {
+        title: "포트폴리오 문서 검색(RAG) | 임정규 포트폴리오",
+        description:
+            "Elasticsearch와 Spring AI로 구현한 포트폴리오 문서 검색 서비스입니다. 간접 프롬프트 인젝션에 대비한 설계와 AI 답변의 인용 오류를 해결한 과정을 소개합니다.",
+    },
     "/search": {
         title: "백엔드 프로젝트 문서 검색 | 임정규",
         description: "프로젝트의 구현과 설계 문서를 검색하고 관련 문단과 원문을 확인합니다.",

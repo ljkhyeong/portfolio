@@ -1,6 +1,18 @@
 // 문제 해결의 대표 사례. 처리 순서와, 사례 제목 아래에 둘 한 문장(problem)만 둔다.
 // 문제, 방법, 확인, 한계는 projects.js의 문제 데이터가 담는다.
 const featuredProblems = {
+    rag: {
+        problemNumber: "01",
+        problem: "모델은 근거 번호를 고르고, 서버는 그 번호에 해당하는 원문을 연결합니다.",
+        steps: [
+            { title: "근거 번호 부여", description: "검색한 문단마다 번호를 붙여 모델에 전달" },
+            {
+                title: "인용 검사",
+                description: "답변의 각 문단에 인용이 있는지, 허용한 번호인지 대조",
+            },
+            { title: "결과 표시", description: "검사에 실패하면 답변을 숨기고 원문 링크 유지" },
+        ],
+    },
     happygallery: {
         problemNumber: "02",
         problem: "응답이 없다는 이유만으로 결제나 환불을 다시 요청하지 않습니다.",

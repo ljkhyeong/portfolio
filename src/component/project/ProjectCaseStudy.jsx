@@ -139,8 +139,8 @@ const ProjectVisual = ({ project, problems }) => {
         return <WarrantIntegrationDiagram />
     }
 
-    if (project.id === "defense") {
-        return <PortfolioFlowDiagram variant={project.id} />
+    if (project.visual === "defense" || project.visual === "knowledge") {
+        return <PortfolioFlowDiagram variant={project.visual} />
     }
 
     return null

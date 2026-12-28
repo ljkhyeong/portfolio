@@ -1,4 +1,5 @@
 import { warrantOperation, warrantTelecom } from "./warrantEvidence.js"
+
 export const projectSummaries = [
     {
         id: "warrant",
@@ -89,6 +90,30 @@ export const projectSummaries = [
         visual: "defense",
         stage: "종료",
         visibility: "담당 범위만 공개",
+    },
+    {
+        id: "rag",
+        homeCategory: "personal",
+        projectType: "personal",
+        title: "포트폴리오 문서 검색(RAG)",
+        navigationLabel: "문서 검색(RAG)",
+        eyebrow: "공개 기술 문서 검색과 AI 답변",
+        summary:
+            "공개 문서에서 근거를 찾아 답변하는 AI 검색 기능을 개발했습니다. 간접 프롬프트 인젝션에 대비해 문서 속 명령은 인용 자료로만 다루도록 지시했습니다. 모델이 전달받지 않은 출처를 인용하면 서버는 검색 결과만 반환합니다.",
+        homeSummary:
+            "프로젝트 구현에 관해 질문하면 관련 문서를 찾고, AI 답변의 각 문단에서 근거로 쓴 원문을 펼쳐 볼 수 있습니다.",
+        exampleQuestion: "결제와 환불 중복 처리를 어떻게 막았나요?",
+        liveSite: { label: "직접 검색", href: "/search" },
+        homeRepository: {
+            label: "GitHub",
+            href: "https://github.com/ljkhyeong/portfolio/tree/main/knowledge-api",
+        },
+        period: "2026.08.23 — 현재",
+        route: "/projects/rag",
+        tags: ["Java 21", "Spring Boot 4.1", "Spring AI", "Elasticsearch", "React 18"],
+        visual: "knowledge",
+        stage: "운영 중",
+        visibility: "서비스와 저장소 공개",
     },
 ]
 

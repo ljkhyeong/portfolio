@@ -40,6 +40,19 @@ export const projectOgCards = [
             ["군교정 DB 반영", "검증한 수용자 정보 저장"],
         ],
     },
+    {
+        id: "rag",
+        route: "/projects/rag",
+        title: ["포트폴리오", "문서 검색(RAG)"],
+        category: "개인 프로젝트 / Elasticsearch · Spring AI",
+        description: "공개 문서에서 답변의 근거를 찾고\n서버에서 문단별 출처를 검증합니다.",
+        caption: "AI 답변과 원문을 연결하는 과정",
+        steps: [
+            ["공개 문서 검색", "키워드와 벡터 검색 순위를 결합"],
+            ["답변 생성", "검색한 문단과 허용한 인용 번호 전달"],
+            ["인용 검증", "목록 밖 번호가 있으면 검색 결과만 표시"],
+        ],
+    },
 ].map((card) => ({ ...card, image: `/og/${card.id}.png` }))
 
 export const projectOgCardsById = Object.fromEntries(projectOgCards.map((card) => [card.id, card]))

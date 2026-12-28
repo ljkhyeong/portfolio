@@ -138,6 +138,30 @@
     gap: 36px;
     align-items: start;
 }
+.home-feature + .home-feature {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+}
+.home-feature > :only-child {
+    grid-column: 1 / -1;
+}
+.home-search-example {
+    display: grid;
+    gap: 14px;
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--accent-soft);
+    border-radius: 14px;
+    text-wrap: balance;
+}
+.home-search-example strong {
+    font-size: 20px;
+    line-height: 1.45;
+}
+.home-search-example > span {
+    color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+    font-size: 15px;
+    font-weight: 650;
+}
 .home-shot img {
     display: block;
     width: 100%;

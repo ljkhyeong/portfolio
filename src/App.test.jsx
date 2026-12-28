@@ -4,7 +4,7 @@ import App from "./App"
 const lazyRouteLoadOptions = { timeout: 30000 }
 
 test.each(["/", "/portfolio/print"])(
-    "%s 화면은 경력 두 건과 개인 프로젝트 한 건만 소개한다",
+    "%s 화면은 경력과 개인 프로젝트를 두 건씩 소개한다",
     async (path) => {
         window.history.pushState({}, "", path)
         render(<App />)
@@ -25,7 +25,8 @@ test.each(["/", "/portfolio/print"])(
         const career = screen.getByRole("region", { name: "경력" })
         expect(within(career).getAllByRole("article")).toHaveLength(2)
         expect(within(career).getAllByRole("heading", { level: 3 })[0]).toHaveTextContent("전송형")
-        expect(screen.getAllByRole("article")).toHaveLength(3)
+        const personal = screen.getByRole("region", { name: "개인 프로젝트" })
+        expect(within(personal).getAllByRole("article")).toHaveLength(2)
         expect(
             screen.queryByText(/BATON|Hope Commit|IntentTrace|청년정책메이트|GitHub 기여/),
         ).not.toBeInTheDocument()
@@ -48,6 +49,7 @@ test("메인에서 대표 프로젝트를 열고 개인 프로젝트로 돌아�
     }
 })
 const canonicalRouteCases = [
+    ["/projects/rag", "포트폴리오 문서 검색(RAG)", "포트폴리오 문서 검색(RAG) | 임정규 포트폴리오"],
     ["/projects/happygallery", "HappyGallery", "HappyGallery | 임정규 포트폴리오"],
     ["/projects/e-warrant", "전송형 전자영장 시스템", "전송형 전자영장 시스템 | 임정규 포트폴리오"],
     [

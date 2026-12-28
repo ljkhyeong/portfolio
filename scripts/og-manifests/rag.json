@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "artifactPath": "public/og/rag.png",
+    "sourceSha256": "32d6ca2e9447d9778e33d22e1b442ded2ea88f1bed1d2f60a09239adb3d3d0a3",
+    "artifactSha256": "339cc41a0778f3e4333c867110949075c19ea471de211e6b70513bd7d434f528",
+    "renderer": {
+        "id": "chrome",
+        "name": "Chrome 또는 Chromium",
+        "version": "Google Chrome 159.0.8154.113",
+        "platform": "darwin",
+        "architecture": "arm64"
+    }
+}

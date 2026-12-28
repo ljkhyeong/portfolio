@@ -8,7 +8,7 @@ import ProjectCaseStudy from "./ProjectCaseStudy"
 const renderWithRouter = (component) =>
     render(<MemoryRouter initialEntries={["/"]}>{component}</MemoryRouter>)
 
-test.each(["happygallery", "warrant"])(
+test.each(["happygallery", "warrant", "rag"])(
     "%s 상세는 담당과 확인 결과를 소개하고 대표 화면 다음에 문제 해결을 보여준다",
     (projectId) => {
         renderWithRouter(<ProjectCaseStudy projectId={projectId} />)

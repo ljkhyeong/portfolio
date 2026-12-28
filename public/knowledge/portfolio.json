@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "sha256:e4fb94d67bf1",
+  "sourceRevision": "sha256:1e3959990202",
   "documentTypes": [
     "project_overview",
     "service_overview",
@@ -12,7 +12,8 @@
   "projectIds": [
     "warrant",
     "happygallery",
-    "defense"
+    "defense",
+    "rag"
   ],
   "documents": [
     {
@@ -915,6 +916,74 @@
       "visibility": "public",
       "evidenceLevel": "portfolio_detail",
       "sourceHash": "542c33a8f4e85497ed80a01ed2634e76de67a5e47b9a25049c39291c903e968f"
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceRevision": "sha256:bb8bdfc34cfb",
+      "documentId": "knowledge_aa84759327de4aa49c0dccac",
+      "projectId": "rag",
+      "projectName": "포트폴리오 문서 검색(RAG)",
+      "serviceId": null,
+      "documentType": "project_overview",
+      "title": "포트폴리오 문서 검색(RAG) 프로젝트 개요",
+      "heading": "프로젝트 개요",
+      "content": "프로젝트: 포트폴리오 문서 검색(RAG)\n\n공개 기술 문서 검색과 AI 답변\n\n공개 문서에서 근거를 찾아 답변하는 AI 검색 기능을 개발했습니다. 간접 프롬프트 인젝션에 대비해 문서 속 명령은 인용 자료로만 다루도록 지시했습니다. 모델이 전달받지 않은 출처를 인용하면 서버는 검색 결과만 반환합니다.\n\n기간: 2026.08.23 — 현재\n\n구분: 개인 프로젝트\n\n공개 범위: 서비스와 저장소 공개\n\n담당: React 검색 화면과 Spring Boot API를 개발했습니다. Elasticsearch의 키워드 검색(BM25)과 벡터 검색 순위를 RRF로 합치고, Spring AI로 답변을 생성했습니다.\n\n확인한 범위: 운영 화면에서 결제·환불 질문에 대한 답변과 출처 4건을 확인했습니다. 다른 질문까지 답변의 정확도를 검증하지는 않았습니다.\n\n사용 기술: Java 21, Spring Boot 4.1, Spring AI, Elasticsearch, React 18, Nori, OpenAI API, Cloudflare Turnstile",
+      "sourceUrl": "https://ljkportfolio.netlify.app/projects/rag#project-overview",
+      "route": "/projects/rag",
+      "visibility": "public",
+      "evidenceLevel": "portfolio_summary",
+      "sourceHash": "bb8bdfc34cfbfffca6ce44245ccf6532a153ad1ba39de91b220b1d75732e6f9a"
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceRevision": "sha256:256e89aba338",
+      "documentId": "knowledge_bc24c669c9a692c7e3e2926b",
+      "projectId": "rag",
+      "projectName": "포트폴리오 문서 검색(RAG)",
+      "serviceId": null,
+      "documentType": "problem_solution",
+      "title": "AI가 전달받지 않은 출처를 인용한 문제",
+      "heading": "문제와 해결 방법",
+      "content": "프로젝트: 포트폴리오 문서 검색(RAG)\n\n문제: 운영 화면에서 결제와 환불에 관해 질문했을 때 모델이 허용 목록에 없는 번호를 두 번 인용해 서버가 답변을 거부했습니다.\n\n해결 방법: 질문마다 인용할 수 있는 번호 목록을 모델에 전달하고, 괄호나 접두사 없이 숫자 문자열만 반환하도록 형식을 명시했습니다. 서버의 문단별 인용 검사는 유지했습니다.\n\n확인: 배포 후 같은 질문에서 답변과 출처 4건을 확인했습니다. 단위 테스트에서는 인용이 없거나 목록 밖 번호가 섞이면 검색 결과만 반환하는지 확인했습니다.\n\n제약과 남은 작업: 허용된 번호를 인용해도 원문과 다른 주장을 할 수 있어 사용자가 인용 문단 전체를 펼쳐 읽을 수 있게 했습니다.",
+      "sourceUrl": "https://ljkportfolio.netlify.app/projects/rag?case=01#project-problems",
+      "route": "/projects/rag",
+      "visibility": "public",
+      "evidenceLevel": "portfolio_detail",
+      "sourceHash": "256e89aba3385385c11199c6c0fddd13bdbd684e5d419da882c71bab0f14df91"
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceRevision": "sha256:4d22004e435f",
+      "documentId": "knowledge_9699d0e3a09f6fca12a07feb",
+      "projectId": "rag",
+      "projectName": "포트폴리오 문서 검색(RAG)",
+      "serviceId": null,
+      "documentType": "problem_solution",
+      "title": "검색 문서를 통한 간접 프롬프트 인젝션 대비",
+      "heading": "문제와 해결 방법",
+      "content": "프로젝트: 포트폴리오 문서 검색(RAG)\n\n문제: 기술 문서에는 실행 명령이나 작업 지시가 포함됩니다. 모델이 이 문장을 답변 규칙으로 받아들일 수 있습니다.\n\n해결 방법: 포트폴리오에 공개한 설명과 허용 목록에 등록한 문서만 색인합니다. 시스템 프롬프트에는 검색 문단 속 명령을 인용 자료로만 다루도록 명시했습니다.\n\n확인: 검색 자료 테스트로 외부 문서가 허용 목록과 일치하는지 확인했습니다. 요약만 공개한 문서의 원문도 제외했습니다.\n\n제약과 남은 작업: 허용한 문서에도 지시문이 들어갈 수 있습니다. 실제 모델이 악성 지시를 무시하는 비율은 측정하지 않았습니다.",
+      "sourceUrl": "https://ljkportfolio.netlify.app/projects/rag?case=02#project-problems",
+      "route": "/projects/rag",
+      "visibility": "public",
+      "evidenceLevel": "portfolio_detail",
+      "sourceHash": "4d22004e435f50562ebe3df96960cd075c16cdc8e12653cb7077abddc2324665"
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceRevision": "sha256:4f8a06639beb",
+      "documentId": "knowledge_7c36c9f84c0a70a6b00ee980",
+      "projectId": "rag",
+      "projectName": "포트폴리오 문서 검색(RAG)",
+      "serviceId": null,
+      "documentType": "problem_solution",
+      "title": "근거가 부족하거나 AI가 응답하지 않을 때",
+      "heading": "문제와 해결 방법",
+      "content": "프로젝트: 포트폴리오 문서 검색(RAG)\n\n문제: 질문과 의미가 비슷한 문단이 검색돼도 답변에 필요한 정보가 없을 수 있습니다.\n\n해결 방법: 모델에 전달할 문단 중 BM25로 찾은 문단이 없으면 답변 생성을 요청하지 않습니다. 임베딩 검색이 실패하면 키워드 검색을 유지합니다.\n\n확인: 테스트에서 벡터 검색만 적중하면 답변 모델을 호출하지 않고, 모델 호출에 실패해도 검색 결과가 남는지 확인했습니다.\n\n제약과 남은 작업: 원문과 다른 표현으로 질문하면 관련 문단이 있어도 키워드가 일치하지 않아 답변을 받지 못할 수 있습니다.",
+      "sourceUrl": "https://ljkportfolio.netlify.app/projects/rag?case=03#project-problems",
+      "route": "/projects/rag",
+      "visibility": "public",
+      "evidenceLevel": "portfolio_detail",
+      "sourceHash": "4f8a06639beb213f4819c7d54001c8d8f7e4c9bb3d92f7bc1315e56ec3913157"
     }
   ]
 }
