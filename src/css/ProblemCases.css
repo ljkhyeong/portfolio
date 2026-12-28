@@ -223,6 +223,7 @@ main.case-showcase .screenshot-gallery--problem {
 }
 
 main.case-showcase .screenshot-gallery--problem .screenshot-gallery__viewport {
+    width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
 }

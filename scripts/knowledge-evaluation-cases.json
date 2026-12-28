@@ -101,6 +101,13 @@
         "criteria": "검사한 이미지의 GHCR 게시, 배포 후보 갱신, 중앙 GitOps PR 병합과 Argo CD 동기화를 구분한다."
     },
     {
+        "id": "search-delivery",
+        "question": "검색 API와 Elasticsearch를 따로 빌드할 때 어떤 버전을 배포하나요?",
+        "projectId": "rag",
+        "titleIncludes": "배포 버전 관리",
+        "criteria": "API와 함께 검증한 검색 엔진의 다이제스트를 대조한 뒤 GitOps로 배포하는 절차를 설명한다."
+    },
+    {
         "id": "telecom-design",
         "question": "별정통신사 연계 규약을 분석하고 요청 발송과 회신 배치를 어떻게 분리했나요?",
         "projectId": "warrant",

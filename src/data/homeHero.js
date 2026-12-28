@@ -8,10 +8,10 @@ export const homeHeroContent = {
         "꾸준한 학습으로 쌓은 개발 지식 / 동시성·접근 권한·장애 복구 시나리오 검증 및 정적 분석·취약점 진단 도구 활용 경험",
     introduction: "실무와 개인 프로젝트에서 프론트엔드와 백엔드를 개발했습니다.",
     personalProjectIntroduction:
-        "HappyGallery와 포트폴리오 검색 API가 함께 쓰는 CI/CD 환경을 구축했습니다. GitHub Actions에서 취약점과 호환성을 검사하고 Argo CD로 각 서비스를 독립적으로 배포합니다.",
+        "GitHub Actions에서 HappyGallery와 포트폴리오 검색 API의 취약점 검사와 이미지 게시 절차를 공통화했습니다. Argo CD에서는 두 서비스와 백업 예약을 독립적으로 관리합니다.",
     headline: "개발과 운영 전 과정에 보안을 적용하는 DevSecOps를 지향합니다.",
     summary:
-        "실무와 개인 프로젝트에서 프론트엔드와 백엔드를 모두 개발했습니다. 전송형 전자영장 시스템에서는 별정통신사 연계를 단독으로 분석·설계했습니다. 통신사 규약에 맞춰 DB 테이블을 설계하고 요청 발송은 연계 시스템이, 회신 처리는 배치 시스템이 맡도록 분리했습니다. HappyGallery와 포트폴리오 검색 API의 Trivy 검사와 이미지 게시 절차를 공통화했습니다. Argo CD에서 서비스별로 배포 설정을 분리했습니다.",
+        "실무와 개인 프로젝트에서 프론트엔드와 백엔드를 모두 개발했습니다. 전송형 전자영장 시스템에서는 별정통신사 연계를 단독으로 분석·설계했습니다. 통신사 규약에 맞춰 DB 테이블을 설계하고 요청 발송은 연계 시스템이, 회신 처리는 배치 시스템이 맡도록 분리했습니다. HappyGallery와 포트폴리오 검색 API의 Trivy 검사와 이미지 게시 절차를 공통화했습니다. Argo CD에서 앱과 백업 예약을 분리해 앱만 롤백할 수 있도록 구현했습니다.",
 }
 
 export const homeQuestions = [
@@ -79,7 +79,13 @@ export const homeQuestions = [
         cases: [
             {
                 title: "공통 CI/CD · Argo CD",
-                text: "공통 GitOps 저장소에서 서비스별로 배포할 버전을 관리",
+                text: "HappyGallery는 배포 후보를 직접 검토하고 검색은 검증한 버전 PR을 자동 병합",
+                target: "#project-delivery",
+            },
+            {
+                title: "검색 API · GitOps",
+                text: "통합 테스트를 통과한 API와 Elasticsearch 버전을 함께 배포",
+                project: "rag",
                 target: "#project-delivery",
             },
             {

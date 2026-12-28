@@ -46,6 +46,15 @@ test.each(["happygallery", "warrant", "rag"])(
     },
 )
 
+test("문서 검색의 CI/CD 링크는 검색 흐름과 별도로 배포 도식을 가리킨다", () => {
+    renderWithRouter(<ProjectCaseStudy projectId="rag" />)
+    const pipeline = screen.getByRole("region", { name: "CI/CD 파이프라인" })
+    expect(screen.getByRole("link", { name: "CI/CD" })).toHaveAttribute("href", `#${pipeline.id}`)
+    const diagram = within(pipeline).getByRole("img", { name: /검색 엔진 변경/ })
+    expect(diagram).toHaveTextContent("운영 버전 PR")
+    expect(pipeline).not.toHaveTextContent("백업 예약")
+})
+
 test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근거를 연결한다", () => {
     renderWithRouter(<ProjectCaseStudy projectId="happygallery" />)
 
@@ -126,12 +135,13 @@ test("HappyGallery는 최신 결제 및 스마트스토어 화면과 공개 근�
         `나머지 ${project.documents.length - 4}건 보기`,
     )
     const pipeline = screen.getByRole("region", { name: "CI/CD 파이프라인" })
-    expect(within(pipeline).getByRole("img")).toHaveTextContent("Argo CD")
-    const diagram = within(pipeline).getByRole("img")
+    const diagram = within(pipeline).getByRole("img", { name: /Argo CD/ })
     expect(diagram).toHaveTextContent("gitops-production 후보")
     expect(diagram).toHaveTextContent("배포 PR 검토 후 병합")
     expect(diagram).toHaveTextContent("버전 PR 자동 병합")
-    expect(diagram).toHaveTextContent("백업 예약은 별도 동기화")
+    expect(diagram).toHaveTextContent("앱 빌드와 이미지 게시 생략")
+    expect(diagram).toHaveTextContent("앱 롤백 시에도 main 유지")
+    expect(diagram).toHaveTextContent("Recreate")
     expect(diagram).toHaveTextContent("Gradle · npm 캐시")
     expect(diagram).toHaveTextContent("레이어 캐시 재사용")
     expect(pipeline).toHaveTextContent("GitHub Actions Cache")

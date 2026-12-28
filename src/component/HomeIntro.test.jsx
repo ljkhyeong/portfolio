@@ -39,6 +39,7 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
             "DevSecOps",
             [
                 "#project-delivery",
+                "/projects/rag#project-delivery",
                 "?case=06#project-problems",
                 "#project-updates",
                 "#project-compatibility",

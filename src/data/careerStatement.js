@@ -8,7 +8,7 @@ export const careerStatement = {
     career: careers.find((career) => career.id === "beintech"),
     role: "Java / Spring 백엔드 개발자",
     introduction:
-        "해양경찰 KICS의 통신사실확인자료 업무 개선을 전담하고 별정통신사 연계를 단독으로 분석·설계했습니다. 공공 SI와 개인 프로젝트에서 업무 화면과 백엔드 API를 개발했고, 개인 프로젝트에서는 k3s에 공통 CI/CD 환경을 구축하고 서비스별로 배포를 분리했습니다.",
+        "해양경찰 KICS의 통신사실확인자료 업무 개선을 전담하고 별정통신사 연계를 단독으로 분석·설계했습니다. 공공 SI와 개인 프로젝트에서 업무 화면과 백엔드 API를 개발했고, 개인 프로젝트에서는 GitHub Actions로 CI를 공통화하고 Argo CD로 두 서비스를 k3s에 독립적으로 배포했습니다.",
     careerProjects: [
         {
             ...projectSummariesById.warrant,
@@ -76,7 +76,7 @@ export const careerStatement = {
                 },
                 {
                     title: "GitHub Actions 공통화와 서비스별 배포",
-                    text: "포트폴리오 검색 API와 함께 쓰는 Trivy 검사와 GHCR 게시 절차를 공통 액션으로 분리했습니다. GitOps 저장소에 배포 PR을 병합하면 Argo CD가 서비스별로 변경을 반영합니다.",
+                    text: "HappyGallery와 포트폴리오 검색 API의 Trivy 검사와 GHCR 게시 절차를 공통 액션으로 만들었습니다. GitOps 저장소에서 HappyGallery의 배포 후보는 직접 검토하고, 검색은 검증한 버전 PR만 자동 병합하도록 구성했습니다.",
                 },
                 {
                     title: "DB 호환성 검증과 자동 롤백",
@@ -92,7 +92,7 @@ export const careerStatement = {
                 },
             ],
             verification:
-                "Argo CD에서 앱과 백업 예약의 동기화와 정상 상태를 확인했습니다. 운영 자동 롤백과 실제 Toss·NHN·네이버 계정 연동은 확인하지 않았습니다.",
+                "Argo CD에서 앱과 백업 예약의 동기화와 정상 상태를 확인했습니다. 자동 롤백은 모의 응답으로 검증했습니다. 실제 Toss·NHN·네이버 계정 연동은 확인하지 않았습니다.",
         },
     ],
 }

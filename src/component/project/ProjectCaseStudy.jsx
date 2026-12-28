@@ -175,19 +175,21 @@ const DeliverySection = ({ delivery }) => (
                 CI/CD 파이프라인
             </SectionHeading>
         </div>
-        <p>{delivery.scope}</p>
-        <dl className="delivery-paths">
-            {delivery.paths.map(([label, detail]) => (
-                <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{detail}</dd>
-                </div>
-            ))}
-        </dl>
-        <PortfolioFlowDiagram variant="delivery" copy={delivery} />
+        <PortfolioFlowDiagram variant={delivery.variant} copy={delivery} />
         {delivery.groups.map((group) => (
             <div className="delivery-group" key={group.title}>
                 <h3>{group.title}</h3>
+                {group.scope && <p>{group.scope}</p>}
+                {group.paths && (
+                    <dl className="delivery-paths">
+                        {group.paths.map(([label, detail]) => (
+                            <div key={label}>
+                                <dt>{label}</dt>
+                                <dd>{detail}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                )}
                 <div className="case-notes">
                     {group.items.map(({ id, title, text, href, link }) => (
                         <div key={title} id={id}>
@@ -208,7 +210,6 @@ const DeliverySection = ({ delivery }) => (
                 )}
             </div>
         ))}
-        <p>{delivery.evidence}</p>
     </section>
 )
 

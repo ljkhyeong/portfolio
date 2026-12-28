@@ -2,7 +2,8 @@ import { projectSummaries, projectSummariesById } from "./projectSummaries"
 import { warrantPerformance, warrantPerformanceSummary, warrantTelecom } from "./warrantEvidence"
 
 const delivery = {
-    title: "두 서비스의 이미지 검사를 공통화하고 배포를 분리했습니다.",
+    variant: "delivery",
+    title: "공통 GitHub Actions와 서비스별 Argo CD 배포",
     scope: "HappyGallery는 main에 병합할 때 마지막 배포 후보의 소스 커밋부터 변경 파일을 비교합니다. 이전 CI가 취소돼 후보에 포함되지 않은 코드가 있으면 이번에 문서만 바꿔도 전체 CI를 실행합니다.",
     paths: [
         [
@@ -13,13 +14,16 @@ const delivery = {
         ["앱 코드 변경", "전체 CI를 실행합니다. OpenAPI 명세와 배포 스크립트 변경도 포함합니다."],
     ],
     summary:
-        "HappyGallery와 포트폴리오 검색 API는 GitHub Actions의 빌드 환경 설정, Trivy 검사, 이미지 게시 단계를 공유합니다. 각 서비스의 필수 검사를 통과한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
-    note: "공통 GitOps 저장소의 main에 PR을 병합하면 Argo CD가 변경된 경로를 k3s에 동기화합니다. HappyGallery 앱과 백업 예약, 포트폴리오 검색은 각각 별도 Application으로 관리합니다.",
+        "HappyGallery와 포트폴리오 검색 API는 빌드 환경 설정, Trivy 검사와 이미지 게시 액션을 공유합니다. 서비스별 필수 검사를 통과하면 검사한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
+    noteLabel: "배포 단위",
+    note: "앱, 백업 예약, 검색에 각각 Argo CD Application을 등록했습니다. 세 Application은 공통 GitOps 저장소의 main을 추적하고 각자 담당하는 경로의 변경만 k3s에 반영합니다.",
     promotion:
-        "HappyGallery의 gitops-production 브랜치에는 이미지 다이제스트와 배포 설정을 후보로 올립니다. GitOps 저장소의 PR에서 원본 커밋과 이미지, 배포 훅, 백업 예약을 대조한 뒤 검토자가 병합합니다.",
-    search: "GitHub App이 전달한 실행 번호를 최신 실행과 대조하고 API·Elasticsearch 이미지 다이제스트를 확인합니다. GitHub Actions가 버전 파일 하나만 변경한 PR을 만들고, 검사한 커밋이 그대로일 때만 자동 병합합니다.",
+        "gitops-production 브랜치에 이미지 다이제스트와 배포 설정을 후보로 올립니다. GitOps PR에서 앱과 예약을 함께 검토하되, 예약만 바뀌면 앱을 다시 배포하지 않습니다.",
+    search: "GitHub App이 전달한 실행 번호가 최신 main 실행과 일치하면 API와 Elasticsearch의 이미지 다이제스트를 대조합니다. GitHub Actions가 만든 PR에서 버전 파일 하나만 바뀌고 기준 커밋과 검증한 커밋이 그대로일 때만 자동 병합합니다. 검색은 Recreate 방식으로 교체하는 동안 잠시 중단될 수 있습니다.",
     isolation:
-        "CI에는 클러스터 관리 권한을 주지 않았습니다. Argo CD의 AppProject로 허용할 저장소와 배포 대상 네임스페이스를 제한했습니다. 공용 모니터링 설정은 인프라 저장소에서 따로 검토하고 수동으로 동기화합니다.",
+        "CI에는 클러스터 관리 권한을 주지 않고 Argo CD의 AppProject별로 소스 저장소와 대상 네임스페이스를 제한했습니다. 운영 설정이 Git과 달라지면 자동으로 복구하되, Git에서 제거한 리소스는 자동 삭제하지 않습니다.",
+    monitoring:
+        "Prometheus, Grafana, Alertmanager는 인프라 저장소에서 관리합니다. 두 서비스가 함께 쓰는 수집 설정과 경보 규칙은 운영자가 변경 내용을 확인한 뒤 전용 Application에서 수동으로 동기화합니다.",
     cache: "Maven Central의 요청 제한(HTTP 429)에 대응해 병렬 잡의 중복 다운로드를 줄였습니다. 선행 잡에서 Gradle 의존성을 한 번만 받아 아티팩트로 공유하고, 패키징과 모듈별 테스트는 Gradle의 --offline 옵션으로 실행합니다. npm 패키지와 Playwright의 Chromium은 GitHub Actions Cache로 재사용합니다.",
     cacheRun: "https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619",
     updates:
@@ -42,27 +46,36 @@ const delivery = {
     corruption:
         "손상된 binlog 파일은 격리하고 서버에 남은 원본으로 복구를 시도합니다. 원본이 없거나 검증 결과가 다르면 복구를 중단합니다. 장애 발생과 정상화 시 알림을 보냅니다.",
     recovery:
-        "SyncFail 훅이 복구를 요청하면 Argo CD의 재시도 결과를 확인합니다. 최종 실패한 배포에서 앱 이미지만 바뀌었다면 앱의 targetRevision을 직전 정상 커밋에 고정합니다. 백업 예약과 검색 API는 계속 main을 추적합니다.",
+        "SyncFail 훅이 복구를 요청하면 서버의 복구 서비스가 Argo CD의 재시도 결과를 확인합니다. 최종 실패한 배포에서 앱 이미지만 바뀌고 정상 이력이 확인되면 앱의 targetRevision만 직전 정상 커밋에 고정합니다. 백업 예약과 검색은 계속 main을 추적합니다.",
     evidence:
-        "운영 환경에서 HappyGallery 앱과 백업 예약, 포트폴리오 검색의 Argo CD 상태가 모두 Synced·Healthy인 것을 확인했습니다. 자동 롤백은 운영 장애 상황에서 검증하지 않았습니다.",
+        "운영 점검에서 앱, 백업 예약, 검색, 공용 모니터링이 모두 Synced·Healthy 상태였습니다. 앱 자동 롤백은 임시 Git 저장소와 모의 응답으로 검증했습니다.",
 }
 
 const deliveryGroups = [
     {
         title: "공통 GitOps 저장소의 배포 기준",
         items: [
-            { title: "HappyGallery · 배포 후보 검토", text: delivery.promotion },
+            {
+                title: "HappyGallery · 배포 후보 검토",
+                text: delivery.promotion,
+                href: "https://github.com/ljkhyeong/happyGallery/blob/c28cd486/deploy/k3s/cicd.md#%EC%A4%91%EC%95%99-gitops-%EC%A0%84%ED%99%98-%EC%8B%9C-%ED%98%B8%EC%8A%A4%ED%8A%B8-%EC%84%A4%EC%A0%95",
+                link: "배포 후보 검토와 앱 복구 절차",
+            },
             {
                 title: "포트폴리오 검색 · 버전 PR 자동 병합",
                 text: delivery.search,
-                href: "https://github.com/ljkhyeong/portfolio/actions/runs/52151207293",
+                href: "https://github.com/ljkhyeong/portfolio/actions/runs/52145756140",
                 link: "검색 API 검증과 이미지 게시 결과",
             },
-            { title: "배포 권한과 공용 인프라 분리", text: delivery.isolation },
+            { title: "서비스별 권한과 자동 동기화 범위", text: delivery.isolation },
+            { title: "공용 모니터링 수동 동기화", text: delivery.monitoring },
         ],
+        evidence: delivery.evidence,
     },
     {
         title: "HappyGallery 빌드와 롤링 배포",
+        scope: delivery.scope,
+        paths: delivery.paths,
         items: [
             {
                 id: "project-cache",
@@ -341,9 +354,9 @@ const projects = [
                     delivery.recovery,
                 ].join(" "),
                 validation:
-                    "임시 Git 저장소와 모의 Argo CD 응답으로 앱만 정상 커밋에 고정하는 동작을 검증했습니다. 복구 후 Pod 이미지와 HTTPS 응답을 확인하고 배치 잠금을 해제합니다. 3분 안에 결제 확정·결제 만료·환불 복구 배치가 모두 성공해야 완료 알림을 보냅니다.",
+                    "임시 Git 저장소와 모의 응답으로 앱만 정상 커밋에 고정하는 동작을 검증했습니다. 복구 테스트 15건이 통과했습니다. Pod 이미지와 HTTPS 응답을 확인한 뒤 배치 잠금을 해제합니다. 3분 안에 결제 확정·결제 만료·환불 복구 배치가 모두 성공해야 완료 알림을 보냅니다.",
                 boundary:
-                    "DB 마이그레이션이나 인프라 변경이 있거나 새 배포가 시작되면 자동 복구를 중단합니다. 원인을 수정하고 DB 호환성을 검토한 뒤 앱이 다시 main을 추적하도록 수동으로 전환합니다.",
+                    "DB 마이그레이션이나 기반 이미지 변경이 있거나 새 앱 배포가 시작되면 자동 복구를 중단합니다. 원인을 수정하고 DB 호환성을 검토한 뒤 앱이 다시 main을 추적하도록 수동으로 전환합니다. 운영 장애 시 롤백은 검증하지 않았습니다.",
             },
             {
                 number: "07",
@@ -531,7 +544,7 @@ const projects = [
                     "직전 커밋만 비교하면 이전에 배포하지 못한 코드가 있어도 문서 변경으로 판단해 배포를 생략할 수 있습니다.",
                 decision: delivery.scope,
                 validation:
-                    "변경 파일을 분류하는 코드와 GitHub Actions의 실행 조건을 대조했습니다. 지정한 문서만 변경하면 호환성 검사는 유지하고 앱 빌드와 배포는 생략합니다.",
+                    "GitHub Actions 실행 기록을 비교했습니다. 전체 CI에서는 이미지를 게시하고 배포 후보를 갱신했습니다. 문서만 바꾼 실행에서는 호환성과 의존성 정책을 검사하고 이미지 게시와 후보 갱신을 건너뛰었습니다.",
                 boundary:
                     "OpenAPI 명세나 실행 스크립트가 포함되면 전체 검사를 실행합니다. 백업 예약만 바뀌면 예약 설정만 별도로 반영합니다.",
             },
@@ -627,6 +640,33 @@ const projects = [
         role: "React 검색 화면과 Spring Boot API를 개발했습니다. Elasticsearch의 키워드 검색(BM25)과 벡터 검색 순위를 RRF로 합치고, Spring AI로 답변을 생성했습니다.",
         systemTitle: "공개 문서 검색과 답변 생성",
         systemNavLabel: "검색 흐름",
+        delivery: {
+            variant: "searchDelivery",
+            title: "검색 엔진 변경부터 Argo CD 배포까지",
+            summary:
+                "검색 API와 Elasticsearch를 따로 빌드합니다. 두 이미지가 함께 검증된 경우에만 운영 버전을 갱신합니다. 이미지 검사와 게시는 HappyGallery와 같은 GitHub Actions를 사용합니다.",
+            noteLabel: "배포 범위",
+            note: "웹은 Netlify에서 배포합니다. 검색 API와 Elasticsearch는 전용 Argo CD Application으로 관리합니다. 변경된 컨테이너를 교체하는 동안 검색이 잠시 중단될 수 있습니다.",
+            groups: [
+                {
+                    title: "배포 이벤트가 늦거나 누락될 때",
+                    items: [
+                        {
+                            title: "최신 게시 실행 확인",
+                            text: "API 게시가 성공하면 GitHub App이 GitOps 저장소에 실행 번호를 전달합니다. 최신 main 실행과 다르거나 이미 반영한 번호라면 PR을 만들지 않습니다.",
+                            href: "https://github.com/ljkhyeong/portfolio/actions/runs/52146378259",
+                            link: "GitOps 실행 요청 결과",
+                        },
+                        {
+                            title: "누락된 배포 확인",
+                            text: "매일 한국 시간 06시 23분에 최신 게시 실행을 다시 확인합니다. 최신 실행이 진행 중이거나 실패하면 이전 성공 버전으로 대체하지 않습니다.",
+                            href: "https://github.com/ljkhyeong/portfolio/blob/811e7c5/knowledge-api/README.md#%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%B3%84-ci%EC%99%80-%EB%B0%B0%ED%8F%AC-%EC%A0%95%EB%B3%B4",
+                            link: "버전 갱신과 누락 확인 절차",
+                        },
+                    ],
+                },
+            ],
+        },
         problems: [
             {
                 number: "01",
@@ -665,8 +705,29 @@ const projects = [
                 boundary:
                     "원문과 다른 표현으로 질문하면 관련 문단이 있어도 키워드가 일치하지 않아 답변을 받지 못할 수 있습니다.",
             },
+            {
+                number: "04",
+                title: "검색 API와 Elasticsearch의 배포 버전 관리",
+                constraint:
+                    "API와 검색 엔진을 따로 게시하면 각 이미지의 최신 버전이 통합 테스트에서 검증한 조합과 다를 수 있습니다.",
+                decision:
+                    "검색 엔진 버전 PR에서 API 호환성을 확인합니다. main에서 API를 게시할 때 테스트에 사용한 Elasticsearch와 API의 다이제스트를 함께 기록합니다. GitOps에서 두 다이제스트를 대조한 뒤 운영 버전 PR을 병합하면 Argo CD가 배포합니다.",
+                validation:
+                    "운영 배포 1건에서 API 이미지 게시 완료 후 208초 만에 Kubernetes Deployment가 Available 상태로 전환됐습니다. 두 이미지의 다이제스트와 색인 문서 53건을 배포 자료와 대조했습니다.",
+                boundary:
+                    "208초는 GitOps 검증과 PR 병합을 포함한 한 번의 관측값입니다. 서비스 중단 시간은 측정하지 않았습니다. 이전 버전으로 복구할 때는 색인 호환성을 별도로 확인합니다.",
+            },
         ],
-        stack: [...projectSummariesById.rag.tags, "Nori", "OpenAI API", "Cloudflare Turnstile"],
+        stack: [
+            ...projectSummariesById.rag.tags,
+            "Nori",
+            "OpenAI API",
+            "Cloudflare Turnstile",
+            "GitHub Actions",
+            "Trivy",
+            "Argo CD",
+            "k3s",
+        ],
         links: [
             projectSummariesById.rag.liveSite,
             {
