@@ -1,6 +1,25 @@
-# GitHub Actions 빌드 최적화와 Argo CD 배포·롤백
+# GitHub Actions 공통화와 Argo CD 서비스별 배포
 
-## 병렬 빌드에서 Gradle 의존성 공유
+HappyGallery와 포트폴리오 검색 API는 빌드 환경 설정, Trivy 이미지 검사와 GitHub Container Registry(GHCR) 게시 절차를 공유합니다. 각 저장소는 공통 액션을 커밋 SHA로 고정하고, 서비스에 필요한 테스트와 배포 조건을 관리합니다. 한 서비스의 배포를 복구할 때 다른 서비스나 백업 예약까지 되돌리지 않도록 Argo CD의 동기화 단위를 나눴습니다.
+
+## 배포 후보와 운영 버전 구분
+
+| 대상                   | 배포 후보 검증                                                                    | 운영 반영                                                                                                |
+| ---------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| HappyGallery 앱        | `gitops-production`에 게시한 원본 커밋, 이미지 다이제스트와 배포 훅을 대조합니다. | 중앙 GitOps 저장소에서 PR을 검토하고 main에 병합하면 앱을 롤링 배포합니다.                               |
+| HappyGallery 백업 예약 | 원본과 배포본의 Kustomize 렌더링 결과를 비교합니다.                               | 예약 전용 Application이 동기화합니다. 예약만 바꾸면 앱은 재배포하지 않습니다.                            |
+| 포트폴리오 검색        | API 게시 실행 번호와 API·Elasticsearch 다이제스트를 확인합니다.                   | 검증한 버전 PR을 자동 병합합니다. Recreate 방식으로 교체하는 동안 검색 서비스가 잠시 중단될 수 있습니다. |
+| 공용 모니터링          | 별도 인프라 저장소에서 지표 수집 설정, 대시보드와 경보 규칙을 검토합니다.         | 운영자가 리비전을 확인하고 모니터링 전용 Application을 수동 동기화합니다.                                |
+
+CI는 클러스터 관리 권한 없이 이미지를 게시합니다. Argo CD는 읽기 전용으로 저장소에 접근합니다. 각 AppProject에서 허용할 소스와 대상 네임스페이스를 제한했습니다. 앱과 예약, 검색은 중앙 GitOps 저장소의 main을 추적합니다. Git과 실행 상태가 달라지면 자동으로 동기화하되, Git에서 빠진 리소스를 자동 삭제하지 않도록 설정했습니다.
+
+### 검색 API 배포 이벤트와 누락 대응
+
+포트폴리오 웹은 Netlify에서 배포합니다. 검색 API와 Nori를 포함한 Elasticsearch는 CI를 나눴습니다. 검색 엔진이 바뀌면 후보 이미지를 검증하고 버전 PR로 다이제스트를 갱신합니다. API는 고정한 검색 엔진으로 통합 테스트를 실행하고 공개 자료의 검색 품질과 색인 버전을 확인합니다.
+
+[API 게시 성공 후](https://github.com/ljkhyeong/portfolio/actions/runs/52151207293) GitHub App이 중앙 저장소의 워크플로에 실행 번호를 전달합니다. 수신 측은 최신 main 실행과 소스 SHA, 이미지 다이제스트, Kustomize 렌더링 결과를 대조합니다. 버전 파일 하나만 바꾼 봇 PR에서 기준 커밋과 검증한 커밋이 그대로일 때만 자동 병합합니다. 이미 반영한 실행은 건너뛰고, 이벤트 누락에 대비해 매일 한국 시간 06시 23분에 다시 확인하도록 설정했습니다.
+
+## HappyGallery 병렬 빌드에서 Gradle 의존성 공유
 
 패키징과 모듈별 테스트를 병렬로 실행하면 여러 잡이 Maven Central에 같은 의존성을 요청합니다. 요청 제한(HTTP 429)으로 빌드가 실패하는 문제를 줄이기 위해 선행 잡에서 `resolveCiDependencies`로 의존성을 한 번만 내려받습니다. 후속 잡은 같은 워크플로 실행에서 만든 `gradle-modules` 아티팩트를 받아 Gradle을 `--offline`으로 실행합니다.
 
@@ -18,17 +37,17 @@ Docker Buildx는 GitHub Actions 캐시(`type=gha`)에 백엔드와 프론트엔�
 
 Renovate가 올린 PR은 의존성별로 병합 기준을 다르게 적용합니다. 일반 Gradle·npm 라이브러리는 1.0 이상 정식 버전의 패치에 한해 필수 CI 통과 후 자동 병합합니다. Spring Boot와 Hibernate, Spring Data JPA, MyBatis는 패치도 직접 검토합니다.
 
-MySQL·Redis·Prometheus·Alertmanager·Grafana는 컴포넌트별로 PR을 분리합니다. PR과 배포 전 검사에서 이미지 다이제스트 고정·갱신과 같은 마이너 버전 내 패치 업그레이드를 허용합니다. 단일 인스턴스가 재시작되므로 자동 병합은 00~04시, 이미지 교체 전 검사는 00~06시로 제한했습니다. 모두 한국 시간 기준입니다.
+MySQL·Redis·Prometheus·Alertmanager·Grafana는 컴포넌트별로 PR을 분리합니다. PR과 배포 전 검사에서 이미지 다이제스트 고정·갱신과 같은 마이너 버전 내 패치 업그레이드를 허용합니다. 일반 인프라 패치의 자동 병합은 한국 시간 00~04시로 제한합니다. Renovate가 CRITICAL 보안 갱신으로 분류한 동일 계열 패치는 시간 제한을 두지 않습니다. 이미지 교체 자체의 시간 제한은 해제했습니다. 단일 인스턴스를 교체하면 해당 기능이 잠시 중단될 수 있습니다. 공용 모니터링의 운영 변경은 인프라 저장소에서 별도로 검토합니다.
 
 PR에서 Dependency Review로 변경된 의존성을 확인합니다. npm audit은 프론트엔드 의존성을, Trivy는 앱과 프론트엔드 컨테이너 이미지를 검사합니다. Trivy가 발견한 취약점에 대응하는 Renovate PR이 항상 생성되지는 않습니다. 정기 이미지 검사에서는 발견된 취약점과 검사 자체의 오류를 구분해 GitHub 이슈로 추적합니다.
 
-[인프라 패치 검사](https://github.com/ljkhyeong/happyGallery/pull/233)에서는 Trivy로 기존 이미지와 패치 후보를 비교합니다. 위험 항목이 줄고 신규 CRITICAL, OS 지원 종료, 인증 정보 노출이 없으면 Renovate에 대기 중인 패치 PR 생성을 요청합니다. 병합 전에는 기준 브랜치의 코드로 다시 검사합니다. 위험 항목이 늘거나 신규 CRITICAL이 있으면 병합을 차단합니다. 전체 건수가 줄어도 신규 HIGH가 있을 수 있어 새로 추가된 항목을 따로 확인합니다.
+[인프라 패치 검사](https://github.com/ljkhyeong/happyGallery/pull/233)에서는 Trivy로 기존 이미지와 패치 후보를 비교합니다. 위험 항목이 줄고 신규 CRITICAL, OS 지원 종료, 인증 정보 노출이 없으면 Renovate에 대기 중인 패치 PR 생성을 요청합니다. 병합 전에는 기준 브랜치의 코드로 다시 검사합니다. 위험 항목이 늘거나 신규 CRITICAL이 있으면 병합을 차단합니다. 전체 건수가 줄어도 신규 HIGH가 있을 수 있어 새로 추가된 항목을 따로 확인합니다. 패치로 해결할 수 없는 CRITICAL은 같은 메이저의 마이너 버전 후보까지 비교하고 자동 병합 대상에서 제외합니다.
 
 main의 Gradle 설정이나 의존성 잠금 파일이 바뀌면 Gradle Dependency Submission 워크플로가 GitHub Dependency Graph에 의존성 정보를 등록합니다.
 
 ## PR 검증과 배포 조건
 
-PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과 비교해 누적 변경을 검사합니다. [지정한 문서만 변경되면](https://github.com/ljkhyeong/happyGallery/pull/237) 호환성과 의존성 정책 등은 검사하고 앱 빌드, E2E 테스트, 이미지 검사와 앱 배포는 생략합니다. 이전 실행이 취소돼 아직 배포하지 않은 코드가 있거나 OpenAPI 명세와 실행 스크립트가 바뀐 경우에는 전체 검사를 실행합니다. 최초 배포, 수동 실행과 정기 회귀 테스트도 전체 검사 대상입니다.
+PR은 대상 브랜치와, main은 마지막 배포 후보의 소스 커밋과 비교해 누적 변경을 검사합니다. [지정한 문서만 변경되면](https://github.com/ljkhyeong/happyGallery/pull/237) 호환성과 의존성 정책 등은 검사하고 앱 빌드, E2E 테스트, 이미지 검사와 앱 배포는 생략합니다. 이전 실행이 취소돼 후보에 포함되지 않은 코드가 있거나 OpenAPI 명세와 실행 스크립트가 바뀐 경우에는 전체 검사를 실행합니다. 최초 배포, 수동 실행과 정기 회귀 테스트도 전체 검사 대상입니다.
 
 -   백엔드는 모듈별 테스트와 OpenAPI 명세 검증을 실행합니다. 프론트엔드는 단위 테스트, 린트, Orval 생성 코드 검증과 빌드를 진행합니다. Playwright로 주요 사용자 흐름을 확인합니다.
 -   Kubernetes 매니페스트와 CSP를 검증합니다. Trivy의 Kubernetes 설정 검사에서 나온 HIGH·CRITICAL 항목은 7일간 보고서로 보관하며, 해당 발견만으로 배포를 차단하지 않습니다.
@@ -38,7 +57,7 @@ PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과
 
 운영 이미지마다 CycloneDX 형식의 소프트웨어 구성 명세서(SBOM)를 만들어 90일간 보관합니다. 검사한 이미지는 GitHub Actions 아티팩트로 전달합니다. 전체 CI가 통과하고 배포가 활성화돼 있으면 같은 실행에서 보관한 이미지를 다시 빌드하지 않고 GHCR에 푸시합니다.
 
-이미지 푸시와 GitOps 브랜치 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰는 것을 막습니다. GitOps 브랜치에 이미지 digest를 기록하면 Argo CD가 k3s에 반영합니다. [롤링 배포 중 호환성 검사](./happygallery-rolling.md)에서는 이전 API와 Worker가 사용 중인 DB 컬럼을 먼저 삭제하지 않도록 합니다.
+이미지 푸시와 GitOps 브랜치 갱신 직전에 main의 최신 커밋을 확인해 이전 빌드가 새 배포를 덮어쓰는 것을 막습니다. 후보 브랜치에 다이제스트를 기록한 뒤 중앙 저장소의 PR을 통해 운영 버전을 결정합니다. [롤링 배포 중 호환성 검사](./happygallery-rolling.md)에서는 이전 API와 Worker가 사용 중인 DB 컬럼을 먼저 삭제하지 않도록 합니다.
 
 ## Ansible로 서버 이전 준비
 
@@ -46,28 +65,33 @@ PR은 대상 브랜치와, main은 마지막으로 GitOps에 반영한 커밋과
 
 [호스트 설정 CI](https://github.com/ljkhyeong/happyGallery/actions/runs/51212872041)에서 격리된 Ubuntu 컨테이너로 반복 적용, 중복 예약 차단, 검증 실패 시 설정 복구를 확인했습니다. k3s는 모의 실행했습니다. 실제 장비 이전과 운영 데이터 복원은 별도로 검증해야 합니다.
 
-[백업 예약 전용 Argo CD 애플리케이션](https://github.com/ljkhyeong/happyGallery/pull/238)을 등록하면 전체 백업 시각과 binlog 보관 주기를 앱 배포와 별개로 관리할 수 있습니다. 예약만 변경하면 CI에서 설정값을 검사하고 GitOps 브랜치의 예약 설정만 갱신합니다. 앱을 롤백해도 백업 예약은 최신 설정을 유지합니다.
+[백업 예약 전용 Argo CD 애플리케이션](https://github.com/ljkhyeong/happyGallery/pull/238)을 등록하면 전체 백업 시각과 binlog 보관 주기를 앱 배포와 별개로 관리할 수 있습니다. 예약만 변경하면 CI에서 설정값을 검사하고 후보 브랜치의 예약 설정만 갱신합니다. 앱을 롤백해도 백업 예약은 최신 설정을 유지합니다.
 
 ## 배포 전 백업과 실패 시 자동 롤백
 
 매일 새벽 3시에 온라인 백업을 예약하고 배포와 겹치지 않도록 잠금을 설정했습니다. Argo CD의 PreSync 훅에서 최근 30분 이내에 생성한 Cloudflare R2 백업의 무결성을 확인하고 재사용합니다. DB 마이그레이션이 포함되거나 변경 이력을 확인할 수 없거나 재사용할 백업이 없으면 새로 백업합니다. 새 백업을 만들거나 검증하는 데 실패하면 배포를 중단합니다.
 
-[자동 롤백](https://github.com/ljkhyeong/happyGallery/pull/231)은 운영 서버에 복구 서비스를 설치하고 활성화해야 동작합니다.
+[앱 전용 자동 롤백](https://github.com/ljkhyeong/happyGallery/blob/c28cd486/deploy/k3s/scripts/gitops_recovery.py)은 운영 서버의 복구 서비스가 담당합니다.
 
 1. SyncFail 훅이 복구를 요청하면 Argo CD의 재시도 결과를 확인합니다. 재시도가 성공하거나 배포 대상이 바뀌면 롤백하지 않습니다.
 2. 동기화 실패가 확정되면 직전 정상 배포와 실패한 배포의 매니페스트를 비교합니다. DB 마이그레이션, API 폐기 이력 또는 인프라 설정이 바뀌었으면 자동 복구를 중단합니다.
-3. 앱 이미지 롤백이 가능하면 직전 정상 버전의 GitOps 설정을 새 커밋으로 올리고 Argo CD로 다시 동기화합니다. DB와 미디어 파일은 복원하지 않습니다.
+3. 중앙 저장소의 정상 이력이 확인되고 앱 이미지만 바뀌었으면 앱 Application의 `targetRevision`을 직전 정상 커밋에 고정합니다. 백업 예약과 검색은 main을 유지합니다. DB와 미디어 파일은 복원하지 않습니다.
 4. Pod별 이미지와 준비 상태, 공개 경로의 HTTPS 응답을 확인한 뒤 배치 잠금을 해제합니다. 3분 안에 결제 확정·결제 만료·환불 복구 배치가 모두 성공하고 Argo CD에서 동기화와 리소스 상태가 정상으로 확인돼야 복구 완료 알림을 보냅니다.
+5. 실패 원인을 수정하고 중앙 main의 변경과 DB 호환성을 검토한 뒤 앱이 다시 main을 추적하도록 수동으로 전환합니다.
 
 ## 정기 검사와 장애 대응
 
--   매일 03:30에 소스의 인증 정보 노출, npm 의존성, 빌드 후보 이미지와 GitOps에 선언한 앱·인프라 이미지를 검사합니다. npm audit 결과와 이미지 취약점은 별도 이슈로 추적합니다. GitOps에 지정한 이미지와 실제 Pod에서 실행 중인 이미지는 다를 수 있습니다.
+-   매일 03:30에 소스의 인증 정보 노출, npm 의존성, 빌드 후보 이미지와 후보 브랜치에 선언한 앱·인프라 이미지를 검사합니다. npm audit 결과와 이미지 취약점은 별도 이슈로 추적합니다. 후보 이미지와 실제 Pod에서 실행 중인 이미지는 다를 수 있습니다.
 -   발견 항목이 200개를 넘어도 이미지별 심각도와 건수를 집계합니다. 이슈에는 CRITICAL부터 최대 100개만 표시하고 전체 내역은 실행 보고서에 남깁니다. 검사 오류가 있으면 기존 취약점 이슈를 유지합니다.
 -   매주 일요일 02:10에는 전체 CI와 Playwright 회귀 테스트를 실행합니다. 테스트 DB 덤프를 격리한 MySQL에 복원하고 테이블과 Flyway 이력을 확인합니다. 운영 백업의 복호화와 미디어 복구는 별도 훈련이 필요합니다.
 -   매주 월요일 04:40에는 Lighthouse로 공개 페이지 품질을 점검합니다. 시간은 모두 한국 시간 기준입니다.
 
 Prometheus로 Argo CD 동기화 실패, 상태 수집 누락과 배포 지연을 감시하고 Alertmanager로 경보를 전달하도록 구성했습니다.
 
-[main 브랜치의 Production 실행 기록](https://github.com/ljkhyeong/happyGallery/actions/runs/50626404735)에서 백엔드 의존성 준비, 패키징과 테스트, 컨테이너 보안 검사, GHCR 푸시와 GitOps 브랜치 갱신까지 성공한 것을 확인했습니다. Argo CD의 운영 반영과 자동 롤백 실행 여부는 이 기록만으로 확인할 수 없습니다.
+## 확인한 범위
 
-[업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c107feb3e86b137d41d9664e9a6f0900a/deploy/k3s/dependency-updates.md) · [CI/CD 구성](https://github.com/ljkhyeong/happyGallery/blob/7e1d897c107feb3e86b137d41d9664e9a6f0900a/deploy/k3s/cicd.md)
+-   [HappyGallery Production 실행](https://github.com/ljkhyeong/happyGallery/actions/runs/52041317689)에서 테스트, 이미지 검사, GHCR 게시와 배포 후보 갱신이 성공했습니다. [문서만 변경한 실행](https://github.com/ljkhyeong/happyGallery/actions/runs/52042436575)에서는 호환성과 의존성 정책을 검사하고 이미지 게시와 후보 갱신을 생략했습니다.
+-   운영 점검 기록에서 HappyGallery 앱과 백업 예약, 검색, 공용 모니터링의 Argo CD 동기화와 정상 상태를 확인했습니다. 검색 API는 버전 PR 자동 병합 후 배포된 이미지와 색인 문서 53건을 대조했습니다.
+-   [복구 테스트](https://github.com/ljkhyeong/happyGallery/blob/c28cd486/deploy/k3s/scripts/python_tests/test_gitops_recovery.py)는 임시 Git 저장소와 모의 응답을 사용했습니다. 운영 환경에서 장애를 유발해 롤백이나 복구 시간을 측정하지는 않았습니다.
+
+[업데이트 정책](https://github.com/ljkhyeong/happyGallery/blob/c28cd486/deploy/k3s/dependency-updates.md) · [중앙 GitOps 전환과 공용 관측 설정](https://github.com/ljkhyeong/happyGallery/blob/c28cd486/deploy/k3s/cicd.md#중앙-gitops-전환-시-호스트-설정)

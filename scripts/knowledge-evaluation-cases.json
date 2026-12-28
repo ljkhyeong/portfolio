@@ -84,7 +84,7 @@
         "question": "Trivy로 검사한 컨테이너 이미지를 Argo CD로 어떻게 배포하나요?",
         "projectId": "happygallery",
         "titleIncludes": "GitOps 배포",
-        "criteria": "검사한 이미지의 GHCR 푸시와 GitOps 브랜치 갱신, Argo CD 배포를 구분한다."
+        "criteria": "검사한 이미지의 GHCR 게시, 배포 후보 갱신, 중앙 GitOps PR 병합과 Argo CD 동기화를 구분한다."
     },
     {
         "id": "telecom-design",

@@ -8,10 +8,10 @@ export const homeHeroContent = {
         "꾸준한 학습으로 쌓은 개발 지식 / 동시성·접근 권한·장애 복구 시나리오 검증 및 정적 분석·취약점 진단 도구 활용 경험",
     introduction: "실무와 개인 프로젝트에서 프론트엔드와 백엔드를 개발했습니다.",
     personalProjectIntroduction:
-        "개인 프로젝트에서는 서비스 목적과 사용량에 맞는 인프라를 구축하고, 취약점 및 호환성 검사를 통과한 이미지만 무중단 배포하는 CI/CD 파이프라인을 구축했습니다.",
+        "HappyGallery와 포트폴리오 검색 API가 함께 쓰는 CI/CD 환경을 구축했습니다. GitHub Actions에서 취약점과 호환성을 검사하고 Argo CD로 각 서비스를 독립적으로 배포합니다.",
     headline: "개발과 운영 전 과정에 보안을 적용하는 DevSecOps를 지향합니다.",
     summary:
-        "실무와 개인 프로젝트에서 프론트엔드와 백엔드를 모두 개발했습니다. 전송형 전자영장 시스템에서는 별정통신사 연계를 단독으로 분석·설계했습니다. 통신사 규약에 맞춰 DB 테이블을 설계하고 요청 발송은 연계 시스템이, 회신 처리는 배치 시스템이 맡도록 분리했습니다. HappyGallery에서는 인프라를 구축하고 CI/CD 파이프라인에 Trivy를 연동해 취약점 검사를 통과한 컨테이너 이미지만 자동 배포하도록 구성했습니다.",
+        "실무와 개인 프로젝트에서 프론트엔드와 백엔드를 모두 개발했습니다. 전송형 전자영장 시스템에서는 별정통신사 연계를 단독으로 분석·설계했습니다. 통신사 규약에 맞춰 DB 테이블을 설계하고 요청 발송은 연계 시스템이, 회신 처리는 배치 시스템이 맡도록 분리했습니다. HappyGallery와 포트폴리오 검색 API의 Trivy 검사와 이미지 게시 절차를 공통화했습니다. Argo CD에서 서비스별로 배포 설정을 분리했습니다.",
 }
 
 export const homeQuestions = [
@@ -75,12 +75,17 @@ export const homeQuestions = [
     },
     {
         topic: "DevSecOps",
-        title: "배포 전에 취약점과 호환성을 어떻게 검사할까?",
+        title: "여러 서비스를 함께 운영하면서 배포는 어떻게 분리할까?",
         cases: [
             {
-                title: "CI/CD · 무중단 배포",
-                text: "CI에서 검증한 이미지를 다시 빌드하지 않고 Argo CD로 롤링 배포",
+                title: "공통 CI/CD · Argo CD",
+                text: "공통 GitOps 저장소에서 서비스별로 배포할 버전을 관리",
                 target: "#project-delivery",
+            },
+            {
+                title: "롤링 배포 · 자동 롤백",
+                text: "앱 이미지만 바뀐 배포가 실패하면 백업 예약을 유지하고 앱만 복구",
+                target: "?case=06#project-problems",
             },
             {
                 title: "Renovate · Trivy",

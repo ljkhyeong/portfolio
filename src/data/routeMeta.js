@@ -21,7 +21,7 @@ const routeMetaContent = {
     "/projects/happygallery": {
         title: "HappyGallery | 임정규 포트폴리오",
         description:
-            "공방 주문과 예약 서비스의 결제 중복 방지, 동시 예약 처리, 알림 복구와 GitHub Actions, Trivy, Argo CD 기반 배포 자동화 사례입니다.",
+            "공방 주문과 예약 서비스의 결제 중복 방지, 동시 예약 처리, 알림 복구와 GitHub Actions 공통화, Argo CD를 활용한 서비스별 배포와 롤백 사례입니다.",
         image: "/og-cover.png",
     },
     "/projects/defense": {

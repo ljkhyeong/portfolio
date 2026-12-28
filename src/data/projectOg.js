@@ -22,9 +22,9 @@ export const projectOgCards = [
         description: "결제와 예약의 중복 처리를 막고\n취약점 검사와 배포를 자동화했습니다.",
         caption: "검사를 통과한 이미지의 배포 과정",
         steps: [
-            ["GitHub Actions", "테스트와 Trivy 이미지 검사"],
-            ["GitOps 브랜치 갱신", "검증한 이미지의 해시 기록"],
-            ["Argo CD", "k3s 배포와 서비스 상태 확인"],
+            ["공통 GitHub Actions", "Trivy 검사 후 GHCR 게시"],
+            ["GitOps 배포 PR", "배포 후보 대조 후 main 병합"],
+            ["Argo CD", "앱과 백업 예약을 분리해 동기화"],
         ],
     },
     {

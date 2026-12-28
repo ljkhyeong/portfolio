@@ -8,7 +8,7 @@ export const careerStatement = {
     career: careers.find((career) => career.id === "beintech"),
     role: "Java / Spring 백엔드 개발자",
     introduction:
-        "해양경찰 KICS의 통신사실확인자료 업무 개선을 전담하고 별정통신사 연계를 단독으로 분석·설계했습니다. 공공 SI와 개인 프로젝트에서 업무 화면과 백엔드 API를 개발했고, HappyGallery에서는 k3s 인프라를 구축하고 배포와 앱 이미지 롤백을 자동화했습니다.",
+        "해양경찰 KICS의 통신사실확인자료 업무 개선을 전담하고 별정통신사 연계를 단독으로 분석·설계했습니다. 공공 SI와 개인 프로젝트에서 업무 화면과 백엔드 API를 개발했고, 개인 프로젝트에서는 k3s에 공통 CI/CD 환경을 구축하고 서비스별로 배포를 분리했습니다.",
     careerProjects: [
         {
             ...projectSummariesById.warrant,
@@ -75,12 +75,12 @@ export const careerStatement = {
                     text: "전화번호와 주소를 AES-GCM으로 암호화하고 전화번호 일치 검색에는 HMAC 블라인드 인덱스를 사용했습니다.",
                 },
                 {
-                    title: "CI 병렬 실행과 GitOps 배포 자동화",
-                    text: "마지막 GitOps 반영 이후 지정한 문서만 바뀌면 앱 빌드와 배포를 생략하고, 병렬 잡에서 Gradle 의존성을 공유했습니다. 테스트와 Trivy 검사를 통과한 이미지를 GHCR에 푸시하고 Argo CD로 k3s에 배포하도록 구성했습니다.",
+                    title: "GitHub Actions 공통화와 서비스별 배포",
+                    text: "포트폴리오 검색 API와 함께 쓰는 Trivy 검사와 GHCR 게시 절차를 공통 액션으로 분리했습니다. GitOps 저장소에 배포 PR을 병합하면 Argo CD가 서비스별로 변경을 반영합니다.",
                 },
                 {
                     title: "DB 호환성 검증과 자동 롤백",
-                    text: "배포 전 Flyway 이력과 API·Worker 버전을 대조합니다. Argo CD 동기화가 최종 실패하면 앱 이미지만 바뀐 경우에 한해 직전 정상 버전으로 롤백하도록 구현했습니다.",
+                    text: "롤링 배포 전 Flyway 이력과 API·Worker 버전을 대조합니다. 앱 이미지만 바뀐 배포가 최종 실패하면 앱만 직전 정상 커밋에 고정하고 백업 예약은 유지하도록 구현했습니다.",
                 },
                 {
                     title: "Ansible 서버 구축과 MySQL 시점 복구",
@@ -92,7 +92,7 @@ export const careerStatement = {
                 },
             ],
             verification:
-                "GitHub Actions에서 이미지 푸시와 GitOps 브랜치 갱신까지 확인했습니다. 실제 Toss·NHN·네이버 계정 연동은 확인하지 않았습니다.",
+                "Argo CD에서 앱과 백업 예약의 동기화와 정상 상태를 확인했습니다. 운영 자동 롤백과 실제 Toss·NHN·네이버 계정 연동은 확인하지 않았습니다.",
         },
     ],
 }

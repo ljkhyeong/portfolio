@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "artifactPath": "public/og-cover.png",
-    "sourceSha256": "9cba791299366010fe05056e8896b36a680437735150238501cd572d6f90f6a5",
-    "artifactSha256": "b2ae41af54308d2ca053e6e3c9cd9fb2d838bc41f3c0163b3904f583e4009c29",
+    "sourceSha256": "a0dcf034d1853f9a8d24cf3098f07f6853b5580ebec9369e7f6ee86eb77559dc",
+    "artifactSha256": "af74dcb35f03ed6923ecb033b675e58bcbfb980b366a4b64ab2d44950aa8a18b",
     "renderer": {
         "id": "chrome",
         "name": "Chrome 또는 Chromium",

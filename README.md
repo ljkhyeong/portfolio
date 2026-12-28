@@ -9,7 +9,8 @@
 
 ## 개인 프로젝트
 
--   **HappyGallery**에서 중복 결제와 중복 환불을 방지하고, 재고에 비관적 락을 걸어 초과 판매를 막았습니다. 알림은 Outbox에 저장하고 Worker가 비동기로 발송합니다. 결제는 주문 ID로 승인 여부를 확인하고, 환불은 결제 키로 취소 내역을 조회해 요청별 UUID와 금액을 대조합니다. GitHub Actions에서 테스트와 Trivy 검사를 통과한 이미지를 다시 빌드하지 않고 GHCR에 푸시합니다. GitOps 브랜치에 이미지 해시를 기록하면 Argo CD가 k3s에 배포합니다. 네이버, Toss, NHN 실제 계정 연동은 아직 확인하지 않았습니다.
+-   **HappyGallery**에서 중복 결제와 중복 환불을 방지하고, 재고에 비관적 락을 걸어 초과 판매를 막았습니다. 알림은 Outbox에 저장하고 Worker가 비동기로 발송합니다. 결제는 주문 ID로 승인 여부를 확인하고, 환불은 결제 키로 취소 내역을 조회해 요청별 UUID와 금액을 대조합니다. 네이버, Toss, NHN 실제 계정 연동은 아직 확인하지 않았습니다.
+-   **공통 CI/CD**에서는 HappyGallery와 포트폴리오 검색 API가 빌드 환경 설정, Trivy 검사와 GHCR 게시 액션을 공유합니다. HappyGallery는 배포 후보를 검토하고 검색 API는 검증된 버전 PR을 자동 병합합니다. Argo CD는 공통 GitOps 저장소의 main에서 서비스별 경로를 k3s에 동기화합니다. [배포와 롤백 절차](public/docs/happygallery-delivery.md)
 
 ## 교육 프로젝트
 

@@ -35,7 +35,15 @@ test("HomeIntro 영역의 공개 정보와 이동 경로를 확인한다", () =>
                 "?case=21#project-problems",
             ],
         ],
-        ["DevSecOps", ["#project-delivery", "#project-updates", "#project-compatibility"]],
+        [
+            "DevSecOps",
+            [
+                "#project-delivery",
+                "?case=06#project-problems",
+                "#project-updates",
+                "#project-compatibility",
+            ],
+        ],
     ]
     groups.forEach(([topic, targets], index) => {
         const row = rows[index]

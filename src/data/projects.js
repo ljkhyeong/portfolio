@@ -2,19 +2,24 @@ import { projectSummaries, projectSummariesById } from "./projectSummaries"
 import { warrantPerformance, warrantPerformanceSummary, warrantTelecom } from "./warrantEvidence"
 
 const delivery = {
-    title: "변경 파일에 따라 빌드와 배포 범위를 결정합니다.",
-    scope: "main에 병합하면 마지막으로 GitOps에 반영한 커밋부터 변경 파일을 비교합니다. 이전 배포가 취소돼 코드 변경이 남아 있으면 문서만 추가로 수정해도 전체 CI를 실행합니다.",
+    title: "두 서비스의 이미지 검사를 공통화하고 배포를 분리했습니다.",
+    scope: "HappyGallery는 main에 병합할 때 마지막 배포 후보의 소스 커밋부터 변경 파일을 비교합니다. 이전 CI가 취소돼 후보에 포함되지 않은 코드가 있으면 이번에 문서만 바꿔도 전체 CI를 실행합니다.",
     paths: [
         [
             "지정한 문서만 변경",
             "호환성과 의존성 정책은 검사하고 앱 빌드, E2E 테스트, 이미지 검사와 배포를 생략합니다.",
         ],
-        ["백업 예약만 변경", "설정값을 검증하고 GitOps 브랜치의 백업 예약만 갱신합니다."],
+        ["백업 예약만 변경", "설정값을 검증하고 배포 후보에서 백업 예약만 갱신합니다."],
         ["앱 코드 변경", "전체 CI를 실행합니다. OpenAPI 명세와 배포 스크립트 변경도 포함합니다."],
     ],
     summary:
-        "GitHub Actions에서 테스트와 Trivy 이미지 검사를 병렬로 실행합니다. 필수 검사를 통과하면 해당 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 푸시합니다.",
-    note: "GitOps 브랜치에 이미지 다이제스트를 기록하면 Argo CD가 k3s에 배포합니다. 배포 전에는 DB 호환성과 백업을, 배포 후에는 Pod별 이미지와 HTTPS 응답을 확인합니다.",
+        "HappyGallery와 포트폴리오 검색 API는 GitHub Actions의 빌드 환경 설정, Trivy 검사, 이미지 게시 단계를 공유합니다. 각 서비스의 필수 검사를 통과한 이미지를 다시 빌드하지 않고 GitHub Container Registry(GHCR)에 게시합니다.",
+    note: "공통 GitOps 저장소의 main에 PR을 병합하면 Argo CD가 변경된 경로를 k3s에 동기화합니다. HappyGallery 앱과 백업 예약, 포트폴리오 검색은 각각 별도 Application으로 관리합니다.",
+    promotion:
+        "HappyGallery의 gitops-production 브랜치에는 이미지 다이제스트와 배포 설정을 후보로 올립니다. GitOps 저장소의 PR에서 원본 커밋과 이미지, 배포 훅, 백업 예약을 대조한 뒤 검토자가 병합합니다.",
+    search: "GitHub App이 전달한 실행 번호를 최신 실행과 대조하고 API·Elasticsearch 이미지 다이제스트를 확인합니다. GitHub Actions가 버전 파일 하나만 변경한 PR을 만들고, 검사한 커밋이 그대로일 때만 자동 병합합니다.",
+    isolation:
+        "CI에는 클러스터 관리 권한을 주지 않았습니다. Argo CD의 AppProject로 허용할 저장소와 배포 대상 네임스페이스를 제한했습니다. 공용 모니터링 설정은 인프라 저장소에서 따로 검토하고 수동으로 동기화합니다.",
     cache: "Maven Central의 요청 제한(HTTP 429)에 대응해 병렬 잡의 중복 다운로드를 줄였습니다. 선행 잡에서 Gradle 의존성을 한 번만 받아 아티팩트로 공유하고, 패키징과 모듈별 테스트는 Gradle의 --offline 옵션으로 실행합니다. npm 패키지와 Playwright의 Chromium은 GitHub Actions Cache로 재사용합니다.",
     cacheRun: "https://github.com/ljkhyeong/happyGallery/actions/runs/49687977607/job/153055029619",
     updates:
@@ -27,7 +32,7 @@ const delivery = {
     compatibility:
         "이전 버전의 API와 Worker가 모두 종료된 뒤에만 DROP COLUMN을 실행합니다. CI에서 SQL 변경 범위와 순서를 검사하고, 배포 직전에는 Flyway 적용 이력과 실행 중인 앱·배치 버전을 대조합니다.",
     backup: "일반 배포에서는 최근 30분 이내에 생성하고 검증한 Cloudflare R2 백업을 재사용합니다. DB 마이그레이션이 있거나 변경 이력을 확인할 수 없으면 새로 백업합니다. 백업이나 검증에 실패하면 배포를 중단합니다.",
-    patch: "Trivy로 기존 이미지와 패치 후보를 비교합니다. 위험 항목이 줄고 신규 CRITICAL 등 차단 사유가 없으면 Renovate에 패치 PR 생성을 요청합니다. PR에서도 다시 검사해 위험 항목이 늘거나 신규 CRITICAL이 나오면 병합을 차단합니다.",
+    patch: "Trivy로 기존 이미지와 패치 후보를 비교합니다. 위험 항목이 줄고 차단 사유가 없으면 Renovate에 패치 PR 생성을 요청하고, 병합 전 위험 항목이 늘거나 신규 CRITICAL이 있으면 차단합니다. 패치로 해결하지 못한 CRITICAL은 마이너 버전 후보까지 비교해 직접 검토합니다.",
     host: "서버 이전에 대비해 Ansible로 Ubuntu에 필요한 패키지와 k3s, Argo CD, cert-manager를 설치하고 백업 서비스를 설정하도록 구성했습니다. OS 설치와 인증 정보 복원, DNS 전환은 별도로 진행합니다.",
     schedule:
         "백업 예약은 별도 Argo CD 애플리케이션으로 관리합니다. 최초 등록 후에는 앱을 다시 배포하지 않고 전체 백업 시각과 MySQL binlog 보관 주기를 변경할 수 있습니다. 앱을 롤백해도 최신 예약을 유지합니다.",
@@ -37,14 +42,27 @@ const delivery = {
     corruption:
         "손상된 binlog 파일은 격리하고 서버에 남은 원본으로 복구를 시도합니다. 원본이 없거나 검증 결과가 다르면 복구를 중단합니다. 장애 발생과 정상화 시 알림을 보냅니다.",
     recovery:
-        "Argo CD가 동기화를 재시도해도 실패하면 SyncFail 훅으로 복구를 요청합니다. 앱 이미지만 바뀐 경우 직전 정상 버전의 매니페스트를 새 커밋으로 올립니다. DB 마이그레이션이나 인프라 변경이 포함되면 자동 롤백을 차단합니다.",
+        "SyncFail 훅이 복구를 요청하면 Argo CD의 재시도 결과를 확인합니다. 최종 실패한 배포에서 앱 이미지만 바뀌었다면 앱의 targetRevision을 직전 정상 커밋에 고정합니다. 백업 예약과 검색 API는 계속 main을 추적합니다.",
     evidence:
-        "GitHub Actions에서 이미지 푸시와 GitOps 브랜치 갱신까지 확인했습니다. 자동 롤백은 운영 서버에 복구 서비스를 설치하고 활성화해야 동작합니다.",
+        "운영 환경에서 HappyGallery 앱과 백업 예약, 포트폴리오 검색의 Argo CD 상태가 모두 Synced·Healthy인 것을 확인했습니다. 자동 롤백은 운영 장애 상황에서 검증하지 않았습니다.",
 }
 
 const deliveryGroups = [
     {
-        title: "CI/CD · 빌드와 배포",
+        title: "공통 GitOps 저장소의 배포 기준",
+        items: [
+            { title: "HappyGallery · 배포 후보 검토", text: delivery.promotion },
+            {
+                title: "포트폴리오 검색 · 버전 PR 자동 병합",
+                text: delivery.search,
+                href: "https://github.com/ljkhyeong/portfolio/actions/runs/52151207293",
+                link: "검색 API 검증과 이미지 게시 결과",
+            },
+            { title: "배포 권한과 공용 인프라 분리", text: delivery.isolation },
+        ],
+    },
+    {
+        title: "HappyGallery 빌드와 롤링 배포",
         items: [
             {
                 id: "project-cache",
@@ -157,7 +175,7 @@ const projects = [
         delivery: { ...delivery, groups: deliveryGroups },
         operations: {
             monitoring:
-                "Prometheus로 수집한 지표는 Grafana에서 확인하고 Alertmanager로 경보를 받습니다. 브라우저와 API 오류는 Sentry로 추적하도록 설정하되 요청 본문과 인증 헤더는 수집하지 않도록 했습니다.",
+                "공용 Prometheus로 HappyGallery와 포트폴리오 검색 API의 지표를 수집합니다. Grafana에서 서비스별로 확인하고 Alertmanager로 경보를 보냅니다. 브라우저와 API 오류는 Sentry로 추적하도록 설정하되 요청 본문과 인증 헤더는 수집하지 않도록 했습니다.",
             title: "배포 중 미처리 작업 경보가 울린 이유",
             cause: "배포 중에는 업무 배치를 잠시 멈춥니다. 이때 미처리 작업 수를 집계하는 작업까지 멈춰, 실제 처리 지연이 없어도 지표가 갱신되지 않았다는 경보가 발생했습니다.",
             change: "업무 배치에는 배포 잠금을 유지하고, 조회 전용 지표 수집은 잠금과 관계없이 실행하도록 분리했습니다.",
@@ -187,7 +205,7 @@ const projects = [
                 type: "운영 기록",
                 label: "CI/CD와 보안 업데이트",
                 href: "/docs/happygallery-delivery.md",
-                note: "변경 파일별 CI 실행 조건, 인프라 패치 검증과 Ansible 서버 구축",
+                note: "공통 CI와 GitOps 배포 절차, 서비스별 동기화와 앱 복구 조건",
             },
             {
                 type: "운영 기록",
@@ -245,7 +263,7 @@ const projects = [
             },
         ],
         category: "개인 프로젝트",
-        role: "React로 고객·관리자 화면을, Spring Boot로 주문·예약 API를 개발했습니다. 알림 발송과 환불 복구는 Worker로 분리하고, GitHub Actions와 Argo CD로 k3s 배포와 앱 이미지 롤백을 자동화했습니다.",
+        role: "React로 고객·관리자 화면을, Spring Boot로 주문·예약 API를 개발했습니다. 알림 발송과 환불 복구는 Worker로 분리하고, 포트폴리오 검색 API와 CI 단계를 공유하면서 Argo CD로 두 서비스를 독립적으로 배포하도록 구성했습니다.",
         oneLine:
             "상품 주문, 간편결제, 클래스 예약, 스마트스토어 주문과 재고 연동을 하나의 서비스로 구현했습니다.",
         problems: [
@@ -315,14 +333,17 @@ const projects = [
             },
             {
                 number: "06",
-                title: "GitOps 배포와 앱 이미지 자동 롤백",
+                title: "Argo CD의 GitOps 배포와 앱별 자동 롤백",
                 constraint:
-                    "DROP COLUMN 실행 후 앱만 이전 버전으로 롤백하면 구버전에서 실행하는 SELECT 쿼리가 실패할 수 있습니다.",
-                decision: [delivery.summary, delivery.note, delivery.recovery].join(" "),
+                    "공통 GitOps 저장소 전체를 과거 시점으로 되돌리면 다른 서비스의 배포와 백업 예약 변경도 취소될 수 있습니다. DB 변경 후에는 구버전 앱의 쿼리가 실패할 수도 있습니다.",
+                decision: [
+                    "Trivy로 검사한 컨테이너 이미지를 GHCR에 게시하고 배포 후보에 다이제스트를 기록합니다. GitOps PR을 검토하고 병합하면 Argo CD가 앱을 동기화합니다.",
+                    delivery.recovery,
+                ].join(" "),
                 validation:
-                    "복구 후 Pod별 이미지와 공개 경로의 HTTPS 응답을 확인한 뒤 배치 잠금을 해제합니다. 이후 3분 안에 결제 확정·결제 만료·환불 복구 배치가 모두 성공해야 복구 완료 알림을 보내도록 구현했습니다.",
+                    "임시 Git 저장소와 모의 Argo CD 응답으로 앱만 정상 커밋에 고정하는 동작을 검증했습니다. 복구 후 Pod 이미지와 HTTPS 응답을 확인하고 배치 잠금을 해제합니다. 3분 안에 결제 확정·결제 만료·환불 복구 배치가 모두 성공해야 완료 알림을 보냅니다.",
                 boundary:
-                    "DB와 미디어 파일은 자동 복구 대상에서 제외했습니다. 배포 재시도가 성공하거나 배포 대상이 바뀌면 롤백하지 않습니다.",
+                    "DB 마이그레이션이나 인프라 변경이 있거나 새 배포가 시작되면 자동 복구를 중단합니다. 원인을 수정하고 DB 호환성을 검토한 뒤 앱이 다시 main을 추적하도록 수동으로 전환합니다.",
             },
             {
                 number: "07",
@@ -589,14 +610,14 @@ const projects = [
                 note: "main 브랜치의 요구사항, ADR, 실험과 회고 기록",
             },
             {
-                label: "CI 실행 및 GitOps 브랜치 갱신 내역",
-                href: "https://github.com/ljkhyeong/happyGallery/actions/runs/50626404735",
-                note: "테스트, 컨테이너 검사, 이미지 푸시와 GitOps 브랜치 갱신 결과",
+                label: "공통 CI 실행과 배포 후보 게시 내역",
+                href: "https://github.com/ljkhyeong/happyGallery/actions/runs/52041317689",
+                note: "테스트, 컨테이너 검사, GHCR 게시와 배포 후보 갱신 결과",
             },
             {
-                label: "GitOps 배포 실패 시 자동 롤백 · PR #231",
-                href: "https://github.com/ljkhyeong/happyGallery/pull/231",
-                note: "Argo CD 동기화 실패 시 복구 조건과 배치 재개 검증 코드",
+                label: "Argo CD 앱별 롤백 구현",
+                href: "https://github.com/ljkhyeong/happyGallery/blob/c28cd486/deploy/k3s/scripts/gitops_recovery.py",
+                note: "직전 정상 커밋 고정 조건과 배치 재개 검증 코드",
             },
         ],
     },

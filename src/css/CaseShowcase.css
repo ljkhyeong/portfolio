@@ -859,8 +859,10 @@ main.case-showcase .problem-solution-list--index .problem-solution-list__item dl
     max-width: 60em;
     font-size: 16px;
 }
-:is(.case-delivery, .case-architecture) .editorial-diagram__tag,
-:is(.case-delivery, .case-architecture) .editorial-diagram__node-meta {
+main.case-showcase .portfolio-flow--delivery .editorial-diagram__tag,
+main.case-showcase .portfolio-flow--delivery .editorial-diagram__node-meta,
+.case-architecture .editorial-diagram__tag,
+.case-architecture .editorial-diagram__node-meta {
     font-size: 13px;
 }
 :is(.case-delivery, .case-architecture) .editorial-diagram__node-title {
